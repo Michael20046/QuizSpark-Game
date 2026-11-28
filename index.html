@@ -3822,10 +3822,11 @@ function checkAnswer(index,button){
 }
 
 /* NEXT QUESTION */
-$("nextBtn").onclick=()=>{
+function advanceQuizQuestion(){
  if(!gameRunning||!answered)return;
  questionIndex++;disabledAnswers=[];answered=false;saveQuizDraft();showQuestion();
-};
+}
+$("nextBtn").onclick=advanceQuizQuestion;
 
 /* SAVE AND EXIT */
 $("quitBtn").onclick=()=>{
@@ -3850,6 +3851,7 @@ async function finishQuiz(){
  try{
   const response=await submitFullQuizAttemptCall({attemptId:activeQuizAttemptId});
   const result=response.data;
+  $("nextBtn").onclick=advanceQuizQuestion;
   score=Number(result.points)||0;
   $("gamePoints").textContent=String(score);
   clearQuizDraft();activeQuizAttemptId=null;
@@ -3908,6 +3910,7 @@ async function startDailyTournament(){
   if(draft&&draft.mode==="tournament"){
    const response=await getFullQuizAttemptCall({attemptId:draft.attemptId});
    const data=response.data;
+   $("nextBtn").onclick=advanceQuizQuestion;
    activeQuizAttemptId=data.attemptId;quizMode="tournament";tournamentDate=data.date||null;
    quizQuestions=(data.questions||[]).map(q=>({id:q.id,q:q.question,a:q.options.slice()}));
    if(!quizQuestions.length)throw new Error("Saved tournament questions are unavailable.");
