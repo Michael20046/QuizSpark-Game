@@ -1,5 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { createConnectClient } from "./connect-client.mjs";
 
 const firebaseConfig = {
@@ -158,6 +158,10 @@ $("loginForm").addEventListener("submit", async event => {
   }
 });
 $("signOut").addEventListener("click", () => signOut(auth).catch(e => showError(e, "Sign out failed")));
+$("googleSignIn").addEventListener("click", async () => {
+  try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+  catch (e) { status("Google sign-in failed: " + (e.message || "Please try again."), "err"); }
+});
 $("friendForm").addEventListener("submit", async event => {
   event.preventDefault();
   try {
