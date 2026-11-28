@@ -1333,6 +1333,7 @@ const submitCommunityPollVoteCall=httpsCallable(functions,"submitCommunityPollVo
 const getCommunityPollResultsCall=httpsCallable(functions,"getCommunityPollResults");
 const submitDailyChallengeAnswerCall=httpsCallable(functions,"submitDailyChallengeAnswer");
 const submitLessonQuizCall=httpsCallable(functions,"submitLessonQuiz");
+const completeLessonCall=httpsCallable(functions,"completeLesson");
 const googleProvider=new GoogleAuthProvider();
 googleProvider.setCustomParameters({prompt:"select_account"});
 
@@ -3633,13 +3634,7 @@ $("completeLessonBtn").onclick=async()=>{
  if(!currentUser||!currentLessonId||lessonsDone.includes(currentLessonId))return;
  const btn=$("completeLessonBtn");btn.disabled=true;
  try{
-  const ref=doc(db,"players",currentUser.uid);
-  await runTransaction(db,async tx=>{
-   const snap=await tx.get(ref);
-   if(!snap.exists())throw new Error("Profile not found.");
-   const completed=Array.isArray(snap.data().lessonsCompleted)?snap.data().lessonsCompleted:[];
-   if(!completed.includes(currentLessonId))tx.update(ref,{lessonsCompleted:[...completed,currentLessonId]});
-  });
+  await completeLessonCall({lessonId:currentLessonId});
   await loadProfile(currentUser);
   $("lessonMessage").textContent="Lesson completed! Great work.";
   $("completeLessonBtn").textContent="Completed ✓";
