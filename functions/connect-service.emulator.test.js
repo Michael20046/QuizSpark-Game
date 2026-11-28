@@ -3,7 +3,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { initializeApp, deleteApp } = require("firebase-admin/app");
 const { getFirestore } = require("firebase-admin/firestore");
-const { sendFriendRequest, respondToFriendRequest, createConnectGroup, joinConnectGroup, blockConnectMember, unblockConnectMember, reportConnectMember, removeConnectGroupMember, listPublicConnectGroups, listConnectFriends, listConnectFriendRequests } = require("./connect-service");
+const { sendFriendRequest, respondToFriendRequest, createConnectGroup, joinConnectGroup, blockConnectMember, unblockConnectMember, reportConnectMember, removeConnectGroupMember, listPublicConnectGroups, listConnectFriends, listConnectFriendRequests, listConnectNotifications, markConnectNotificationRead } = require("./connect-service");
 class TestHttpsError extends Error { constructor(code, message) { super(message); this.code = code; } }
 
 test("Connect friend requests and group membership use authenticated, idempotent flows", async () => {
@@ -100,6 +100,41 @@ test("Connect listing callables return only relevant public groups, friends, and
       db.collection("friendRequests").doc("list-alice_list-carol").delete().catch(() => {}),
       db.collection("userBlocks").doc("list-alice_list-bob").delete().catch(() => {}),
       ...[alice, bob, carol].map(uid => db.collection("players").doc(uid).delete().catch(() => {}))
+    ]);
+    await deleteApp(app);
+  }
+});
+
+
+test("Connect notifications are private to recipients and can be marked read", async () => {
+  assert.ok(process.env.FIRESTORE_EMULATOR_HOST, "Firestore emulator must be running");
+  const app = initializeApp({ projectId: process.env.GCLOUD_PROJECT || "demo-quizspark" }, "connect-notification-emulator-test");
+  const db = getFirestore(app);
+  const alice = "notify-alice", bob = "notify-bob";
+  try {
+    await Promise.all([
+      db.collection("players").doc(alice).set({ displayName: "Alice" }),
+      db.collection("players").doc(bob).set({ displayName: "Bob" })
+    ]);
+    await sendFriendRequest({ db, uid: alice, data: { toUid: bob }, HttpsError: TestHttpsError });
+    const inbox = await listConnectNotifications({ db, uid: bob, data: {}, HttpsError: TestHttpsError });
+    assert.equal(inbox.notifications.length, 1);
+    assert.equal(inbox.notifications[0].type, "friend_request");
+    assert.equal(inbox.notifications[0].read, false);
+    const notificationId = inbox.notifications[0].id;
+    await assert.rejects(markConnectNotificationRead({ db, uid: alice, data: { notificationId }, HttpsError: TestHttpsError }), e => e.code === "not-found");
+    assert.deepEqual(await markConnectNotificationRead({ db, uid: bob, data: { notificationId }, HttpsError: TestHttpsError }), { success: true, status: "read" });
+    const refreshed = await listConnectNotifications({ db, uid: bob, data: {}, HttpsError: TestHttpsError });
+    assert.equal(refreshed.notifications[0].read, true);
+    assert.equal((await listConnectNotifications({ db, uid: alice, data: {}, HttpsError: TestHttpsError })).notifications.length, 0);
+  } finally {
+    const requests = await db.collection("friendRequests").where("fromUid", "==", alice).get();
+    const notifications = await db.collection("notifications").where("recipientUid", "in", [alice, bob]).get();
+    await Promise.all([
+      ...requests.docs.map(doc => doc.ref.delete()),
+      ...notifications.docs.map(doc => doc.ref.delete()),
+      db.collection("players").doc(alice).delete().catch(() => {}),
+      db.collection("players").doc(bob).delete().catch(() => {})
     ]);
     await deleteApp(app);
   }
