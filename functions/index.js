@@ -12,7 +12,7 @@ const { onCall, HttpsError } = require("firebase-functions/v2/https");
 const { deleteAccountRecords } = require("./account-deletion");
 const { hasRecentAuthentication } = require("./account-deletion-policy");
 const { createQuizAttempt, submitQuizAttempt } = require("./quiz-attempts");
-const { sendFriendRequest, respondToFriendRequest, createConnectGroup, joinConnectGroup } = require("./connect-service");
+const { sendFriendRequest, respondToFriendRequest, createConnectGroup, joinConnectGroup, blockConnectMember, unblockConnectMember, reportConnectMember, removeConnectGroupMember } = require("./connect-service");
 
 initializeApp();
 const db = getFirestore();
@@ -52,4 +52,17 @@ exports.createConnectGroup = onCall({ region: "us-central1" }, async (request) =
 
 exports.joinConnectGroup = onCall({ region: "us-central1" }, async (request) =>
   joinConnectGroup({ db, uid: request.auth && request.auth.uid, data: request.data, HttpsError })
+);
+
+exports.blockConnectMember = onCall({ region: "us-central1" }, async (request) =>
+  blockConnectMember({ db, uid: request.auth && request.auth.uid, data: request.data, HttpsError })
+);
+exports.unblockConnectMember = onCall({ region: "us-central1" }, async (request) =>
+  unblockConnectMember({ db, uid: request.auth && request.auth.uid, data: request.data, HttpsError })
+);
+exports.reportConnectMember = onCall({ region: "us-central1" }, async (request) =>
+  reportConnectMember({ db, uid: request.auth && request.auth.uid, data: request.data, HttpsError })
+);
+exports.removeConnectGroupMember = onCall({ region: "us-central1" }, async (request) =>
+  removeConnectGroupMember({ db, uid: request.auth && request.auth.uid, data: request.data, HttpsError })
 );
