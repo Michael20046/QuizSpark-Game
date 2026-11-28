@@ -3,7 +3,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { initializeApp, deleteApp } = require("firebase-admin/app");
 const { getFirestore } = require("firebase-admin/firestore");
-const { sendFriendRequest, respondToFriendRequest, createConnectGroup, joinConnectGroup } = require("./connect-service");
+const { sendFriendRequest, respondToFriendRequest, createConnectGroup, joinConnectGroup, blockConnectMember, unblockConnectMember, reportConnectMember, removeConnectGroupMember } = require("./connect-service");
 class TestHttpsError extends Error { constructor(code, message) { super(message); this.code = code; } }
 
 test("Connect friend requests and group membership use authenticated, idempotent flows", async () => {
@@ -33,6 +33,15 @@ test("Connect friend requests and group membership use authenticated, idempotent
     assert.equal((await group.get()).data().memberCount, 2);
     assert.equal((await group.collection("members").doc(bob).get()).exists, true);
     await assert.rejects(joinConnectGroup({ db, uid: stranger, data: { groupId: "bad-id" }, HttpsError: TestHttpsError }), error("invalid-argument"));
+    await assert.deepEqual(await blockConnectMember({ db, uid: alice, data: { targetUid: bob }, now: () => now, HttpsError: TestHttpsError }), { success: true, status: "blocked" });
+    await assert.rejects(sendFriendRequest({ db, uid: bob, data: { toUid: alice }, HttpsError: TestHttpsError }), error("permission-denied"));
+    await assert.deepEqual(await unblockConnectMember({ db, uid: alice, data: { targetUid: bob }, HttpsError: TestHttpsError }), { success: true, status: "unblocked" });
+    const report = await reportConnectMember({ db, uid: alice, data: { targetUid: bob, category: "spam", details: "Repeated unwanted links" }, now: () => now, randomUUID: () => "report-emulator-001", HttpsError: TestHttpsError });
+    assert.equal(report.status, "open");
+    assert.equal((await db.collection("connectReports").doc("report-emulator-001").get()).data().targetUid, bob);
+    await assert.deepEqual(await removeConnectGroupMember({ db, uid: alice, data: { groupId, targetUid: bob }, now: () => now, HttpsError: TestHttpsError }), { success: true, status: "removed" });
+    assert.equal((await group.collection("members").doc(bob).get()).data().status, "removed");
+    assert.equal((await group.get()).data().memberCount, 1);
   } finally {
     const group = db.collection("connectGroups").doc(groupId);
     await Promise.all([
@@ -41,6 +50,8 @@ test("Connect friend requests and group membership use authenticated, idempotent
       group.delete().catch(() => {}),
       db.collection("friendRequests").doc("connect-alice_connect-bob").delete().catch(() => {}),
       db.collection("friendships").doc("connect-alice_connect-bob").delete().catch(() => {}),
+      db.collection("userBlocks").doc("connect-alice_connect-bob").delete().catch(() => {}),
+      db.collection("connectReports").doc("report-emulator-001").delete().catch(() => {}),
       ...[alice, bob, stranger].map(uid => db.collection("players").doc(uid).delete())
     ]);
     await deleteApp(app);
