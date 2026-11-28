@@ -6,7 +6,8 @@
     "node": "20"
   },
   "scripts": {
-    "check": "node --check index.js"
+    "check": "node --check index.js && node --check account-deletion-policy.js && node --check account-deletion-policy.test.js",
+    "test": "node --test"
   },
   "dependencies": {
     "firebase-admin": "^13.0.2",
