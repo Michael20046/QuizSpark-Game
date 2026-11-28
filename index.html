@@ -3933,7 +3933,7 @@ function tournamentQuestionsForDate(date){
   return {q:item[0],a:rotated,correct:rotated.indexOf(item[1]),category};
  });
 }
-async async function startDailyTournament(){
+async function startDailyTournament(){
  if(!currentUser||gameRunning||saving)return;
  saving=true;
  try{
