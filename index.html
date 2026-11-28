@@ -1331,6 +1331,7 @@ const db=getFirestore(app);
 const functions=getFunctions(app,"us-central1");
 const submitCommunityPollVoteCall=httpsCallable(functions,"submitCommunityPollVote");
 const getCommunityPollResultsCall=httpsCallable(functions,"getCommunityPollResults");
+const submitDailyChallengeAnswerCall=httpsCallable(functions,"submitDailyChallengeAnswer");
 const googleProvider=new GoogleAuthProvider();
 googleProvider.setCustomParameters({prompt:"select_account"});
 
@@ -2722,22 +2723,15 @@ async function answerDailyChallenge(choice,button,item,today){
  $("dailyChallengeAnswers").querySelectorAll("button").forEach(b=>b.disabled=true);
  $("dailyChallengeMessage").textContent="Correct! Saving your 10 points...";
  try{
-  const ref=doc(db,"players",currentUser.uid);
-  let awarded=false;
-  await runTransaction(db,async tx=>{
-   const snap=await tx.get(ref);if(!snap.exists())throw new Error("Player profile not found.");
-   const data=snap.data(),completed=Array.isArray(data.dailyChallengeDates)?data.dailyChallengeDates:[];
-   if(!completed.includes(today)){
-    tx.update(ref,{points:(Number(data.points)||0)+10,correctAnswers:(Number(data.correctAnswers)||0)+1,dailyChallengeDates:[...completed.slice(-59),today],updatedAt:serverTimestamp()});
-    awarded=true;
-   }
-  });
+  const response=await submitDailyChallengeAnswerCall({date:today,answer:choice});
+  const result=response.data||{};
   await loadProfile(currentUser);
   $("dailyChallengeAnswers").replaceChildren();
-  $("dailyChallengeMessage").textContent=awarded?"🎉 Brilliant! You earned 10 points. Your new balance is "+savedPoints+" points. See you tomorrow!":"You've already collected today's reward. Come back tomorrow!";
+  $("dailyChallengeMessage").textContent=result.awarded?"🎉 Brilliant! You earned 10 points. Your new balance is "+savedPoints+" points. See you tomorrow!":"You've already collected today's reward. Come back tomorrow!";
   $("dailyChallengeMessage").className="message success";
-  trackAnalytics("daily_challenge_complete",{date:today,points_awarded:awarded?10:0});
+  trackAnalytics("daily_challenge_complete",{date:today,points_awarded:result.pointsAwarded||0});
  }catch(e){
+  console.error("QuizSpark daily challenge reward failed:",e);
   $("dailyChallengeMessage").textContent="We couldn't save your reward. Please try again.";
   $("dailyChallengeMessage").className="message error";
   $("dailyChallengeAnswers").querySelectorAll("button").forEach(b=>{b.disabled=false;b.classList.remove("wrong");});
