@@ -2,7 +2,7 @@
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { submitFullQuizAttempt } = require("./full-quiz-service");
+const { recordFullQuizAnswer, submitFullQuizAttempt } = require("./full-quiz-service");
 
 class HttpsError extends Error {
   constructor(code, message) { super(message); this.code = code; }
@@ -48,6 +48,7 @@ function seedAttempt(overrides = {}) {
     difficulty: "Beginner", date: null, status: "open",
     questionIds: ["q1", "q2", "q3"],
     answerKey: { q1: 1, q2: 2, q3: 3 },
+    correctAnswers: { q1: true, q2: false, q3: true },
     expiresAt: 2000,
     ...overrides
   };
@@ -59,13 +60,34 @@ function seedPlayer(overrides = {}) {
 
 const validAnswers = { q1: 1, q2: 0, q3: 3 };
 
+
+test("answer choices are checked and recorded by the server", async () => {
+  const db = fakeDb({
+    "quizAttempts/11111111-1111-4111-8111-111111111111": seedAttempt({ correctAnswers: {}, guesses: {} })
+  });
+  const args = {
+    db, uid: "player-1",
+    data: { attemptId: "11111111-1111-4111-8111-111111111111", questionId: "q1", selectedIndex: 0 },
+    now: () => 1000, HttpsError
+  };
+  const wrong = await recordFullQuizAnswer(args);
+  assert.equal(wrong.isCorrect, false);
+  assert.deepEqual(wrong.tried, [0]);
+  await assert.rejects(recordFullQuizAnswer(args), (error) => error.code === "already-exists");
+  const correct = await recordFullQuizAnswer({ ...args, data: { ...args.data, selectedIndex: 1 } });
+  assert.equal(correct.isCorrect, true);
+  const stored = db.records.get("quizAttempts/11111111-1111-4111-8111-111111111111");
+  assert.equal(stored.correctAnswers.q1, true);
+  assert.deepEqual(stored.guesses.q1, [0]);
+});
+
 test("submit scores on the server and updates the player once", async () => {
   const db = fakeDb({
     "quizAttempts/11111111-1111-4111-8111-111111111111": seedAttempt(),
     "players/player-1": seedPlayer()
   });
   const result = await submitFullQuizAttempt({
-    db, uid: "player-1", data: { attemptId: "11111111-1111-4111-8111-111111111111", answers: validAnswers },
+    db, uid: "player-1", data: { attemptId: "11111111-1111-4111-8111-111111111111" },
     now: () => 1000, HttpsError
   });
   assert.equal(result.correct, 2);
@@ -84,7 +106,7 @@ test("replaying a completed attempt does not award points twice", async () => {
     "players/player-1": seedPlayer()
   });
   const args = {
-    db, uid: "player-1", data: { attemptId: "11111111-1111-4111-8111-111111111111", answers: validAnswers },
+    db, uid: "player-1", data: { attemptId: "11111111-1111-4111-8111-111111111111" },
     now: () => 1000, HttpsError
   };
   const first = await submitFullQuizAttempt(args);
@@ -122,7 +144,7 @@ test("submission rejects expired attempts and malformed answers", async () => {
   });
   await assert.rejects(submitFullQuizAttempt({
     db: invalidDb, uid: "player-1",
-    data: { attemptId: "11111111-1111-4111-8111-111111111111", answers: { q1: 9, q2: 2 } },
+    data: { attemptId: "11111111-1111-4111-8111-111111111111" },
     now: () => 1000, HttpsError
   }), (error) => error.code === "invalid-argument");
 });
@@ -131,7 +153,7 @@ test("daily tournament duplicate entry receives no second reward", async () => {
   const db = fakeDb({
     "quizAttempts/11111111-1111-4111-8111-111111111111": seedAttempt({
       mode: "tournament", category: null, difficulty: null, date: "2026-11-28",
-      questionIds: ["q1", "q2", "q3"], answerKey: { q1: 1, q2: 2, q3: 3 }
+      questionIds: ["q1", "q2", "q3"], answerKey: { q1: 1, q2: 2, q3: 3 },\n      correctAnswers: { q1: true, q2: false, q3: true }
     }),
     "players/player-1": seedPlayer({ dailyTournamentDate: "2026-11-28" })
   });
