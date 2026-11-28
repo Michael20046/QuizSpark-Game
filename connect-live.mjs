@@ -1,5 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getAuth, signInWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { createConnectClient } from "./connect-client.mjs";
 
 const firebaseConfig = {
@@ -160,6 +160,20 @@ $("loginForm").addEventListener("submit", async event => {
     $("password").value = "";
   } catch (e) {
     status("Sign-in failed: " + (e.message || "Check your details."), "err");
+  }
+});
+$("passwordReset").addEventListener("click", async () => {
+  const email = $("email").value.trim();
+  if (!email) {
+    status("Enter your account email above, then choose Forgot password.", "err");
+    $("email").focus();
+    return;
+  }
+  try {
+    await sendPasswordResetEmail(auth, email);
+    status("If an account exists for that email, Firebase has sent a password-reset link.", "ok");
+  } catch (e) {
+    status("Could not send a reset email: " + (e.message || "Please try again."), "err");
   }
 });
 $("signOut").addEventListener("click", () => signOut(auth).catch(e => showError(e, "Sign out failed")));
