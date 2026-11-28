@@ -113,3 +113,7 @@ These functions use the Admin SDK and are not called by the website. This is not
 ## Connect Emulator coverage
 
 `connect-service.emulator.test.js` checks authentication, self-request rejection, unknown recipients, duplicate pending requests, recipient-only acceptance, friendship creation, duplicate friendship rejection, group creation and owner membership, joining a public group, and idempotent repeated joins. It is included in `npm run test:emulator`. These tests run against a disposable local Firestore Emulator and do not establish production Firestore client rules or deployment readiness.
+
+## Connect safety controls (backend foundation)
+
+The Connect service now includes member blocking/unblocking, member reports, and owner/moderator removal of active group members. Block records are directional and prevent new friend requests or acceptance in either direction. Reports are stored privately in `connectReports` with an open status. Group removal marks membership as removed and decrements the active member count transactionally. These callable services are not deployed or wired into the website. Production still needs Firestore client rules, moderation review tooling, abuse/rate limiting, notification design, and end-to-end UI tests.
