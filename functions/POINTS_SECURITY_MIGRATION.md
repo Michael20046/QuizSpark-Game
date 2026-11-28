@@ -67,3 +67,32 @@ The final list must be confirmed against the latest source before rules are draf
 ## Critical rollout rule
 
 Do not publish restrictive Firestore rules until the live client has stopped directly writing every protected field. Do not merge or deploy this plan by itself. The Firebase Spark plan also cannot deploy Cloud Functions; a billing-plan decision is separate and requires the project owner's explicit approval.
+
+## Standard quiz source audit (28 November 2026)
+
+The current standard quiz implementation in the live `index.html` has these properties:
+
+- `bank` and `advancedExtras` are JavaScript data embedded in the public page.
+- `makeQuiz()` selects from those browser-visible arrays, adds some generated Mathematics questions, shuffles answer options, and returns objects shaped as `{ q, a, correct }`.
+- `saveQuizDraft()` stores the complete question objects, including the `correct` answer index, in browser localStorage. A player can edit this draft.
+- `checkAnswer()` compares the clicked option index with the client-side `q.correct` value and increments the in-memory score by 10.
+- `finishQuiz()` trusts the in-memory `score` and writes `points`, `gamesPlayed`, `correctAnswers` and (for standard quizzes) `quizLevelStats` directly to `players/{uid}`.
+- Tournament completion uses a related client-side score path and writes daily tournament fields directly.
+
+This means a server endpoint that merely accepts `score`, `correctAnswers`, `questionCount`, the local draft, or a browser-generated answer key would not fix the trust problem. The browser currently possesses the answer key, so server validation must use an authoritative question source that is not shipped to the client with correct answers.
+
+## Safe standard-quiz migration sequence
+
+1. Build a server-owned question catalogue from reviewed source data. Store correct answers only in trusted server code or a protected database location. Public question delivery must omit answer keys.
+2. Add an authenticated `startQuizAttempt` operation. It selects a bounded set of server-approved questions, creates a random attempt ID, records the selected question IDs, category, difficulty, issue time and expiry, and returns only question text and options.
+3. Add an authenticated `submitQuizAttempt` operation. It accepts the attempt ID and the player's selected option index for each question; it loads the authoritative attempt and answer key, checks ownership, expiry, exact question coverage, index ranges and one-time use, then calculates the score itself.
+4. In a Firestore transaction, mark the attempt consumed and write an immutable reward-ledger entry keyed by the attempt ID. Update the player's totals from the server-calculated score in the same transaction. Repeated submissions return an already-completed result and never award again.
+5. Keep the existing client flow and Firestore rules in compatibility mode until the replacement client is fully implemented and all quiz modes have emulator coverage. Do not switch the live client to the new endpoint until a coordinated release is ready.
+
+## Important compatibility findings
+
+- The current local draft contains the answer key and is not suitable as a trusted resumable attempt. The replacement must resume from server-stored attempt state; old local drafts can be discarded or treated as untrusted display-only data.
+- Standard quiz generation has category/difficulty-specific logic, including generated Mathematics questions and `advancedExtras`. Those question-generation rules must be moved to, or faithfully represented by, the trusted server before the old path can be retired.
+- Tournament question selection is a separate path (`tournamentQuestionsForDate`) and must not be assumed covered by the standard quiz endpoint.
+- The current quiz result screen, leaderboard and progress UI read the existing player aggregate fields. Keep those field names and update semantics stable during migration so existing history and displays continue to work.
+- No live Firestore rules, player documents, or deployed Functions were changed during this audit.
