@@ -180,7 +180,10 @@ $("groupForm").addEventListener("submit", async event => {
     status("Group created.", "ok");
   } catch (e) { showError(e, "Could not create group"); }
 });
+$("refreshFriends").addEventListener("click", () => loadFriends().catch(e => showError(e, "Could not refresh friends")));
 $("refreshGroups").addEventListener("click", () => loadGroups().catch(e => showError(e, "Could not load groups")));
+$("refreshMessages").addEventListener("click", () => loadDirectMessages().catch(e => showError(e, "Could not refresh messages")));
+$("refreshGroupMessages").addEventListener("click", () => loadGroupMessages().catch(e => showError(e, "Could not refresh group messages")));
 $("openChatForm").addEventListener("submit", async event => {
   event.preventDefault();
   try { await loadDirectMessages(); $("chatTitle").textContent = "Conversation · " + selectedFriendUid; }
