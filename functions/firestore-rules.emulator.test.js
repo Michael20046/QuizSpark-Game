@@ -13,7 +13,6 @@ const {
   doc,
   getDoc,
   setDoc,
-  updateDoc,
   getDocs,
   collection
 } = require("firebase/firestore");
@@ -32,17 +31,30 @@ test("Firestore client rules protect private player records and deny Connect dat
     const bob = testEnv.authenticatedContext("rules-bob").firestore();
     const anonymous = testEnv.unauthenticatedContext().firestore();
 
-    // Existing signed-in player profile behavior remains available.
-    await assertSucceeds(setDoc(doc(alice, "players/rules-alice"), {
-      uid: "rules-alice",
-      points: 10,
-      displayName: "Alice"
+    // New profiles may be created only with zero rewards and an exact safe schema.
+    const initialProfile = {
+      name: "Alice",
+      country: "Canada",
+      points: 0,
+      gamesPlayed: 0,
+      correctAnswers: 0,
+      lessonsCompleted: [],
+      lessonQuizzesCompleted: [],
+      createdAt: new Date()
+    };
+    await assertSucceeds(setDoc(doc(alice, "players/rules-alice"), initialProfile));
+    await assertFails(updateDoc(doc(alice, "players/rules-alice"), { points: 1500 }));
+    await assertFails(updateDoc(doc(alice, "players/rules-alice"), { name: "Changed Name" }));
+    await assertFails(setDoc(doc(bob, "players/rules-bob"), {
+      ...initialProfile, points: 999
     }));
-    await assertSucceeds(updateDoc(doc(alice, "players/rules-alice"), { points: 15 }));
+    await assertFails(setDoc(doc(bob, "players/rules-bob"), {
+      ...initialProfile, isAdmin: true
+    }));
     await assertFails(getDoc(doc(bob, "players/rules-alice")));
     await assertFails(getDocs(collection(bob, "players")));
     await assertFails(getDoc(doc(anonymous, "players/rules-alice")));
-    await assertFails(setDoc(doc(bob, "players/rules-alice"), { points: 999 }));
+    await assertFails(setDoc(doc(bob, "players/rules-alice"), initialProfile));
 
     // Reviews are limited to the owner's UID and valid bounded fields.
     await assertSucceeds(setDoc(doc(alice, "reviews/rules-alice"), {
