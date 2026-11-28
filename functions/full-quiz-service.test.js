@@ -3,7 +3,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { BANK } = require("./quiz-catalogue");
-const { levelUnlocks, todayUtc, startFullQuizAttempt } = require("./full-quiz-service");
+const { levelUnlocks, todayUtc, startFullQuizAttempt, getFullQuizAttempt } = require("./full-quiz-service");
 
 class HttpsError extends Error {
   constructor(code, message) { super(message); this.code = code; }
@@ -72,5 +72,28 @@ test("unauthenticated starts are rejected", async () => {
   await assert.rejects(
     startFullQuizAttempt({ db: fakeStartDb(), uid: null, data: { mode: "tournament" }, HttpsError }),
     (error) => error.code === "unauthenticated"
+  );
+});
+
+test("quiz resume returns server questions and progress without answer keys", async () => {
+  const db = fakeStartDb();
+  db.stored.set("quizAttempts/11111111-1111-4111-8111-111111111111", {
+    uid: "u1", mode: "standard", category: "General Knowledge", difficulty: "Beginner",
+    status: "open", expiresAt: Date.now() + 60000,
+    questionIds: ["q1", "q2"], questions: [
+      { id: "q1", question: "First?", options: ["A", "B", "C", "D"] },
+      { id: "q2", question: "Second?", options: ["A", "B", "C", "D"] }
+    ], answerKey: { q1: 1, q2: 2 }, correctAnswers: { q1: true }, guesses: { q2: [0, 3] }
+  });
+  const result = await getFullQuizAttempt({
+    db, uid: "u1", data: { attemptId: "11111111-1111-4111-8111-111111111111" }, HttpsError
+  });
+  assert.deepEqual(result.correctQuestionIds, ["q1"]);
+  assert.deepEqual(result.triedGuesses.q2, [0, 3]);
+  assert.equal(result.questions.length, 2);
+  assert.ok(!JSON.stringify(result).includes("answerKey"));
+  await assert.rejects(
+    getFullQuizAttempt({ db, uid: "u2", data: { attemptId: "11111111-1111-4111-8111-111111111111" }, HttpsError }),
+    (error) => error.code === "permission-denied"
   );
 });
