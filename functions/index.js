@@ -12,7 +12,7 @@ const { onCall, HttpsError } = require("firebase-functions/v2/https");
 const { deleteAccountRecords } = require("./account-deletion");
 const { hasRecentAuthentication } = require("./account-deletion-policy");
 const { createQuizAttempt, submitQuizAttempt } = require("./quiz-attempts");
-const { sendFriendRequest, respondToFriendRequest, createConnectGroup, joinConnectGroup, blockConnectMember, unblockConnectMember, reportConnectMember, removeConnectGroupMember, listPublicConnectGroups, listConnectFriends, listConnectFriendRequests } = require("./connect-service");
+const { sendFriendRequest, respondToFriendRequest, createConnectGroup, joinConnectGroup, blockConnectMember, unblockConnectMember, reportConnectMember, removeConnectGroupMember, listPublicConnectGroups, listConnectFriends, listConnectFriendRequests, listConnectNotifications, markConnectNotificationRead } = require("./connect-service");
 
 const { sendDirectMessage, sendGroupMessage, listDirectMessages, listGroupMessages } = require("./messaging-service");
 
@@ -91,4 +91,11 @@ exports.listConnectFriends = onCall({ region: "us-central1" }, async (request) =
 );
 exports.listConnectFriendRequests = onCall({ region: "us-central1" }, async (request) =>
   listConnectFriendRequests({ db, uid: request.auth && request.auth.uid, HttpsError })
+);
+
+exports.listConnectNotifications = onCall({ region: "us-central1" }, async (request) =>
+  listConnectNotifications({ db, uid: request.auth && request.auth.uid, data: request.data, HttpsError })
+);
+exports.markConnectNotificationRead = onCall({ region: "us-central1" }, async (request) =>
+  markConnectNotificationRead({ db, uid: request.auth && request.auth.uid, data: request.data, HttpsError })
 );
