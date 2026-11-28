@@ -10,7 +10,7 @@ const firebaseConfig = {
   messagingSenderId: "328231530287",
   appId: "1:328231530287:web:9a2f4bb9b92b5faa267bda"
 };
-const app = initializeApp(firebaseConfig, "quizspark-connect-preview");
+const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const connect = createConnectClient(app, auth);
 const $ = id => document.getElementById(id);
