@@ -13,10 +13,12 @@ const {
   doc,
   getDoc,
   setDoc,
-  updateDoc
+  updateDoc,
+  getDocs,
+  collection
 } = require("firebase/firestore");
 
-test("Firestore client rules preserve player/review access and deny Connect data", async () => {
+test("Firestore client rules protect private player records and deny Connect data", async () => {
   assert.ok(process.env.FIRESTORE_EMULATOR_HOST, "Firestore emulator must be running");
   const testEnv = await initializeTestEnvironment({
     projectId: process.env.GCLOUD_PROJECT || "demo-quizspark",
@@ -37,7 +39,8 @@ test("Firestore client rules preserve player/review access and deny Connect data
       displayName: "Alice"
     }));
     await assertSucceeds(updateDoc(doc(alice, "players/rules-alice"), { points: 15 }));
-    await assertSucceeds(getDoc(doc(bob, "players/rules-alice")));
+    await assertFails(getDoc(doc(bob, "players/rules-alice")));
+    await assertFails(getDocs(collection(bob, "players")));
     await assertFails(getDoc(doc(anonymous, "players/rules-alice")));
     await assertFails(setDoc(doc(bob, "players/rules-alice"), { points: 999 }));
 
