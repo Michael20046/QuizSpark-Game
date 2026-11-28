@@ -10,6 +10,7 @@ const { submitCommunityPollVote } = require("./community-poll-service");
 const { getCommunityPollResults } = require("./community-poll-results-service");
 const { submitDailyChallengeAnswer } = require("./daily-challenge-service");
 const { submitLessonQuiz } = require("./lesson-quiz-service");
+const { startStoryPageRead, completeStoryPageRead } = require("./story-reading-service");
 const { completeLesson } = require("./lesson-completion-service");
 const { initializeApp } = require("firebase-admin/app");
 const { getAuth } = require("firebase-admin/auth");
@@ -37,6 +38,8 @@ exports.submitLessonQuiz = onCall({ region: "us-central1" }, async (request) =>
 exports.completeLesson = onCall({ region: "us-central1" }, async (request) =>
   completeLesson({ db, uid: request.auth && request.auth.uid, data: request.data, HttpsError, serverTimestamp: () => require("firebase-admin/firestore").FieldValue.serverTimestamp() })
 );
+exports.startStoryPageRead = onCall({ region: "us-central1" }, async (request) => startStoryPageRead({ db, uid: request.auth && request.auth.uid, data: request.data, HttpsError }));
+exports.completeStoryPageRead = onCall({ region: "us-central1" }, async (request) => completeStoryPageRead({ db, uid: request.auth && request.auth.uid, data: request.data, HttpsError, serverTimestamp: () => require("firebase-admin/firestore").FieldValue.serverTimestamp() }));
 
 exports.getCommunityPollResults = onCall({ region: "us-central1" }, async (request) =>
   getCommunityPollResults({ db, uid: request.auth && request.auth.uid, data: request.data, HttpsError })
