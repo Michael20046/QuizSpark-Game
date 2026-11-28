@@ -14,6 +14,8 @@ const { hasRecentAuthentication } = require("./account-deletion-policy");
 const { createQuizAttempt, submitQuizAttempt } = require("./quiz-attempts");
 const { sendFriendRequest, respondToFriendRequest, createConnectGroup, joinConnectGroup, blockConnectMember, unblockConnectMember, reportConnectMember, removeConnectGroupMember } = require("./connect-service");
 
+const { sendDirectMessage, sendGroupMessage } = require("./messaging-service");
+
 initializeApp();
 const db = getFirestore();
 const auth = getAuth();
@@ -65,4 +67,11 @@ exports.reportConnectMember = onCall({ region: "us-central1" }, async (request) 
 );
 exports.removeConnectGroupMember = onCall({ region: "us-central1" }, async (request) =>
   removeConnectGroupMember({ db, uid: request.auth && request.auth.uid, data: request.data, HttpsError })
+);
+
+exports.sendDirectMessage = onCall({ region: "us-central1" }, async (request) =>
+  sendDirectMessage({ db, uid: request.auth && request.auth.uid, data: request.data, HttpsError })
+);
+exports.sendGroupMessage = onCall({ region: "us-central1" }, async (request) =>
+  sendGroupMessage({ db, uid: request.auth && request.auth.uid, data: request.data, HttpsError })
 );
