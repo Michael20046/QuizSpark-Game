@@ -12,10 +12,11 @@ service cloud.firestore {
         && request.auth.uid == "NtzGfpCFHFODJuZ5sl8GeyxK4Br2";
     }
 
-    // Existing QuizSpark player profile access. Field-level points protection
-    // remains a separate migration and must be completed before tightening this.
+    // Player documents contain private account and activity data.
+    // Cross-player rankings are served through authenticated callable endpoints
+    // that return only displayName and ranking values.
     match /players/{userId} {
-      allow read: if signedIn();
+      allow read: if signedIn() && request.auth.uid == userId;
       allow create: if signedIn() && request.auth.uid == userId;
       allow update: if signedIn() && request.auth.uid == userId;
       allow delete: if false;
