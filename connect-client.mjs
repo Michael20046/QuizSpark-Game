@@ -26,14 +26,14 @@ export function createConnectClient(app, auth) {
   return Object.freeze({
     onAuthStateChanged: (callback) => onAuthStateChanged(auth, callback),
     sendFriendRequest: call("sendFriendRequest"),
-    respondToFriendRequest: call("respondToFriendRequest"),
+    respondToFriendRequest: async ({ fromUid, decision }) => call("respondToFriendRequest")({ fromUid, decision }),
     listFriends: call("listConnectFriends"),
     listFriendRequests: call("listConnectFriendRequests"),
     createGroup: call("createConnectGroup"),
     joinGroup: call("joinConnectGroup"),
     listPublicGroups: call("listPublicConnectGroups"),
-    sendDirectMessage: call("sendDirectMessage"),
-    listDirectMessages: call("listDirectMessages"),
+    sendDirectMessage: async ({ toUid, text }) => call("sendDirectMessage")({ toUid, text }),
+    listDirectMessages: async ({ otherUid }) => call("listDirectMessages")({ otherUid }),
     sendGroupMessage: call("sendGroupMessage"),
     listGroupMessages: call("listGroupMessages"),
     listNotifications: call("listConnectNotifications"),
@@ -41,6 +41,6 @@ export function createConnectClient(app, auth) {
     blockMember: call("blockConnectMember"),
     unblockMember: call("unblockConnectMember"),
     reportMember: call("reportConnectMember"),
-    removeGroupMember: call("removeConnectGroupMember")
+    removeGroupMember: async ({ groupId, targetUid }) => call("removeConnectGroupMember")({ groupId, targetUid })
   });
 }
