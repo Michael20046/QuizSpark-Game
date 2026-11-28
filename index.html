@@ -1334,6 +1334,8 @@ const getCommunityPollResultsCall=httpsCallable(functions,"getCommunityPollResul
 const submitDailyChallengeAnswerCall=httpsCallable(functions,"submitDailyChallengeAnswer");
 const submitLessonQuizCall=httpsCallable(functions,"submitLessonQuiz");
 const completeLessonCall=httpsCallable(functions,"completeLesson");
+const startStoryPageReadCall=httpsCallable(functions,"startStoryPageRead");
+const completeStoryPageReadCall=httpsCallable(functions,"completeStoryPageRead");
 const googleProvider=new GoogleAuthProvider();
 googleProvider.setCustomParameters({prompt:"select_account"});
 
@@ -5380,46 +5382,30 @@ const QUIZSPARK_STORY_READING_REWARDS_KEY="quizspark-story-reading-rewards-v1";
 async function awardStoryReadingPoints(storyId,pageIndex,isFinalPage){
  if(!currentUser||!activeStory)return;
  const message=document.getElementById("storyPointsMessage");
- const readingDelayMs=20000;
  if(message)message.textContent="📖 Keep this page open and read for 20 seconds to earn its points.";
- setTimeout(async()=>{
-  if(!currentUser||!activeStory||activeStory.id!==storyId||activeStoryPage!==pageIndex)return;
-  await saveStoryReadingRewardAfterReading(storyId,pageIndex,isFinalPage);
- },readingDelayMs);
+ try{
+  await startStoryPageReadCall({storyId,pageIndex});
+  setTimeout(async()=>{
+   if(!currentUser||!activeStory||activeStory.id!==storyId||activeStoryPage!==pageIndex)return;
+   await saveStoryReadingRewardAfterReading(storyId,pageIndex);
+  },20000);
+ }catch(error){
+  console.warn("Story reading session could not be started.",error);
+  if(message)message.textContent="Reading points could not be started. Please check your connection and reopen this page.";
+ }
 }
-async function saveStoryReadingRewardAfterReading(storyId,pageIndex,isFinalPage){
+async function saveStoryReadingRewardAfterReading(storyId,pageIndex){
  if(!currentUser||!activeStory||activeStory.id!==storyId||activeStoryPage!==pageIndex)return;
- const rewardKey=storyId+":page:"+pageIndex;
- const completionKey=storyId+":completed";
- const ref=doc(db,"players",currentUser.uid);
  const message=document.getElementById("storyPointsMessage");
  try{
-  let pageAwarded=false,completionAwarded=false;
-  await runTransaction(db,async tx=>{
-   const snap=await tx.get(ref);
-   if(!snap.exists())throw new Error("Player profile not found.");
-   const data=snap.data();
-   const rewards=Array.isArray(data.storyReadingRewards)?data.storyReadingRewards:[];
-   const next=[...rewards];
-   if(!next.includes(rewardKey)){
-    next.push(rewardKey);pageAwarded=true;
-   }
-   if(isFinalPage&&!next.includes(completionKey)){
-    next.push(completionKey);completionAwarded=true;
-   }
-   if(pageAwarded||completionAwarded){
-    tx.update(ref,{points:(Number(data.points)||0)+(pageAwarded?2:0)+(completionAwarded?10:0),storyReadingRewards:next.slice(-5000),updatedAt:serverTimestamp()});
-   }
-  });
-  if(pageAwarded||completionAwarded){
+  const response=await completeStoryPageReadCall({storyId,pageIndex}),result=response.data||{};
+  if(result.pointsAwarded){
    await loadProfile(currentUser);
-   if(message)message.textContent="✨ You earned "+((pageAwarded?2:0)+(completionAwarded?10:0))+" reading points! Your balance is "+savedPoints+" points.";
-  }else if(message){
-   message.textContent=isFinalPage?"You've already collected the points for this page and book. Keep enjoying the story!":"You've already earned points for this page. Continue reading to earn points on new pages.";
-  }
+   if(message)message.textContent="✨ You earned "+result.pointsAwarded+" reading points! Your balance is "+savedPoints+" points.";
+  }else if(message)message.textContent="You've already earned points for this page and book. Keep enjoying the story!";
  }catch(error){
   console.warn("Story reading points could not be saved.",error);
-  if(message)message.textContent="Sign in and stay connected to earn and save reading points.";
+  if(message)message.textContent="Your reading points could not be saved. Please reopen this page and try again.";
  }
 }
 
