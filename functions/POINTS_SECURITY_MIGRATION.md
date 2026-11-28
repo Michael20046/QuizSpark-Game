@@ -96,3 +96,18 @@ This means a server endpoint that merely accepts `score`, `correctAnswers`, `que
 - Tournament question selection is a separate path (`tournamentQuestionsForDate`) and must not be assumed covered by the standard quiz endpoint.
 - The current quiz result screen, leaderboard and progress UI read the existing player aggregate fields. Keep those field names and update semantics stable during migration so existing history and displays continue to work.
 - No live Firestore rules, player documents, or deployed Functions were changed during this audit.
+
+
+## Implemented security slice — 28 November 2026
+
+The development branch now includes the first client-write lockdown:
+
+- Browser code creates a new player profile with zero points, zero games and zero correct answers.
+- The browser no longer attempts to update an existing player document when an authentication display name changes.
+- Firestore rules allow profile creation only when the document contains the exact initial profile field set, bounded name/country strings, zero reward totals and empty completion arrays.
+- Direct client updates to every `players/{uid}` document are denied. Trusted Firebase Admin SDK callable functions can continue updating reward/progress fields because Admin SDK operations bypass Firestore client rules.
+- Emulator tests now cover denied point tampering, denied name edits, arbitrary-field injection, cross-user reads and cross-user writes.
+
+Source audit of the current browser `index.html` found only two player-document write operations: initial `setDoc` on profile creation and the former display-name merge update. The latter has been removed. Quiz completion, daily challenge, lesson completion, lesson quizzes, story reading rewards and community poll votes are wired to callable Functions in the browser rather than direct player-document writes.
+
+**Compatibility and rollout warning:** this is a branch-only rules/client change. Existing users retain their stored player documents; the new create rule applies only to new profiles. Before any production release, the callable Functions must be deployed and verified in the target Firebase project, then browser sign-in, profile loading, all reward flows and progress displays must be tested end to end. Functions deployment may require a paid Firebase plan. No live rules or website deployment has been performed.
