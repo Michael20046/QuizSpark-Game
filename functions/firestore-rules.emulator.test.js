@@ -13,6 +13,7 @@ const {
   doc,
   getDoc,
   setDoc,
+  updateDoc,
   getDocs,
   collection
 } = require("firebase/firestore");
