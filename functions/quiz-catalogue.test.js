@@ -51,3 +51,37 @@ test("hash helper is deterministic", () => {
   assert.equal(fnvHash("quizspark"), fnvHash("quizspark"));
   assert.notEqual(fnvHash("quizspark"), fnvHash("quizspark2"));
 });
+
+test("daily tournament matches the original browser selection and option rotation", () => {
+  function originalTournament(date) {
+    const pool = [];
+    Object.entries(BANK).forEach(([category, items]) => {
+      (items || []).forEach((item) => {
+        if (Array.isArray(item) && item.length >= 3) pool.push({ category, item });
+      });
+    });
+    const hash = (value) => {
+      let h = 2166136261;
+      for (let i = 0; i < value.length; i += 1) {
+        h ^= value.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    };
+    pool.sort((a, b) => hash(date + "|" + a.item[0]) - hash(date + "|" + b.item[0]));
+    return pool.slice(0, 5).map(({ category, item }) => {
+      const options = [item[1], ...(item[2] || [])].slice(0, 4);
+      const shift = hash(date + "|" + item[0] + "|options") % options.length;
+      const rotated = options.slice(shift).concat(options.slice(0, shift));
+      return { category, question: item[0], options: rotated, correctIndex: rotated.indexOf(item[1]) };
+    });
+  }
+
+  for (const date of ["2026-01-01", "2026-06-15", "2026-11-28", "2026-12-31"]) {
+    const expected = originalTournament(date);
+    const actual = buildTournamentQuestions(date).map(({ category, question, options, correctIndex }) =>
+      ({ category, question, options, correctIndex })
+    );
+    assert.deepEqual(actual, expected, "tournament behavior must remain unchanged for " + date);
+  }
+});
