@@ -91,3 +91,32 @@ Before any production release:
 ## What this audit did not do
 
 No production code, Firebase Console setting, deployed security rule, user record, or live website behavior was changed. This is a documentation-only audit based on the cited source revisions. Static inspection is not a substitute for testing the live Firebase project.
+
+
+## User-provided deployed-rules snapshot (2026-11-28)
+
+The project owner copied the complete rules displayed in Firebase Console and supplied them for review. This is user-provided evidence, not an independent Firebase API read.
+
+Confirmed from the supplied rules:
+- `isAdmin()` checks the administrator UID but is never used by an `allow` expression; it grants no database privilege.
+- Every authenticated user can read every `players/{userId}` document.
+- An owner can update any field in their own player document. There is no field allow-list or protected-field restriction, so client-side points, scores, progress and reward totals remain writable by the owner.
+- Player creation is owner-only and player deletion is denied.
+- Every authenticated user can read all reviews. Owners can create/update their own review if UID, integer rating 1–5, and non-empty comment length up to 500 characters pass. Other fields are not comprehensively constrained.
+- Review deletion is denied.
+- The supplied live rules do not contain the explicit Connect denials or catch-all rule in the backend-branch draft. Firestore denies unmatched paths by default unless another matching rule grants access; the missing explicit catch-all is not itself an allow-all grant.
+
+### Comparison with backend branch
+
+For the `players` and `reviews` matches, the supplied Console rules are functionally equivalent to the corresponding rules in `firestore.rules` on `backend-foundation`. The branch adds explicit Connect denials and a catch-all deny, but does not remediate broad player reads, owner writes to protected fields, review visibility, or unused admin authorization.
+
+### Required next controls
+
+1. Treat `players/{uid}` as private; expose only approved public fields through separate projection documents or narrowly scoped server responses.
+2. Restrict owner profile edits to an explicit, type-checked allow-list of harmless profile fields.
+3. Move points, scores, lessons, daily challenges, tournaments, story rewards and other authoritative progress writes to trusted server operations before denying client writes.
+4. Move admin player/review listing and moderation behind server-enforced admin authorization.
+5. Decide review visibility and moderation; do not expose raw review documents if they contain fields not intended for public display.
+6. Add emulator tests for cross-user private-profile denial, protected-field tampering denial, owner profile-field allow-list, admin-only reads, and intended review visibility before any rules publication.
+
+No rules were edited in Firebase Console or published. This records the supplied rules text and its comparison with the repository draft; it does not independently verify that Console contents have remained unchanged since they were copied.
