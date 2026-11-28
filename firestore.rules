@@ -37,6 +37,9 @@ service cloud.firestore {
 
     // Connect records are written/read through trusted callable functions.
     // The Admin SDK bypasses these client rules.
+    match /notifications/{notificationId} {
+      allow read, write: if false;
+    }
     match /friendRequests/{requestId} {
       allow read, write: if false;
     }
