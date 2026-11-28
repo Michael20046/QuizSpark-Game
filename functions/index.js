@@ -50,7 +50,6 @@ exports.deleteMyAccount = onCall(
 );
 
 const crypto = require("node:crypto");
-const { QUESTION_CATALOG } = require("./quiz-catalog");
 const {
   ATTEMPT_TTL_MS,
   validateStartRequest,
@@ -58,14 +57,6 @@ const {
   scoreAttempt,
   isAttemptExpired
 } = require("./quiz-engine");
-
-function publicQuestion(question) {
-  return {
-    id: question.id,
-    question: question.q,
-    options: question.options.slice()
-  };
-}
 
 function shuffled(items) {
   const result = items.slice();
@@ -87,11 +78,20 @@ exports.startQuizAttempt = onCall({ region: "us-central1" }, async (request) => 
     throw new HttpsError("invalid-argument", "This pilot supports General Knowledge at Beginner difficulty, with 1–5 questions.");
   }
 
-  const eligible = QUESTION_CATALOG.filter((q) =>
-    q.category === config.category && q.difficulty === config.difficulty
-  );
+  // Correct answers live only in this Admin-SDK-only Firestore collection.
+  // Never commit answer keys to this public repository.
+  const catalogueSnap = await db.collection("quizQuestionBank")
+    .where("category", "==", config.category)
+    .where("difficulty", "==", config.difficulty)
+    .where("active", "==", true)
+    .limit(100)
+    .get();
+  const eligible = catalogueSnap.docs.map((doc) => ({ id: doc.id, ...doc.data() }))
+    .filter((q) => typeof q.question === "string"
+      && Array.isArray(q.options) && q.options.length === 4
+      && Number.isInteger(q.correctIndex) && q.correctIndex >= 0 && q.correctIndex <= 3);
   if (eligible.length < config.questionCount) {
-    throw new HttpsError("failed-precondition", "There are not enough approved questions for this quiz.");
+    throw new HttpsError("failed-precondition", "The approved quiz catalogue is not ready yet.");
   }
 
   const selected = shuffled(eligible).slice(0, config.questionCount);
@@ -112,7 +112,11 @@ exports.startQuizAttempt = onCall({ region: "us-central1" }, async (request) => 
   return {
     attemptId,
     expiresAt,
-    questions: selected.map(publicQuestion)
+    questions: selected.map((q) => ({
+      id: q.id,
+      question: q.question,
+      options: q.options.slice()
+    }))
   };
 });
 
@@ -148,8 +152,14 @@ exports.submitQuizAttempt = onCall({ region: "us-central1" }, async (request) =>
       throw new HttpsError("invalid-argument", "Submit one valid answer for every question.");
     }
 
-    const questions = questionIds.map((id) => QUESTION_CATALOG.find((q) => q.id === id));
-    if (questions.some((q) => !q)) {
+    const questionRefs = questionIds.map((id) => db.collection("quizQuestionBank").doc(id));
+    const questionSnaps = [];
+    for (const ref of questionRefs) questionSnaps.push(await tx.get(ref));
+    const questions = questionSnaps.map((snap) => snap.exists ? ({
+      id: snap.id,
+      correctIndex: snap.data().correctIndex
+    }) : null);
+    if (questions.some((q) => !q || !Number.isInteger(q.correctIndex) || q.correctIndex < 0 || q.correctIndex > 3)) {
       throw new HttpsError("failed-precondition", "The approved question set is unavailable.");
     }
     const score = scoreAttempt(questions, answers);
