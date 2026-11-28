@@ -1,0 +1,58 @@
+name: Backend scaffold checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "functions/**"
+      - "firebase.json"
+      - ".firebaserc"
+      - ".github/workflows/backend-check.yml"
+  push:
+    branches: [backend-foundation]
+    paths:
+      - "functions/**"
+      - "firebase.json"
+      - ".firebaserc"
+      - ".github/workflows/backend-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  syntax-and-config:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java for Firebase Emulator
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install backend dependencies
+        working-directory: functions
+        run: npm install --no-audit --no-fund
+
+      - name: Run backend unit tests and syntax checks
+        working-directory: functions
+        run: |
+          npm run check
+          npm test
+
+      - name: Run Auth and Firestore Emulator integration test
+        working-directory: .
+        run: npm --prefix functions run test:emulator
+
+      - name: Validate package and Firebase configuration JSON
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('functions/package.json','utf8'))"
+          node -e "JSON.parse(require('fs').readFileSync('firebase.json','utf8'))"
+          node -e "JSON.parse(require('fs').readFileSync('.firebaserc','utf8'))"
