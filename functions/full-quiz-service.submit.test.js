@@ -139,7 +139,7 @@ test("submission rejects expired attempts and malformed answers", async () => {
   }), (error) => error.code === "deadline-exceeded");
 
   const invalidDb = fakeDb({
-    "quizAttempts/11111111-1111-4111-8111-111111111111": seedAttempt(),
+    "quizAttempts/11111111-1111-4111-8111-111111111111": seedAttempt({ correctAnswers: {} }),
     "players/player-1": seedPlayer()
   });
   await assert.rejects(submitFullQuizAttempt({
