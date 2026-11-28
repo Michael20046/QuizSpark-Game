@@ -6,6 +6,7 @@
  */
 
 const { getAdminDashboardData } = require("./admin-service");
+const { getLeaderboard, getTournamentStandings } = require("./public-read-service");
 const { submitCommunityPollVote } = require("./community-poll-service");
 const { getCommunityPollResults } = require("./community-poll-results-service");
 const { submitDailyChallengeAnswer } = require("./daily-challenge-service");
@@ -148,4 +149,12 @@ exports.listConnectNotifications = onCall({ region: "us-central1" }, async (requ
 );
 exports.markConnectNotificationRead = onCall({ region: "us-central1" }, async (request) =>
   markConnectNotificationRead({ db, uid: request.auth && request.auth.uid, data: request.data, HttpsError })
+);
+
+exports.getLeaderboard = onCall({ region: "us-central1" }, async (request) =>
+  getLeaderboard({ db, uid: request.auth && request.auth.uid, HttpsError })
+);
+
+exports.getTournamentStandings = onCall({ region: "us-central1" }, async (request) =>
+  getTournamentStandings({ db, uid: request.auth && request.auth.uid, data: request.data, HttpsError })
 );
