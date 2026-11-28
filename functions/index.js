@@ -81,13 +81,12 @@ exports.startQuizAttempt = onCall({ region: "us-central1" }, async (request) => 
   // Correct answers live only in this Admin-SDK-only Firestore collection.
   // Never commit answer keys to this public repository.
   const catalogueSnap = await db.collection("quizQuestionBank")
-    .where("category", "==", config.category)
-    .where("difficulty", "==", config.difficulty)
     .where("active", "==", true)
     .limit(100)
     .get();
   const eligible = catalogueSnap.docs.map((doc) => ({ id: doc.id, ...doc.data() }))
-    .filter((q) => typeof q.question === "string"
+    .filter((q) => q.category === config.category && q.difficulty === config.difficulty
+      && typeof q.question === "string"
       && Array.isArray(q.options) && q.options.length === 4
       && Number.isInteger(q.correctIndex) && q.correctIndex >= 0 && q.correctIndex <= 3);
   if (eligible.length < config.questionCount) {
