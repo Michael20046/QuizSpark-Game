@@ -3835,9 +3835,10 @@ $("quitBtn").onclick=()=>{
  refreshStartButton();
 };
 
-/* FINISH AND SAVE SCORE */
+/* FINISH — SERVER AWARDS THE AUTHORITATIVE RESULT */
 async function finishQuiz(){
  if(!gameRunning||saving)return;
+ if(!activeQuizAttemptId){setMessage("gameMessage","This quiz session is not connected to the server. Please start again.","error");return;}
  gameRunning=false;saving=true;
  $("shareQuizResultBtn").classList.add("hidden");
  $("quizGame").classList.add("quiz-complete");
@@ -3845,50 +3846,32 @@ async function finishQuiz(){
  $("question").textContent="Quiz Completed! 🎉";
  $("progressFill").style.width="100%";
  $("nextBtn").classList.add("hidden");$("quitBtn").disabled=true;
- setMessage("gameMessage","You scored "+score+" points. Saving your result...");
+ setMessage("gameMessage","Submitting your answers securely...");
  try{
-  const ref=doc(db,"players",currentUser.uid);
-  const earnedCorrect=score/10;
-  await runTransaction(db,async tx=>{
-   const snap=await tx.get(ref);
-   if(!snap.exists())throw new Error("Player profile not found.");
-   const data=snap.data();
-   const alreadyEntered=quizMode==="tournament"&&tournamentDate&&data.dailyTournamentDate===tournamentDate;
-   const update={updatedAt:serverTimestamp()};
-   if(!alreadyEntered){
-    update.points=(Number(data.points)||0)+score;
-    update.gamesPlayed=(Number(data.gamesPlayed)||0)+1;
-    update.correctAnswers=(Number(data.correctAnswers)||0)+earnedCorrect;
-    if(quizMode==="standard"){
-     const stats=data.quizLevelStats&&typeof data.quizLevelStats==="object"?data.quizLevelStats:{attempts:0,correct:0,total:0};
-     update.quizLevelStats={
-      attempts:(Number(stats.attempts)||0)+1,
-      correct:(Number(stats.correct)||0)+earnedCorrect,
-      total:(Number(stats.total)||0)+quizQuestions.length
-     };
-    }
-   }
-   if(quizMode==="tournament"&&tournamentDate&&!alreadyEntered){
-    update.dailyTournamentDate=tournamentDate;
-    update.dailyTournamentScore=score;
-    update.dailyTournamentCorrect=earnedCorrect;
-    update.dailyTournamentUpdatedAt=serverTimestamp();
-   }
-   tx.update(ref,update);
-  });
-  clearQuizDraft();
-  if(quizMode==="tournament"&&tournamentDate){try{localStorage.setItem("quizspark-tournament-entry-v1-"+currentUser.uid+"-"+tournamentDate,"completed");}catch(error){}}
+  const response=await submitFullQuizAttemptCall({attemptId:activeQuizAttemptId});
+  const result=response.data;
+  score=Number(result.points)||0;
+  $("gamePoints").textContent=String(score);
+  clearQuizDraft();activeQuizAttemptId=null;
+  if(quizMode==="tournament"&&result.date){
+   tournamentDate=result.date;
+   try{localStorage.setItem("quizspark-tournament-entry-v1-"+currentUser.uid+"-"+result.date,"completed");}catch(error){}
+  }
   await loadProfile(currentUser);
   renderQuizLevelProgress();
   saveRecentQuizHistory();
   trackAnalytics("quiz_complete",{category:selectedCategory,score:score,question_count:quizQuestions.length});
-  setMessage("gameMessage",(quizMode==="tournament"?"🏆 Tournament completed! ":"🏆 Congratulations! ")+(quizMode==="tournament"?"Your tournament score is "+score+" / 50. ":"You earned "+score+" points. ")+"Your new balance is "+savedPoints+".","success");
+  const label=result.alreadyEntered?"Today's tournament entry was already completed. No extra points were awarded. ":
+   quizMode==="tournament"?"🏆 Tournament completed! ":"🏆 Congratulations! ";
+  setMessage("gameMessage",label+(quizMode==="tournament"?"Your tournament result is "+result.correct+" / "+result.total+". ":"You earned "+score+" points. ")+
+   "Your new balance is "+savedPoints+".","success");
   if(quizMode==="tournament")await loadDailyTournamentLeaderboard();
   $("shareQuizResultBtn").classList.remove("hidden");$("challengeFriendBtn").classList.remove("hidden");
   await loadLeaderboard();
  }catch(e){
   gameRunning=true;
-  setMessage("gameMessage","Your score could not be saved: "+friendlyError(e)+" Tap the button below to try saving again.","error");
+  $("quizGame").classList.remove("quiz-complete");
+  setMessage("gameMessage","Your result could not be submitted: "+friendlyError(e)+" Your server-checked answers are saved; tap below to retry.","error");
   $("nextBtn").classList.remove("hidden");$("nextBtn").textContent="Retry Saving Score";
   $("nextBtn").onclick=()=>{if(gameRunning&&questionIndex>=quizQuestions.length)finishQuiz();};
  }finally{
@@ -3917,26 +3900,41 @@ function tournamentQuestionsForDate(date){
   return {q:item[0],a:rotated,correct:rotated.indexOf(item[1]),category};
  });
 }
-function startDailyTournament(){
+async function startDailyTournament(){
  if(!currentUser||gameRunning||saving)return;
- const today=tournamentToday();
- const key="quizspark-tournament-entry-v1-"+currentUser.uid+"-"+today;
- if(localStorage.getItem(key)==="completed"){
-  setMessage("tournamentDate","You have already completed today's tournament. Come back tomorrow.","error");return;
- }
- const draft=readQuizDraft();
- if(draft&&draft.mode==="tournament"&&draft.tournamentDate===today){
-  startOrResumeQuiz();return;
- }
- quizMode="tournament";tournamentDate=today;
- quizQuestions=tournamentQuestionsForDate(today);
- if(quizQuestions.length!==5){setMessage("tournamentDate","Today's tournament questions are not available. Please try again later.","error");return;}
- questionIndex=0;score=0;answered=false;disabledAnswers=[];gameRunning=true;
- $("quizGame").classList.remove("quiz-complete");
- $("shareQuizResultBtn").classList.add("hidden");$("challengeFriendBtn").classList.add("hidden");
- $("quizSetup").classList.add("hidden");$("quizGame").classList.remove("hidden");
- $("gamePoints").textContent="0";saveQuizDraft();showQuestion();
- trackAnalytics("daily_tournament_start",{date:today,question_count:5});
+ saving=true;
+ try{
+  const draft=readQuizDraft();
+  if(draft&&draft.mode==="tournament"){
+   const response=await getFullQuizAttemptCall({attemptId:draft.attemptId});
+   const data=response.data;
+   activeQuizAttemptId=data.attemptId;quizMode="tournament";tournamentDate=data.date||null;
+   quizQuestions=(data.questions||[]).map(q=>({id:q.id,q:q.question,a:q.options.slice()}));
+   if(!quizQuestions.length)throw new Error("Saved tournament questions are unavailable.");
+   serverCorrectQuestionIds=data.correctQuestionIds||[];
+   const tried=data.triedGuesses||{};
+   questionIndex=Math.min(draft.index,quizQuestions.length-1);
+   score=serverCorrectQuestionIds.length*10;
+   disabledAnswers=tried[quizQuestions[questionIndex].id]||[];
+   answered=serverCorrectQuestionIds.includes(quizQuestions[questionIndex].id);
+   $("gamePoints").textContent=String(score);
+   $("quizGame").classList.remove("quiz-complete");
+   $("shareQuizResultBtn").classList.add("hidden");$("challengeFriendBtn").classList.add("hidden");
+   $("quizSetup").classList.add("hidden");$("quizGame").classList.remove("hidden");
+   gameRunning=true;showQuestion();return;
+  }
+  const response=await startFullQuizAttemptCall({mode:"tournament"});
+  await activateServerAttempt(response.data);
+  trackAnalytics("daily_tournament_start",{date:tournamentDate,question_count:quizQuestions.length});
+ }catch(e){
+  if(e?.code==="already-exists"){
+   setMessage("tournamentDate","You have already completed today's tournament. Come back tomorrow.","error");
+  }else if(e?.code==="deadline-exceeded"||e?.code==="not-found"){
+   clearQuizDraft();setMessage("tournamentDate","Your saved tournament expired. Please start today's tournament again.","error");
+  }else{
+   setMessage("tournamentDate","Could not start today's tournament: "+friendlyError(e),"error");
+  }
+ }finally{saving=false;refreshStartButton();}
 }
 async function loadDailyTournamentLeaderboard(){
  const host=$("dailyTournamentLeaderboard");if(!host)return;
