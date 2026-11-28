@@ -19,6 +19,7 @@ const { onCall, HttpsError } = require("firebase-functions/v2/https");
 const { deleteAccountRecords } = require("./account-deletion");
 const { hasRecentAuthentication } = require("./account-deletion-policy");
 const { createQuizAttempt, submitQuizAttempt } = require("./quiz-attempts");
+const { startFullQuizAttempt, submitFullQuizAttempt } = require("./full-quiz-service");
 const { sendFriendRequest, respondToFriendRequest, createConnectGroup, joinConnectGroup, blockConnectMember, unblockConnectMember, reportConnectMember, removeConnectGroupMember, listPublicConnectGroups, listConnectFriends, listConnectFriendRequests, listConnectNotifications, markConnectNotificationRead } = require("./connect-service");
 
 const { sendDirectMessage, sendGroupMessage, listDirectMessages, listGroupMessages } = require("./messaging-service");
@@ -63,6 +64,14 @@ exports.deleteMyAccount = onCall({ region: "us-central1" }, async (request) => {
   await deleteAccountRecords(uid, { db, auth });
   return { success: true };
 });
+
+exports.startFullQuizAttempt = onCall({ region: "us-central1" }, async (request) =>
+  startFullQuizAttempt({ db, uid: request.auth && request.auth.uid, data: request.data, HttpsError })
+);
+
+exports.submitFullQuizAttempt = onCall({ region: "us-central1" }, async (request) =>
+  submitFullQuizAttempt({ db, uid: request.auth && request.auth.uid, data: request.data, HttpsError })
+);
 
 exports.startQuizAttempt = onCall({ region: "us-central1" }, async (request) =>
   createQuizAttempt({ db, uid: request.auth && request.auth.uid, data: request.data, HttpsError })
