@@ -10,51 +10,53 @@ Pull request: https://github.com/Michael20046/QuizSpark-Game/pull/24
 - State: open
 - Draft: yes
 - Merged: no
-- GitHub mergeable: false
-- Merge state: dirty
-- Updated: 2026-11-28T19:15:50Z
-- Head commit: `d6071b1b755cdce66ed53e0ba611142f9774673b`
-- Current base commit: `c28b95bd4c0330f6c4118da5261c066fc2ed7d53`
-- Merge base: `6778f6e0e715b0bae3d9d4be98346371828f560e`
-- Branch comparison: backend-foundation is 125 commits ahead and 1 commit behind main; branches have diverged.
-- Current comparison reports 42 changed files, all additions except the modified main `index.html`.
+- Latest observed GitHub mergeability: mergeable
+- Latest observed merge state: clean
+- Head commit: `b2a6f317d617403bc81186ffd2136c763a339770`
+- Base commit: `c28b95bd4c0330f6c4118da5261c066fc2ed7d53`
+- Changed files reported by the PR: 69
+- Additions/deletions reported by the PR: 6,138 / 216
 
-## Identified divergence
+These are point-in-time GitHub API results from 2026-11-28. Recheck before any merge because the branch or base may move.
 
-The single commit on main after the merge base is:
-- `c28b95bd4c0330f6c4118da5261c066fc2ed7d53`
-- Message: `Enable backend security checks for pull requests`
-- It adds `.github/workflows/backend-check.yml`.
+## Latest automated checks
 
-The backend branch also has a version of `.github/workflows/backend-check.yml`, with additional path filters for Firestore rules and Connect files. The same workflow file is therefore present on both diverged branches with different contents. This is a likely conflict contributor and must be reconciled deliberately; do not assume GitHub's dirty merge state is harmless.
+Two Backend scaffold checks for head `b2a6f31` completed successfully:
 
-## Pull request description drift
+- Run 46195246091: https://github.com/Michael20046/QuizSpark-Game/actions/runs/46195246091
+- Run 46195241648: https://github.com/Michael20046/QuizSpark-Game/actions/runs/46195241648
 
-The PR description currently says the callable account-deletion scaffold is limited to `players/{uid}` and `reviews/{uid}`, and describes the backend foundation in narrower terms. The current branch diff contains substantially more:
-- Connect client and callable services
-- messaging and group functionality
-- quiz-attempt backend pilot
-- Firestore rules and indexes
-- account-deletion logic and emulator tests
-- multiple security, data-access and release-readiness audit documents
-- a two-line production `index.html` modification
+Earlier runs for commits `93858b9`, `7aca900`, and `abe29ca` include failures, but those are superseded by the successful checks on the current observed head. The successful checks are automated source/unit/emulator checks; they do not establish production Firebase deployment or full browser end-to-end readiness.
 
-The PR body should be updated to accurately describe current contents before the PR is considered for review. Do not treat the current description as a complete change inventory.
+## Pull request contents
 
-## CI evidence
+The current PR diff includes:
 
-Latest listed backend workflow run:
-- Run ID: `46176628290`
-- Head SHA: `ff58b6f3ce228bcd5fd7b8f92393c6500b8fd499`
-- Conclusion: success
-- URL: https://github.com/Michael20046/QuizSpark-Game/actions/runs/46176628290
+- Quiz frontend integration and server-side quiz-attempt/reward services
+- Firebase Functions, Firestore rules and indexes
+- Connect, messaging and group-related services/client integration
+- Daily challenge, lessons, stories, community poll and account-deletion services
+- Emulator/unit tests and release/security audit documents
+- A modification to the production `index.html`
 
-This successful run is on an earlier code commit than the current branch head `d6071b1b...`. Subsequent changes recorded after that run are documentation-only according to the recent work history, but the latest head has not itself been shown to have a matching CI run in the queried recent-run list. Do not claim the current PR head has a fresh passing CI result without running/observing it.
+The PR description should be checked against this complete scope before review. The PR remains a draft.
 
-## Release implications
+## Release blockers and decisions still required
 
-- PR #24 remains a draft and is not merged.
-- It is not safe to merge while GitHub reports `mergeable: false` / `mergeable_state: dirty`.
-- Do not resolve the workflow conflict by blindly choosing either side; retain the main branch pull-request checks and the backend branch's relevant path filters, then validate the resulting workflow.
-- Review the full 42-file diff and refresh the PR description before any merge decision.
-- No merge, rebase, deployment, production code change, or Firebase setting change was performed for this checkpoint.
+The source audit in `docs/backend-release-readiness-audit.md` identifies unresolved issues, including broad cross-user player-profile reads, broad review reads, App Check enforcement assessment, account-deletion coverage/policy, and incomplete browser end-to-end verification.
+
+The frontend now calls Firebase callable functions, while `firebase.json` configures Functions deployment. Those callable functions are not confirmed deployed to the production Firebase project. Deploying Cloud Functions may require a Firebase Blaze billing upgrade and can incur charges. No billing change or paid deployment is authorized.
+
+The current Firestore rules and client data-access patterns also need a coordinated migration; do not tighten rules blindly because existing site features may stop working.
+
+## Release sequence
+
+1. Finish source/diff and security review on this branch.
+2. Resolve any remaining review findings and confirm the PR's final mergeability and checks.
+3. Confirm the production Firebase configuration, required billing plan, and exact deployment costs/approval.
+4. Obtain explicit approval before any billing upgrade, merge, or production deployment.
+5. Deploy required backend services before enabling frontend features that call them.
+6. Verify the live website in a real browser/account, including signup/sign-in and the enabled features.
+7. Check Google review status after the website release and live verification, not as a prerequisite to releasing the website.
+
+No merge, deployment, billing change, or production Firebase change was performed while updating this checkpoint.
