@@ -15,6 +15,11 @@ function friendshipId(uidA, uidB) {
   return [uidA, uidB].sort().join("_");
 }
 
+function addNotification(tx, db, { recipientUid, actorUid, type, title, body, entityId, now }) {
+  const ref = db.collection("notifications").doc();
+  tx.create(ref, { recipientUid, actorUid, type, title, body, entityId: entityId || null, read: false, createdAt: now() });
+}
+
 function requireUid(uid, HttpsError) {
   if (!uid) throw new HttpsError("unauthenticated", "Please sign in first.");
 }
@@ -53,6 +58,7 @@ async function sendFriendRequest({ db, uid, data, now = Date.now, HttpsError }) 
       fromUid: uid, toUid, status: "pending",
       createdAt: now(), expiresAt: now() + FRIEND_REQUEST_TTL_MS
     });
+    addNotification(tx, db, { recipientUid: toUid, actorUid: uid, type: "friend_request", title: "New friend request", body: "Someone wants to connect with you on QuizSpark.", entityId: requestRef.id, now });
     return { success: true, status: "pending" };
   });
 }
@@ -85,6 +91,7 @@ async function respondToFriendRequest({ db, uid, data, now = Date.now, HttpsErro
       tx.create(friendshipRef, {
         memberUids: [fromUid, uid].sort(), createdAt: now()
       });
+      addNotification(tx, db, { recipientUid: fromUid, actorUid: uid, type: "friend_accepted", title: "Friend request accepted", body: "Your QuizSpark connection request was accepted.", entityId: friendshipRef.id, now });
     }
     tx.update(requestRef, { status: decision === "accept" ? "accepted" : "declined", updatedAt: now() });
     return { success: true, status: decision === "accept" ? "accepted" : "declined" };
@@ -297,6 +304,36 @@ async function listConnectFriendRequests({ db, uid, HttpsError }) {
   };
 }
 
+
+async function listConnectNotifications({ db, uid, data, HttpsError }) {
+  requireUid(uid, HttpsError);
+  const requestedLimit = Number(data && data.limit);
+  const pageSize = Number.isInteger(requestedLimit) ? Math.max(1, Math.min(requestedLimit, 50)) : 30;
+  const snapshot = await db.collection("notifications")
+    .where("recipientUid", "==", uid)
+    .orderBy("createdAt", "desc")
+    .limit(pageSize)
+    .get();
+  return { notifications: snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })) };
+}
+
+async function markConnectNotificationRead({ db, uid, data, now = Date.now, HttpsError }) {
+  requireUid(uid, HttpsError);
+  const notificationId = data && data.notificationId;
+  if (typeof notificationId !== "string" || !SAFE_ID.test(notificationId)) {
+    throw new HttpsError("invalid-argument", "A valid notification is required.");
+  }
+  const ref = db.collection("notifications").doc(notificationId);
+  await db.runTransaction(async tx => {
+    const notification = await tx.get(ref);
+    if (!notification.exists || notification.data().recipientUid !== uid) {
+      throw new HttpsError("not-found", "That notification could not be found.");
+    }
+    if (!notification.data().read) tx.update(ref, { read: true, readAt: now() });
+  });
+  return { success: true, status: "read" };
+}
+
 module.exports = {
   sendFriendRequest,
   respondToFriendRequest,
@@ -309,6 +346,8 @@ module.exports = {
   listPublicConnectGroups,
   listConnectFriends,
   listConnectFriendRequests,
+  listConnectNotifications,
+  markConnectNotificationRead,
   friendRequestId,
   friendshipId
 };
