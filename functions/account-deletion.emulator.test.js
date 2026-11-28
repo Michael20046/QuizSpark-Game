@@ -17,6 +17,7 @@ test("Firebase Emulator: removes caller-owned records and preserves unrelated/sh
   const db = getFirestore(app);
   let uid;
   let otherUid;
+  let ownerUid;
   const fixturePaths = [];
 
   async function seed(path, data) {
@@ -36,6 +37,11 @@ test("Firebase Emulator: removes caller-owned records and preserves unrelated/sh
       password: "test-password-123",
     });
     otherUid = otherUser.uid;
+    const ownerUser = await auth.createUser({
+      email: "emulator-account-owner@example.test",
+      password: "test-password-123",
+    });
+    ownerUid = ownerUser.uid;
 
     await seed(`players/${uid}`, { name: "Deleting Account", points: 42 });
     await seed(`reviews/${uid}`, { uid, rating: 5, comment: "Delete this review" });
@@ -58,6 +64,17 @@ test("Firebase Emulator: removes caller-owned records and preserves unrelated/sh
     await seed("notifications/delete-recipient", { recipientUid: uid, actorUid: otherUid });
     await seed("notifications/delete-actor", { recipientUid: otherUid, actorUid: uid });
     await seed("notifications/keep-notification", { recipientUid: otherUid, actorUid: "someone-else" });
+
+    // A regular membership is removed without deleting the group or owner.
+    await seed("connectGroups/shared-group", {
+      ownerUid: otherUid, memberCount: 2, status: "active", visibility: "public"
+    });
+    await seed(`connectGroups/shared-group/members/${uid}`, {
+      uid, role: "member", status: "active"
+    });
+    await seed(`connectGroups/shared-group/members/${otherUid}`, {
+      uid: otherUid, role: "owner", status: "active"
+    });
 
     // Shared catalogue content and policy-sensitive social data are untouched.
     await seed("quizQuestionBank/shared-question", {
@@ -97,9 +114,30 @@ test("Firebase Emulator: removes caller-owned records and preserves unrelated/sh
       assert.equal((await db.doc(path).get()).exists, true, path + " should remain");
     }
     assert.equal((await auth.getUser(otherUid)).uid, otherUid);
+    const group = await db.doc("connectGroups/shared-group").get();
+    assert.equal(group.data().memberCount, 1);
+    assert.equal((await db.doc(`connectGroups/shared-group/members/${uid}`).get()).data().status, "removed");
+    assert.equal((await db.doc(`connectGroups/shared-group/members/${otherUid}`).get()).data().status, "active");
+
+    // An owner account must be blocked before any deletion begins.
+    await seed(`players/${ownerUid}`, { name: "Group Owner" });
+    await seed(`connectGroups/owned-by-deleting-user`, {
+      ownerUid, memberCount: 1, status: "active", visibility: "public"
+    });
+    await seed(`connectGroups/owned-by-deleting-user/members/${ownerUid}`, {
+      uid: ownerUid, role: "owner", status: "active"
+    });
+    await assert.rejects(
+      deleteAccountRecords(ownerUid, { db, auth }),
+      (error) => error.code === "failed-precondition"
+    );
+    assert.equal((await auth.getUser(ownerUid)).uid, ownerUid);
+    assert.equal((await db.doc(`players/${ownerUid}`).get()).exists, true);
+    assert.equal((await db.doc("connectGroups/owned-by-deleting-user").get()).exists, true);
   } finally {
     if (uid) await auth.deleteUser(uid).catch(() => {});
     if (otherUid) await auth.deleteUser(otherUid).catch(() => {});
+    if (ownerUid) await auth.deleteUser(ownerUid).catch(() => {});
     for (const path of fixturePaths) await db.doc(path).delete().catch(() => {});
     await deleteApp(app);
   }
