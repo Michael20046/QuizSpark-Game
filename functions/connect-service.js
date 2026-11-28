@@ -210,6 +210,93 @@ async function removeConnectGroupMember({ db, uid, data, now = Date.now, HttpsEr
   });
 }
 
+
+async function listPublicConnectGroups({ db, uid, data, HttpsError }) {
+  requireUid(uid, HttpsError);
+  const requestedLimit = Number(data && data.limit);
+  const pageSize = Number.isInteger(requestedLimit) ? Math.max(1, Math.min(requestedLimit, 30)) : 20;
+  const snapshot = await db.collection("connectGroups")
+    .where("status", "==", "active")
+    .where("visibility", "==", "public")
+    .orderBy("createdAt", "desc")
+    .limit(pageSize)
+    .get();
+  const groups = await Promise.all(snapshot.docs.map(async groupDoc => {
+    const group = groupDoc.data();
+    const membership = await groupDoc.ref.collection("members").doc(uid).get();
+    return {
+      groupId: groupDoc.id,
+      name: group.name,
+      description: group.description || "",
+      ownerUid: group.ownerUid,
+      memberCount: Number(group.memberCount) || 0,
+      isMember: membership.exists && membership.data().status === "active",
+      createdAt: group.createdAt || null
+    };
+  }));
+  return { groups };
+}
+
+async function listConnectFriends({ db, uid, HttpsError }) {
+  requireUid(uid, HttpsError);
+  const snapshot = await db.collection("friendships")
+    .where("memberUids", "array-contains", uid)
+    .limit(100)
+    .get();
+  const friends = await Promise.all(snapshot.docs.map(async friendship => {
+    const otherUid = (friendship.data().memberUids || []).find(memberUid => memberUid !== uid);
+    if (!otherUid) return null;
+    const [profile, outgoingBlock, incomingBlock] = await Promise.all([
+      db.collection("players").doc(otherUid).get(),
+      db.collection("userBlocks").doc(uid + "_" + otherUid).get(),
+      db.collection("userBlocks").doc(otherUid + "_" + uid).get()
+    ]);
+    if (!profile.exists || outgoingBlock.exists || incomingBlock.exists) return null;
+    const data = profile.data();
+    return {
+      uid: otherUid,
+      displayName: typeof data.displayName === "string" ? data.displayName.slice(0, 80) : "QuizSpark member",
+      photoURL: typeof data.photoURL === "string" ? data.photoURL.slice(0, 500) : null
+    };
+  }));
+  return { friends: friends.filter(Boolean) };
+}
+
+async function listConnectFriendRequests({ db, uid, HttpsError }) {
+  requireUid(uid, HttpsError);
+  const [incomingSnapshot, outgoingSnapshot] = await Promise.all([
+    db.collection("friendRequests").where("toUid", "==", uid).where("status", "==", "pending").limit(50).get(),
+    db.collection("friendRequests").where("fromUid", "==", uid).where("status", "==", "pending").limit(50).get()
+  ]);
+  const hydrate = async (requestDoc, direction) => {
+    const request = requestDoc.data();
+    const otherUid = direction === "incoming" ? request.fromUid : request.toUid;
+    const [profile, outgoingBlock, incomingBlock] = await Promise.all([
+      db.collection("players").doc(otherUid).get(),
+      db.collection("userBlocks").doc(uid + "_" + otherUid).get(),
+      db.collection("userBlocks").doc(otherUid + "_" + uid).get()
+    ]);
+    if (!profile.exists || outgoingBlock.exists || incomingBlock.exists) return null;
+    const data = profile.data();
+    return {
+      requestId: requestDoc.id,
+      uid: otherUid,
+      displayName: typeof data.displayName === "string" ? data.displayName.slice(0, 80) : "QuizSpark member",
+      direction,
+      createdAt: request.createdAt || null,
+      expiresAt: request.expiresAt || null
+    };
+  };
+  const [incoming, outgoing] = await Promise.all([
+    Promise.all(incomingSnapshot.docs.map(doc => hydrate(doc, "incoming"))),
+    Promise.all(outgoingSnapshot.docs.map(doc => hydrate(doc, "outgoing")))
+  ]);
+  return {
+    incoming: incoming.filter(Boolean),
+    outgoing: outgoing.filter(Boolean)
+  };
+}
+
 module.exports = {
   sendFriendRequest,
   respondToFriendRequest,
@@ -219,6 +306,9 @@ module.exports = {
   unblockConnectMember,
   reportConnectMember,
   removeConnectGroupMember,
+  listPublicConnectGroups,
+  listConnectFriends,
+  listConnectFriendRequests,
   friendRequestId,
   friendshipId
 };
