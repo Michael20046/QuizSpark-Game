@@ -6,9 +6,9 @@
     "node": "20"
   },
   "scripts": {
-    "check": "node --check index.js && node --check account-deletion.js && node --check account-deletion.test.js && node --check account-deletion-policy.js && node --check account-deletion-policy.test.js && node --check quiz-engine.js && node --check quiz-engine.test.js && node --check quiz-attempts.js && node --check connect-service.js && node --check quiz-attempts.emulator.test.js && node --check connect-service.emulator.test.js",
+    "check": "node --check index.js && node --check account-deletion.js && node --check account-deletion.test.js && node --check account-deletion-policy.js && node --check account-deletion-policy.test.js && node --check quiz-engine.js && node --check quiz-engine.test.js && node --check quiz-attempts.js && node --check connect-service.js && node --check quiz-attempts.emulator.test.js && node --check connect-service.emulator.test.js && node --check messaging-service.js && node --check messaging-service.emulator.test.js",
     "test": "node --test account-deletion-policy.test.js account-deletion.test.js quiz-engine.test.js",
-    "test:emulator": "firebase --config ../firebase.json emulators:exec --project demo-quizspark --only auth,firestore \"node --test account-deletion.emulator.test.js quiz-attempts.emulator.test.js connect-service.emulator.test.js\""
+    "test:emulator": "firebase --config ../firebase.json emulators:exec --project demo-quizspark --only auth,firestore \"node --test account-deletion.emulator.test.js quiz-attempts.emulator.test.js connect-service.emulator.test.js messaging-service.emulator.test.js\""
   },
   "dependencies": {
     "firebase-admin": "^13.0.2",
