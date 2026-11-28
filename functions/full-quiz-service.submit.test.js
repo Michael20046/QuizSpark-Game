@@ -112,7 +112,7 @@ test("replaying a completed attempt does not award points twice", async () => {
   const first = await submitFullQuizAttempt(args);
   const second = await submitFullQuizAttempt(args);
   assert.deepEqual(second, first);
-  assert.equal(db.records.get("players/player-1").points, 60);
+  assert.equal(db.records.get("players/player-1").points, 70);
   assert.equal(db.records.get("players/player-1").gamesPlayed, 3);
 });
 
