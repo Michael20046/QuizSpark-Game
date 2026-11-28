@@ -77,3 +77,16 @@ integration-tested.
 
 
 The backend-check workflow is now also present on the repository's default branch, so pull-request checks can be triggered normally. This branch update will cause GitHub to evaluate the full unit and emulator test workflow.
+
+## Server-scored quiz pilot (not connected to the website)
+
+The draft branch now contains an isolated pilot for **General Knowledge / Beginner**:
+
+- `startQuizAttempt` selects 1–5 questions from `quiz-catalog.js`, creates a 15-minute server-side attempt, and returns question text/options without answer keys.
+- `submitQuizAttempt` checks the signed-in owner, expiry, exact answer coverage and option ranges. It calculates points using the server-only answer key.
+- A Firestore transaction creates a one-time reward-ledger record, updates the existing player aggregate fields and marks the attempt completed. Re-submission returns the saved result rather than awarding twice.
+- Pure validation/scoring tests run with `npm test`.
+
+This is a **pilot**, not a replacement for the live quiz. The existing site is not calling these functions. The current public question bank includes more categories, difficulty levels, generated Mathematics questions and a separate tournament flow; those are not migrated. Do not change Firestore rules or remove client-side scoring until each flow has a complete server catalogue, a replacement client, emulator coverage and a coordinated rollout.
+
+Before production use, add App Check enforcement after client integration, rate limiting/abuse monitoring, expiry cleanup, full emulator tests for transaction replay and cross-user access, and review the question catalogue. The current Firebase Spark plan cannot deploy Cloud Functions; no billing or deployment action has been taken.
