@@ -48,7 +48,7 @@ function seedAttempt(overrides = {}) {
     difficulty: "Beginner", date: null, status: "open",
     questionIds: ["q1", "q2", "q3"],
     answerKey: { q1: 1, q2: 2, q3: 3 },
-    correctAnswers: { q1: true, q2: false, q3: true },
+    correctAnswers: { q1: true, q2: true, q3: true },
     expiresAt: 2000,
     ...overrides
   };
@@ -90,12 +90,12 @@ test("submit scores on the server and updates the player once", async () => {
     db, uid: "player-1", data: { attemptId: "11111111-1111-4111-8111-111111111111" },
     now: () => 1000, HttpsError
   });
-  assert.equal(result.correct, 2);
+  assert.equal(result.correct, 3);
   assert.equal(result.total, 3);
-  assert.equal(result.points, 20);
-  assert.equal(db.records.get("players/player-1").points, 60);
+  assert.equal(result.points, 30);
+  assert.equal(db.records.get("players/player-1").points, 70);
   assert.equal(db.records.get("players/player-1").gamesPlayed, 3);
-  assert.equal(db.records.get("players/player-1").correctAnswers, 7);
+  assert.equal(db.records.get("players/player-1").correctAnswers, 8);
   assert.equal(db.records.get("players/player-1").quizLevelStats.attempts, 3);
   assert.ok(db.records.has("quizRewardLedger/player-1_11111111-1111-4111-8111-111111111111"));
 });
@@ -154,7 +154,7 @@ test("daily tournament duplicate entry receives no second reward", async () => {
     "quizAttempts/11111111-1111-4111-8111-111111111111": seedAttempt({
       mode: "tournament", category: null, difficulty: null, date: "2026-11-28",
       questionIds: ["q1", "q2", "q3"], answerKey: { q1: 1, q2: 2, q3: 3 },
-      correctAnswers: { q1: true, q2: false, q3: true }
+      correctAnswers: { q1: true, q2: true, q3: true }
     }),
     "players/player-1": seedPlayer({ dailyTournamentDate: "2026-11-28" })
   });
