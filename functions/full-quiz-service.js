@@ -105,10 +105,56 @@ async function startFullQuizAttempt({
   return { attemptId, mode, date, expiresAt, questions: questions.map(publicQuestion) };
 }
 
+
+async function recordFullQuizAnswer({ db, uid, data, now = Date.now, HttpsError }) {
+  if (!uid) throw new HttpsError("unauthenticated", "Please sign in first.");
+  const attemptId = data && data.attemptId;
+  const questionId = data && data.questionId;
+  const selectedIndex = data && data.selectedIndex;
+  if (typeof attemptId !== "string" || !/^[0-9a-f-]{36}$/i.test(attemptId) ||
+      typeof questionId !== "string" || !Number.isInteger(selectedIndex) ||
+      selectedIndex < 0 || selectedIndex > 3) {
+    throw new HttpsError("invalid-argument", "A valid attempt, question and answer choice are required.");
+  }
+  const attemptRef = db.collection("quizAttempts").doc(attemptId);
+  return db.runTransaction(async (tx) => {
+    const snap = await tx.get(attemptRef);
+    if (!snap.exists) throw new HttpsError("not-found", "Quiz attempt not found.");
+    const attempt = snap.data();
+    if (attempt.uid !== uid) throw new HttpsError("permission-denied", "This quiz attempt belongs to another account.");
+    if (attempt.status !== "open" || isAttemptExpired(attempt.expiresAt, now())) {
+      throw new HttpsError("deadline-exceeded", "This quiz attempt has expired. Please start a new quiz.");
+    }
+    if (!Array.isArray(attempt.questionIds) || !attempt.questionIds.includes(questionId)) {
+      throw new HttpsError("invalid-argument", "That question is not part of this quiz.");
+    }
+    const answerKey = attempt.answerKey || {};
+    if (!Number.isInteger(answerKey[questionId]) || answerKey[questionId] < 0 || answerKey[questionId] > 3) {
+      throw new HttpsError("failed-precondition", "The server answer key is unavailable.");
+    }
+    const correctAnswers = attempt.correctAnswers || {};
+    if (Object.prototype.hasOwnProperty.call(correctAnswers, questionId)) {
+      return { isCorrect: true, completed: true };
+    }
+    const guesses = attempt.guesses || {};
+    const tried = Array.isArray(guesses[questionId]) ? guesses[questionId] : [];
+    if (tried.includes(selectedIndex)) {
+      throw new HttpsError("already-exists", "That answer choice has already been tried.");
+    }
+    if (selectedIndex === answerKey[questionId]) {
+      correctAnswers[questionId] = true;
+      tx.update(attemptRef, { correctAnswers, guesses });
+      return { isCorrect: true, completed: true };
+    }
+    guesses[questionId] = [...tried, selectedIndex];
+    tx.update(attemptRef, { guesses });
+    return { isCorrect: false, completed: false, tried: guesses[questionId] };
+  });
+}
+
 async function submitFullQuizAttempt({ db, uid, data, now = Date.now, HttpsError }) {
   if (!uid) throw new HttpsError("unauthenticated", "Please sign in first.");
   const attemptId = data && data.attemptId;
-  const answers = data && data.answers;
   if (typeof attemptId !== "string" || !/^[0-9a-f-]{36}$/i.test(attemptId)) {
     throw new HttpsError("invalid-argument", "A valid quiz attempt ID is required.");
   }
@@ -127,12 +173,15 @@ async function submitFullQuizAttempt({ db, uid, data, now = Date.now, HttpsError
       throw new HttpsError("deadline-exceeded", "This quiz attempt has expired. Please start a new quiz.");
     }
     const ids = Array.isArray(attempt.questionIds) ? attempt.questionIds : [];
-    if (!ids.length || !validateAnswers(answers, ids)) {
-      throw new HttpsError("invalid-argument", "Submit one valid answer for every question.");
-    }
+    if (!ids.length) throw new HttpsError("failed-precondition", "This quiz attempt has no questions.");
     const answerKey = attempt.answerKey || {};
     if (ids.some((id) => !Number.isInteger(answerKey[id]) || answerKey[id] < 0 || answerKey[id] > 3)) {
       throw new HttpsError("failed-precondition", "The server answer key is unavailable.");
+    }
+
+    const correctAnswers = attempt.correctAnswers || {};
+    if (!ids.every((id) => correctAnswers[id] === true)) {
+      throw new HttpsError("failed-precondition", "Answer every question before submitting the quiz.");
     }
 
     const ledgerSnap = await tx.get(ledgerRef);
@@ -145,7 +194,7 @@ async function submitFullQuizAttempt({ db, uid, data, now = Date.now, HttpsError
     }
 
     const player = playerSnap.data();
-    const correct = ids.reduce((n, id) => n + (answers[id] === answerKey[id] ? 1 : 0), 0);
+    const correct = ids.reduce((n, id) => n + (correctAnswers[id] === true ? 1 : 0), 0);
     const points = correct * POINTS_PER_CORRECT;
     const duplicateTournament = attempt.mode === "tournament" && player.dailyTournamentDate === attempt.date;
     const result = {
@@ -188,5 +237,5 @@ async function submitFullQuizAttempt({ db, uid, data, now = Date.now, HttpsError
 
 module.exports = {
   LEVELS, COUNTS, levelUnlocks, shuffle, prepareQuestions, todayUtc,
-  startFullQuizAttempt, submitFullQuizAttempt
+  startFullQuizAttempt, recordFullQuizAnswer, submitFullQuizAttempt
 };
