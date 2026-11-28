@@ -90,3 +90,21 @@ The draft branch now contains an isolated pilot for **General Knowledge / Beginn
 The catalogue is intentionally **not seeded yet**. Before testing these callables end-to-end, create reviewed question documents in `quizQuestionBank` using the fields `category`, `difficulty`, `question`, `options` (exactly four strings), `correctIndex` (0–3), and `active` (boolean). Keep Firestore client rules from granting reads or writes to this collection; only trusted Admin SDK code should access it. No answer keys are committed to this public repository.\n\nThis is a **pilot**, not a replacement for the live quiz. The existing site is not calling these functions. The current public question bank includes more categories, difficulty levels, generated Mathematics questions and a separate tournament flow; those are not migrated. Do not change Firestore rules or remove client-side scoring until each flow has a complete server catalogue, a replacement client, emulator coverage and a coordinated rollout.
 
 Before production use, add App Check enforcement after client integration, rate limiting/abuse monitoring, expiry cleanup, full emulator tests for transaction replay and cross-user access, and review the question catalogue. The current Firebase Spark plan cannot deploy Cloud Functions; no billing or deployment action has been taken.
+
+
+## QuizSpark Connect backend pilot (not deployed)
+
+The draft branch now includes callable-service foundations for friend requests and public groups:
+
+- `sendFriendRequest`: authenticated caller only; rejects self-requests, unknown members, existing friendships and duplicate pending requests.
+- `respondToFriendRequest`: only the intended recipient can accept or decline; acceptance creates a canonical friendship record.
+- `createConnectGroup`: creates a public group and owner membership together.
+- `joinConnectGroup`: joins an active public group and prevents duplicate active membership.
+
+Data model:
+- `friendRequests/{fromUid_toUid}`
+- `friendships/{sortedUidA_sortedUidB}`
+- `connectGroups/{groupId}`
+- `connectGroups/{groupId}/members/{uid}`
+
+These functions use the Admin SDK and are not called by the website. This is not yet a complete social system: block/report, rate limits, private-group invitations, member removal/moderation, notifications, message delivery, pagination, retention rules and Firestore client security rules remain outstanding. Before deployment, add emulator integration tests for cross-user attempts, repeated joins, concurrent membership updates, expiry and abuse limits. Do not expose these collections for direct client writes. No production Firestore rules, billing or deployment changes have been made.
