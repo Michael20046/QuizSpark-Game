@@ -32,9 +32,8 @@ exports.deleteMyAccount = onCall(
 
     // Require a recent sign-in. The client must reauthenticate immediately
     // before calling this function.
-    const authTime = Number(request.auth.token.auth_time || 0);
-    const ageSeconds = Math.floor(Date.now() / 1000) - authTime;
-    if (!authTime || ageSeconds > 300 || ageSeconds < 0) {
+    const authTime = request.auth.token.auth_time;
+    if (!hasRecentAuthentication(authTime, Date.now() / 1000, 300)) {
       throw new HttpsError(
         "failed-precondition",
         "Please sign in again before deleting your account."
