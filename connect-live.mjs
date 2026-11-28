@@ -137,6 +137,9 @@ async function loadGroupMessages() {
 async function loadNotifications() {
   const result = await connect.listNotifications({ limit: 30 });
   $("notificationList").replaceChildren();
+  const unreadCount = result.notifications.filter(notice => !notice.read).length;
+  $("notificationUnreadCount").textContent = String(unreadCount);
+  $("notificationUnreadCount").setAttribute("title", unreadCount + " unread notification" + (unreadCount === 1 ? "" : "s"));
   if (!result.notifications.length) $("notificationList").append(element("p", "You're all caught up.", "muted"));
   for (const notice of result.notifications) {
     const row = element("div", undefined, "item");
