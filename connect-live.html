@@ -6,7 +6,7 @@
 <header><div><div class="brand">✦ QuizSpark <span class="gold">Connect</span></div><small>Account-connected preview · separate from the live website</small></div><div><a href="index.html">Home</a> · <a href="connect-preview.html">Design demo</a></div></header>
 <section class="panel"><h2>Sign in to Connect</h2><p class="muted">Use your existing QuizSpark account. This page never asks for or stores your password outside Firebase Authentication.</p>
 <form id="loginForm" class="formline"><input id="email" type="email" autocomplete="username" placeholder="Email address" required><input id="password" type="password" autocomplete="current-password" placeholder="Password" required><button class="primary">Sign in</button><button type="button" id="googleSignIn">Continue with Google</button></form>
-<div class="row"><span id="accountState" class="muted">Not signed in</span><button id="signOut" class="hidden">Sign out</button></div></section>
+<div class="row"><button type="button" id="passwordReset">Forgot password?</button><span id="accountState" class="muted">Not signed in</span><button id="signOut" class="hidden">Sign out</button></div></section>
 <div id="status" class="status">Sign in first. Connect services are still awaiting deployment, so live data may not load yet.</div>
 <div id="workspace" class="hidden">
 <nav class="panel tabs"><button class="active" data-tab="friends">Friends</button><button data-tab="groups">Groups</button><button data-tab="messagesTab">Messages</button><button data-tab="alerts">Notifications</button></nav>
