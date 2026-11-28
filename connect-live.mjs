@@ -83,6 +83,11 @@ async function loadFriends() {
     }));
     $("requestList").append(row);
   }
+  $("outgoingRequestList").replaceChildren();
+  if (!requests.outgoing.length) $("outgoingRequestList").append(element("p", "No sent requests waiting.", "muted"));
+  for (const request of requests.outgoing) {
+    $("outgoingRequestList").append(element("div", request.displayName + " · " + request.uid + " · Pending", "item"));
+  }
 }
 async function loadGroups() {
   const result = await connect.listPublicGroups({ limit: 30 });
@@ -167,7 +172,8 @@ $("friendForm").addEventListener("submit", async event => {
   try {
     await connect.sendFriendRequest({ toUid: $("friendUid").value.trim() });
     $("friendUid").value = "";
-    status("Friend request sent.", "ok");
+    await loadFriends();
+    status("Friend request sent. It now appears under Sent requests.", "ok");
   } catch (e) { showError(e, "Could not send request"); }
 });
 $("groupForm").addEventListener("submit", async event => {
