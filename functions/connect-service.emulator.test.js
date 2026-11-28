@@ -3,7 +3,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { initializeApp, deleteApp } = require("firebase-admin/app");
 const { getFirestore } = require("firebase-admin/firestore");
-const { sendFriendRequest, respondToFriendRequest, createConnectGroup, joinConnectGroup, blockConnectMember, unblockConnectMember, reportConnectMember, removeConnectGroupMember } = require("./connect-service");
+const { sendFriendRequest, respondToFriendRequest, createConnectGroup, joinConnectGroup, blockConnectMember, unblockConnectMember, reportConnectMember, removeConnectGroupMember, listPublicConnectGroups, listConnectFriends, listConnectFriendRequests } = require("./connect-service");
 class TestHttpsError extends Error { constructor(code, message) { super(message); this.code = code; } }
 
 test("Connect friend requests and group membership use authenticated, idempotent flows", async () => {
@@ -53,6 +53,53 @@ test("Connect friend requests and group membership use authenticated, idempotent
       db.collection("userBlocks").doc("connect-alice_connect-bob").delete().catch(() => {}),
       db.collection("connectReports").doc("report-emulator-001").delete().catch(() => {}),
       ...[alice, bob, stranger].map(uid => db.collection("players").doc(uid).delete())
+    ]);
+    await deleteApp(app);
+  }
+});
+
+
+test("Connect listing callables return only relevant public groups, friends, and pending requests", async () => {
+  assert.ok(process.env.FIRESTORE_EMULATOR_HOST, "Firestore emulator must be running");
+  const app = initializeApp({ projectId: process.env.GCLOUD_PROJECT || "demo-quizspark" }, "connect-list-emulator-test");
+  const db = getFirestore(app);
+  const alice = "list-alice", bob = "list-bob", carol = "list-carol";
+  const groupId = "52345678-1234-4234-8234-123456789abc";
+  const HttpsError = TestHttpsError;
+  try {
+    await Promise.all([
+      db.collection("players").doc(alice).set({ displayName: "Alice" }),
+      db.collection("players").doc(bob).set({ displayName: "Bob" }),
+      db.collection("players").doc(carol).set({ displayName: "Carol" }),
+      db.collection("friendships").doc("list-alice_list-bob").set({ memberUids: [alice, bob] }),
+      db.collection("friendRequests").doc("list-carol_list-alice").set({ fromUid: carol, toUid: alice, status: "pending", createdAt: 100, expiresAt: 999999 }),
+      db.collection("friendRequests").doc("list-alice_list-carol").set({ fromUid: alice, toUid: carol, status: "pending", createdAt: 101, expiresAt: 999999 }),
+      db.collection("connectGroups").doc(groupId).set({ name: "Study Circle", description: "Biology", ownerUid: bob, visibility: "public", status: "active", memberCount: 2, createdAt: 200 })
+    ]);
+    const groups = await listPublicConnectGroups({ db, uid: alice, data: { limit: 10 }, HttpsError });
+    assert.equal(groups.groups.length, 1);
+    assert.equal(groups.groups[0].name, "Study Circle");
+    assert.equal(groups.groups[0].isMember, false);
+
+    const friends = await listConnectFriends({ db, uid: alice, HttpsError });
+    assert.deepEqual(friends.friends.map(friend => friend.uid), [bob]);
+
+    const requests = await listConnectFriendRequests({ db, uid: alice, HttpsError });
+    assert.deepEqual(requests.incoming.map(request => request.uid), [carol]);
+    assert.deepEqual(requests.outgoing.map(request => request.uid), [carol]);
+
+    await db.collection("userBlocks").doc(alice + "_" + bob).set({ blockerUid: alice, blockedUid: bob });
+    const filteredFriends = await listConnectFriends({ db, uid: alice, HttpsError });
+    assert.equal(filteredFriends.friends.length, 0);
+    await assert.rejects(listConnectFriends({ db, uid: null, HttpsError }), e => e.code === "unauthenticated");
+  } finally {
+    await Promise.all([
+      db.collection("connectGroups").doc(groupId).delete().catch(() => {}),
+      db.collection("friendships").doc("list-alice_list-bob").delete().catch(() => {}),
+      db.collection("friendRequests").doc("list-carol_list-alice").delete().catch(() => {}),
+      db.collection("friendRequests").doc("list-alice_list-carol").delete().catch(() => {}),
+      db.collection("userBlocks").doc("list-alice_list-bob").delete().catch(() => {}),
+      ...[alice, bob, carol].map(uid => db.collection("players").doc(uid).delete().catch(() => {}))
     ]);
     await deleteApp(app);
   }
