@@ -23,10 +23,22 @@ function status(message, kind = "") {
   node.textContent = message;
   node.className = "status" + (kind ? " " + kind : "");
 }
+function setBackendStatus(message, kind = "") {
+  const node = $("backendStatus");
+  if (!node) return;
+  node.textContent = "Connect services: " + message;
+  node.className = "muted" + (kind ? " " + kind : "");
+}
 function showError(error, context) {
-  const code = error?.code || "";
-  const detail = code.includes("not-found") || code.includes("unavailable")
-    ? "The Connect backend is not deployed yet."
+  const code = String(error?.code || "");
+  const missingBackend = code.includes("not-found") || code.includes("unavailable");
+  if (missingBackend) {
+    setBackendStatus("not available yet. Your account is signed in, but social features are waiting for the secure Firebase backend deployment.", "err");
+  } else {
+    setBackendStatus("responded, but account data could not be loaded. Check access and try refreshing.", "err");
+  }
+  const detail = missingBackend
+    ? "The secure Connect backend is not available yet. Signing in worked; social features are not active."
     : (error?.message || "Please try again.");
   status(context + ": " + detail, "err");
 }
@@ -248,13 +260,15 @@ onAuthStateChanged(auth, async user => {
     status("Sign in first. This preview uses your Firebase account; it does not create sample messages.", "");
     return;
   }
-  status("Signed in. Connecting to QuizSpark Connect services…");
+  setBackendStatus("checking availability…");
+  status("Signed in. Checking whether Connect services are available…");
   const results = await Promise.allSettled([loadFriends(), loadGroups(), loadNotifications()]);
   const failed = results.filter(r => r.status === "rejected");
   if (failed.length) {
     const first = failed[0].reason;
     showError(first, "Your account is signed in, but Connect data could not load");
   } else {
+    setBackendStatus("connected. Friends, groups and notifications loaded.", "ok");
     status("Connected. Your friends, groups and notifications are loaded.", "ok");
   }
 });
