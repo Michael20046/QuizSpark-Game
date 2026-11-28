@@ -1,0 +1,48 @@
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const { initializeApp, deleteApp } = require("firebase-admin/app");
+const { getFirestore } = require("firebase-admin/firestore");
+const { sendFriendRequest, respondToFriendRequest, createConnectGroup, joinConnectGroup } = require("./connect-service");
+class TestHttpsError extends Error { constructor(code, message) { super(message); this.code = code; } }
+
+test("Connect friend requests and group membership use authenticated, idempotent flows", async () => {
+  assert.ok(process.env.FIRESTORE_EMULATOR_HOST, "Firestore emulator must be running");
+  const app = initializeApp({ projectId: process.env.GCLOUD_PROJECT || "demo-quizspark" }, "connect-emulator-test");
+  const db = getFirestore(app);
+  const alice = "connect-alice", bob = "connect-bob", stranger = "connect-stranger";
+  const groupId = "32345678-1234-4234-8234-123456789abc";
+  const now = Date.now();
+  const error = code => e => e.code === code;
+  try {
+    await Promise.all([alice, bob, stranger].map(uid => db.collection("players").doc(uid).set({ displayName: uid })));
+    await assert.rejects(sendFriendRequest({ db, uid: null, data: { toUid: bob }, HttpsError: TestHttpsError }), error("unauthenticated"));
+    await assert.rejects(sendFriendRequest({ db, uid: alice, data: { toUid: alice }, HttpsError: TestHttpsError }), error("invalid-argument"));
+    await assert.rejects(sendFriendRequest({ db, uid: alice, data: { toUid: "missing-user" }, HttpsError: TestHttpsError }), error("not-found"));
+    await sendFriendRequest({ db, uid: alice, data: { toUid: bob }, now: () => now, HttpsError: TestHttpsError });
+    await assert.rejects(sendFriendRequest({ db, uid: alice, data: { toUid: bob }, now: () => now, HttpsError: TestHttpsError }), error("already-exists"));
+    await assert.rejects(respondToFriendRequest({ db, uid: stranger, data: { fromUid: alice, decision: "accept" }, HttpsError: TestHttpsError }), error("not-found"));
+    assert.deepEqual(await respondToFriendRequest({ db, uid: bob, data: { fromUid: alice, decision: "accept" }, now: () => now, HttpsError: TestHttpsError }), { success: true, status: "accepted" });
+    assert.equal((await db.collection("friendships").doc("connect-alice_connect-bob").get()).exists, true);
+    await assert.rejects(sendFriendRequest({ db, uid: bob, data: { toUid: alice }, HttpsError: TestHttpsError }), error("already-exists"));
+    assert.deepEqual(await createConnectGroup({ db, uid: alice, data: { name: "Biology Study Circle", description: "Revision notes" }, now: () => now, randomUUID: () => groupId, HttpsError: TestHttpsError }), { success: true, groupId });
+    const group = db.collection("connectGroups").doc(groupId);
+    assert.equal((await group.collection("members").doc(alice).get()).data().role, "owner");
+    assert.deepEqual(await joinConnectGroup({ db, uid: bob, data: { groupId }, now: () => now, HttpsError: TestHttpsError }), { success: true, status: "joined" });
+    assert.deepEqual(await joinConnectGroup({ db, uid: bob, data: { groupId }, now: () => now, HttpsError: TestHttpsError }), { success: true, status: "already-member" });
+    assert.equal((await group.get()).data().memberCount, 2);
+    assert.equal((await group.collection("members").doc(bob).get()).exists, true);
+    await assert.rejects(joinConnectGroup({ db, uid: stranger, data: { groupId: "bad-id" }, HttpsError: TestHttpsError }), error("invalid-argument"));
+  } finally {
+    const group = db.collection("connectGroups").doc(groupId);
+    await Promise.all([
+      group.collection("members").doc(alice).delete().catch(() => {}),
+      group.collection("members").doc(bob).delete().catch(() => {}),
+      group.delete().catch(() => {}),
+      db.collection("friendRequests").doc("connect-alice_connect-bob").delete().catch(() => {}),
+      db.collection("friendships").doc("connect-alice_connect-bob").delete().catch(() => {}),
+      ...[alice, bob, stranger].map(uid => db.collection("players").doc(uid).delete())
+    ]);
+    await deleteApp(app);
+  }
+});
