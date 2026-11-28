@@ -7,6 +7,7 @@
 
 const { getAdminDashboardData } = require("./admin-service");
 const { submitCommunityPollVote } = require("./community-poll-service");
+const { getCommunityPollResults } = require("./community-poll-results-service");
 const { initializeApp } = require("firebase-admin/app");
 const { getAuth } = require("firebase-admin/auth");
 const { getFirestore } = require("firebase-admin/firestore");
@@ -21,6 +22,10 @@ const { sendDirectMessage, sendGroupMessage, listDirectMessages, listGroupMessag
 initializeApp();
 const db = getFirestore();
 const auth = getAuth();
+
+exports.getCommunityPollResults = onCall({ region: "us-central1" }, async (request) =>
+  getCommunityPollResults({ db, uid: request.auth && request.auth.uid, data: request.data, HttpsError })
+);
 
 exports.submitCommunityPollVote = onCall({ region: "us-central1" }, async (request) =>
   submitCommunityPollVote({ db, uid: request.auth && request.auth.uid, data: request.data, HttpsError, serverTimestamp: () => require("firebase-admin/firestore").FieldValue.serverTimestamp() })
