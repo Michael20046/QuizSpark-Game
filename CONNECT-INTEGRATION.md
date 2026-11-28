@@ -17,12 +17,12 @@ connect.onAuthStateChanged(user => {
 
 ## Available methods
 
-- Friends: `listFriends()`, `listFriendRequests()`, `sendFriendRequest({ toUid })`, `respondToFriendRequest({ requestId, decision })`
-- Groups: `listPublicGroups({ limit })`, `createGroup({ name, description, visibility })`, `joinGroup({ groupId })`
-- Direct messages: `listDirectMessages({ otherUid })`, `sendDirectMessage({ otherUid, text })`
+- Friends: `listFriends()`, `listFriendRequests()`, `sendFriendRequest({ toUid })`, `respondToFriendRequest({ fromUid, decision })`
+- Groups: `listPublicGroups({ limit })`, `createGroup({ name, description })`, `joinGroup({ groupId })`
+- Direct messages: `listDirectMessages({ otherUid })`, `sendDirectMessage({ toUid, text })`
 - Group messages: `listGroupMessages({ groupId })`, `sendGroupMessage({ groupId, text })`
 - Notifications: `listNotifications({ limit })`, `markNotificationRead({ notificationId })`
-- Safety: `blockMember({ targetUid })`, `unblockMember({ targetUid })`, `reportMember({ targetUid, reason, details })`, `removeGroupMember({ groupId, memberUid })`
+- Safety: `blockMember({ targetUid })`, `unblockMember({ targetUid })`, `reportMember({ targetUid, reason, details })`, `removeGroupMember({ groupId, targetUid })`
 
 Every method requires an authenticated Firebase user. Firebase callable requests carry the user's auth token automatically. The adapter deliberately avoids direct client access to protected Connect Firestore collections.
 
