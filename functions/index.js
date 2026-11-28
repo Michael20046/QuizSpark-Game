@@ -16,6 +16,7 @@ const { initializeApp } = require("firebase-admin/app");
 const { getAuth } = require("firebase-admin/auth");
 const { getFirestore } = require("firebase-admin/firestore");
 const { onCall, HttpsError } = require("firebase-functions/v2/https");
+const { deleteAccountRecords } = require("./account-deletion");
 
 initializeApp();
 
@@ -41,14 +42,7 @@ exports.deleteMyAccount = onCall(
     }
 
     // Delete only records confirmed by the current code audit.
-    // Expand this list only after auditing all account-linked data.
-    const batch = db.batch();
-    batch.delete(db.collection("players").doc(uid));
-    batch.delete(db.collection("reviews").doc(uid));
-    await batch.commit();
-
-    // The caller can delete only their own authenticated account.
-    await auth.deleteUser(uid);
+    await deleteAccountRecords(uid, { db, auth });
 
     return { success: true };
   }
