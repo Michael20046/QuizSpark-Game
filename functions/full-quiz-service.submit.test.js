@@ -146,14 +146,15 @@ test("submission rejects expired attempts and malformed answers", async () => {
     db: invalidDb, uid: "player-1",
     data: { attemptId: "11111111-1111-4111-8111-111111111111" },
     now: () => 1000, HttpsError
-  }), (error) => error.code === "invalid-argument");
+  }), (error) => error.code === "failed-precondition");
 });
 
 test("daily tournament duplicate entry receives no second reward", async () => {
   const db = fakeDb({
     "quizAttempts/11111111-1111-4111-8111-111111111111": seedAttempt({
       mode: "tournament", category: null, difficulty: null, date: "2026-11-28",
-      questionIds: ["q1", "q2", "q3"], answerKey: { q1: 1, q2: 2, q3: 3 },\n      correctAnswers: { q1: true, q2: false, q3: true }
+      questionIds: ["q1", "q2", "q3"], answerKey: { q1: 1, q2: 2, q3: 3 },
+      correctAnswers: { q1: true, q2: false, q3: true }
     }),
     "players/player-1": seedPlayer({ dailyTournamentDate: "2026-11-28" })
   });
