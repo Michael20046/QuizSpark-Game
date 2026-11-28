@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "functions/**"
+      - "connect-client.mjs"
+      - "connect-live.mjs"
       - "firebase.json"
       - "firestore.rules"
       - ".firebaserc"
