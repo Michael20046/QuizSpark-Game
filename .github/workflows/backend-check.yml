@@ -26,13 +26,30 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
+      - name: Set up Java for Firebase Emulator
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
 
-      - name: Validate JavaScript syntax
-        run: node --check functions/index.js
+      - name: Install backend dependencies
+        working-directory: functions
+        run: npm install --no-audit --no-fund
+
+      - name: Run backend unit tests and syntax checks
+        working-directory: functions
+        run: |
+          npm run check
+          npm test
+
+      - name: Run Auth and Firestore Emulator integration test
+        working-directory: .
+        run: npm --prefix functions run test:emulator
 
       - name: Validate package and Firebase configuration JSON
         run: |
