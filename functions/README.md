@@ -82,8 +82,8 @@ The backend-check workflow is now also present on the repository's default branc
 
 The draft branch now contains an isolated pilot for **General Knowledge / Beginner**:
 
-- `startQuizAttempt` selects 1–5 questions from the Admin-SDK-only Firestore `quizQuestionBank` collection, creates a 15-minute server-side attempt, and returns question text/options without answer keys.
-- `submitQuizAttempt` checks the signed-in owner, expiry, exact answer coverage and option ranges. It calculates points using the server-only answer key.
+- `startQuizAttempt` selects 1–5 questions from the Admin-SDK-only Firestore `quizQuestionBank` collection, creates a 15-minute server-side attempt, stores the selected answer key in that protected attempt document, and returns question text/options without answer keys.
+- `submitQuizAttempt` checks the signed-in owner, expiry, exact answer coverage and option ranges. It calculates points using the answer key frozen in the protected attempt document (so later catalogue edits cannot change an active attempt).
 - A Firestore transaction creates a one-time reward-ledger record, updates the existing player aggregate fields and marks the attempt completed. Re-submission returns the saved result rather than awarding twice.
 - Pure validation/scoring tests run with `npm test`.
 
