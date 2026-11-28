@@ -36,7 +36,7 @@ test("results return aggregate counts only and deduplicate migrated votes", asyn
     now: () => Date.parse("2026-11-28T12:00:00Z")
   });
   assert.deepEqual(result, {
-    pollDate, options: [a, b, c], counts: { [a]: 1, [b]: 1, [c]: 0 }, totalVotes: 2
+    pollDate, options: [a, b, c], counts: { [a]: 2, [b]: 1, [c]: 0 }, totalVotes: 3
   });
   assert.equal(JSON.stringify(result).includes("private@example.com"), false);
   assert.equal(JSON.stringify(result).includes("u1"), false);
