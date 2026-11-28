@@ -30,13 +30,18 @@ async function sendFriendRequest({ db, uid, data, now = Date.now, HttpsError }) 
   const requestRef = db.collection("friendRequests").doc(friendRequestId(uid, toUid));
   const reverseRef = db.collection("friendRequests").doc(friendRequestId(toUid, uid));
   const friendshipRef = db.collection("friendships").doc(friendshipId(uid, toUid));
+  const blockRef = db.collection("userBlocks").doc(uid + "_" + toUid);
+  const reverseBlockRef = db.collection("userBlocks").doc(toUid + "_" + uid);
 
   return db.runTransaction(async (tx) => {
     const target = await tx.get(targetRef);
     const existing = await tx.get(requestRef);
     const reverse = await tx.get(reverseRef);
     const friendship = await tx.get(friendshipRef);
+    const block = await tx.get(blockRef);
+    const reverseBlock = await tx.get(reverseBlockRef);
     if (!target.exists) throw new HttpsError("not-found", "That member could not be found.");
+    if (block.exists || reverseBlock.exists) throw new HttpsError("permission-denied", "This connection is unavailable.");
     if (friendship.exists) throw new HttpsError("already-exists", "You are already connected.");
     if (existing.exists && existing.data().status === "pending") {
       throw new HttpsError("already-exists", "Your friend request is already pending.");
@@ -62,8 +67,13 @@ async function respondToFriendRequest({ db, uid, data, now = Date.now, HttpsErro
   }
   const requestRef = db.collection("friendRequests").doc(friendRequestId(fromUid, uid));
   const friendshipRef = db.collection("friendships").doc(friendshipId(fromUid, uid));
+  const blockRef = db.collection("userBlocks").doc(uid + "_" + fromUid);
+  const reverseBlockRef = db.collection("userBlocks").doc(fromUid + "_" + uid);
   return db.runTransaction(async (tx) => {
     const request = await tx.get(requestRef);
+    const block = await tx.get(blockRef);
+    const reverseBlock = await tx.get(reverseBlockRef);
+    if (block.exists || reverseBlock.exists) throw new HttpsError("permission-denied", "This connection is unavailable.");
     if (!request.exists || request.data().toUid !== uid || request.data().status !== "pending") {
       throw new HttpsError("not-found", "A pending request from this member was not found.");
     }
@@ -127,11 +137,88 @@ async function joinConnectGroup({ db, uid, data, now = Date.now, HttpsError }) {
   });
 }
 
+
+async function blockConnectMember({ db, uid, data, now = Date.now, HttpsError }) {
+  requireUid(uid, HttpsError);
+  const targetUid = data && data.targetUid;
+  if (typeof targetUid !== "string" || !SAFE_ID.test(targetUid) || targetUid === uid) {
+    throw new HttpsError("invalid-argument", "Choose a valid member to block.");
+  }
+  const targetRef = db.collection("players").doc(targetUid);
+  const blockRef = db.collection("userBlocks").doc(uid + "_" + targetUid);
+  await db.runTransaction(async tx => {
+    const target = await tx.get(targetRef);
+    if (!target.exists) throw new HttpsError("not-found", "That member could not be found.");
+    tx.set(blockRef, { blockerUid: uid, blockedUid: targetUid, createdAt: now() });
+  });
+  return { success: true, status: "blocked" };
+}
+
+async function unblockConnectMember({ db, uid, data, HttpsError }) {
+  requireUid(uid, HttpsError);
+  const targetUid = data && data.targetUid;
+  if (typeof targetUid !== "string" || !SAFE_ID.test(targetUid) || targetUid === uid) {
+    throw new HttpsError("invalid-argument", "Choose a valid member to unblock.");
+  }
+  await db.collection("userBlocks").doc(uid + "_" + targetUid).delete();
+  return { success: true, status: "unblocked" };
+}
+
+async function reportConnectMember({ db, uid, data, now = Date.now, randomUUID = crypto.randomUUID, HttpsError }) {
+  requireUid(uid, HttpsError);
+  const targetUid = data && data.targetUid;
+  const category = data && data.category;
+  const details = typeof (data && data.details) === "string" ? data.details.trim() : "";
+  const allowed = ["harassment", "spam", "inappropriate-content", "impersonation", "other"];
+  if (typeof targetUid !== "string" || !SAFE_ID.test(targetUid) || targetUid === uid
+      || !allowed.includes(category) || details.length > 500) {
+    throw new HttpsError("invalid-argument", "A valid member, report category, and details up to 500 characters are required.");
+  }
+  const target = await db.collection("players").doc(targetUid).get();
+  if (!target.exists) throw new HttpsError("not-found", "That member could not be found.");
+  const reportId = randomUUID();
+  await db.collection("connectReports").doc(reportId).create({
+    reporterUid: uid, targetUid, category, details, status: "open", createdAt: now()
+  });
+  return { success: true, reportId, status: "open" };
+}
+
+async function removeConnectGroupMember({ db, uid, data, now = Date.now, HttpsError }) {
+  requireUid(uid, HttpsError);
+  const groupId = data && data.groupId;
+  const targetUid = data && data.targetUid;
+  if (typeof groupId !== "string" || !/^[0-9a-f-]{36}$/i.test(groupId)
+      || typeof targetUid !== "string" || !SAFE_ID.test(targetUid) || targetUid === uid) {
+    throw new HttpsError("invalid-argument", "A valid group and member are required.");
+  }
+  const groupRef = db.collection("connectGroups").doc(groupId);
+  const ownerRef = groupRef.collection("members").doc(uid);
+  const targetRef = groupRef.collection("members").doc(targetUid);
+  return db.runTransaction(async tx => {
+    const group = await tx.get(groupRef);
+    const owner = await tx.get(ownerRef);
+    const target = await tx.get(targetRef);
+    if (!group.exists || group.data().status !== "active") throw new HttpsError("not-found", "This group is unavailable.");
+    if (!owner.exists || !["owner", "moderator"].includes(owner.data().role) || owner.data().status !== "active") {
+      throw new HttpsError("permission-denied", "Only an active group owner or moderator can remove members.");
+    }
+    if (!target.exists || target.data().status !== "active") throw new HttpsError("not-found", "That active group member was not found.");
+    if (target.data().role === "owner") throw new HttpsError("failed-precondition", "The group owner cannot be removed.");
+    tx.update(targetRef, { status: "removed", removedAt: now(), removedBy: uid });
+    tx.update(groupRef, { memberCount: Math.max(1, (Number(group.data().memberCount) || 1) - 1) });
+    return { success: true, status: "removed" };
+  });
+}
+
 module.exports = {
   sendFriendRequest,
   respondToFriendRequest,
   createConnectGroup,
   joinConnectGroup,
+  blockConnectMember,
+  unblockConnectMember,
+  reportConnectMember,
+  removeConnectGroupMember,
   friendRequestId,
   friendshipId
 };
