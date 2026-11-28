@@ -18,7 +18,7 @@ async function seedAttempt(db, id, uid, mode, date = null) {
   await db.collection("quizAttempts").doc(id).set({
     uid, mode, category: mode === "standard" ? "General Knowledge" : null,
     difficulty: mode === "standard" ? "Beginner" : null,
-    date, status: "open", questionIds: ["q1"], answerKey: { q1: 2 },
+    date, status: "open", questionIds: ["q1"], answerKey: { q1: 2 }, correctAnswers: { q1: true },
     expiresAt: Date.now() + 60_000
   });
 }
@@ -38,7 +38,7 @@ test("Firestore Emulator: concurrent daily tournament attempts award only once",
     await seedAttempt(db, ATTEMPT_B, uid, "tournament", date);
 
     const submit = (attemptId) => submitFullQuizAttempt({
-      db, uid, data: { attemptId, answers: { q1: 2 } },
+      db, uid, data: { attemptId },
       now: Date.now, HttpsError: TestHttpsError
     });
     const results = await Promise.all([submit(ATTEMPT_A), submit(ATTEMPT_B)]);
@@ -78,7 +78,7 @@ test("Firestore Emulator: simultaneous submissions of one standard attempt award
     });
     await seedAttempt(db, ATTEMPT_C, uid, "standard");
     const submit = () => submitFullQuizAttempt({
-      db, uid, data: { attemptId: ATTEMPT_C, answers: { q1: 2 } },
+      db, uid, data: { attemptId: ATTEMPT_C },
       now: Date.now, HttpsError: TestHttpsError
     });
     const [first, second] = await Promise.all([submit(), submit()]);
