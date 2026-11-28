@@ -3,7 +3,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { initializeApp, deleteApp } = require("firebase-admin/app");
 const { getFirestore } = require("firebase-admin/firestore");
-const { sendDirectMessage, sendGroupMessage } = require("./messaging-service");
+const { sendDirectMessage, sendGroupMessage, listDirectMessages, listGroupMessages } = require("./messaging-service");
 class TestHttpsError extends Error { constructor(code, message) { super(message); this.code = code; } }
 
 test("Connect messaging requires accepted friendship or active group membership", async () => {
@@ -21,6 +21,9 @@ test("Connect messaging requires accepted friendship or active group membership"
     const direct = await sendDirectMessage({ db, uid: alice, data: { toUid: bob, text: " Hello there " }, now: () => 1000, randomUUID: () => "direct-message-1", HttpsError: TestHttpsError });
     assert.equal(direct.success, true);
     assert.equal((await db.collection("directConversations").doc(friendshipId).collection("messages").doc("direct-message-1").get()).data().text, "Hello there");
+    const history = await listDirectMessages({ db, uid: bob, data: { otherUid: alice }, HttpsError: TestHttpsError });
+    assert.equal(history.messages.length, 1);
+    await assert.rejects(listDirectMessages({ db, uid: stranger, data: { otherUid: alice }, HttpsError: TestHttpsError }), error("permission-denied"));
     await db.collection("userBlocks").doc(bob + "_" + alice).set({ blockerUid: bob, blockedUid: alice });
     await assert.rejects(sendDirectMessage({ db, uid: alice, data: { toUid: bob, text: "Again" }, HttpsError: TestHttpsError }), error("permission-denied"));
     const group = db.collection("connectGroups").doc(groupId);
@@ -30,6 +33,9 @@ test("Connect messaging requires accepted friendship or active group membership"
     const sent = await sendGroupMessage({ db, uid: alice, data: { groupId, text: "Welcome to the group" }, now: () => 2000, randomUUID: () => "group-message-1", HttpsError: TestHttpsError });
     assert.equal(sent.success, true);
     assert.equal((await group.collection("messages").doc("group-message-1").get()).data().senderUid, alice);
+    const groupHistory = await listGroupMessages({ db, uid: alice, data: { groupId }, HttpsError: TestHttpsError });
+    assert.equal(groupHistory.messages.length, 1);
+    await assert.rejects(listGroupMessages({ db, uid: stranger, data: { groupId }, HttpsError: TestHttpsError }), error("permission-denied"));
     await assert.rejects(sendGroupMessage({ db, uid: alice, data: { groupId, text: " ".repeat(1) }, HttpsError: TestHttpsError }), error("invalid-argument"));
   } finally {
     const group = db.collection("connectGroups").doc(groupId);
