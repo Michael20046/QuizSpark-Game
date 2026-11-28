@@ -17,6 +17,7 @@ const { getAuth } = require("firebase-admin/auth");
 const { getFirestore } = require("firebase-admin/firestore");
 const { onCall, HttpsError } = require("firebase-functions/v2/https");
 const { deleteAccountRecords } = require("./account-deletion");
+const { hasRecentAuthentication } = require("./account-deletion-policy");
 
 initializeApp();
 
