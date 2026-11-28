@@ -74,3 +74,6 @@ This starts the local emulators, runs the integration test against a disposable
 production Firebase project. The test is also included in the backend GitHub
 Actions workflow. It must pass in CI before this scaffold is considered
 integration-tested.
+
+
+The backend-check workflow is now also present on the repository's default branch, so pull-request checks can be triggered normally. This branch update will cause GitHub to evaluate the full unit and emulator test workflow.
