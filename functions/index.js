@@ -104,6 +104,7 @@ exports.startQuizAttempt = onCall({ region: "us-central1" }, async (request) => 
     category: config.category,
     difficulty: config.difficulty,
     questionIds: selected.map((q) => q.id),
+    answerKey: Object.fromEntries(selected.map((q) => [q.id, q.correctIndex])),
     issuedAt,
     expiresAt
   });
@@ -151,16 +152,13 @@ exports.submitQuizAttempt = onCall({ region: "us-central1" }, async (request) =>
       throw new HttpsError("invalid-argument", "Submit one valid answer for every question.");
     }
 
-    const questionRefs = questionIds.map((id) => db.collection("quizQuestionBank").doc(id));
-    const questionSnaps = [];
-    for (const ref of questionRefs) questionSnaps.push(await tx.get(ref));
-    const questions = questionSnaps.map((snap) => snap.exists ? ({
-      id: snap.id,
-      correctIndex: snap.data().correctIndex
-    }) : null);
-    if (questions.some((q) => !q || !Number.isInteger(q.correctIndex) || q.correctIndex < 0 || q.correctIndex > 3)) {
-      throw new HttpsError("failed-precondition", "The approved question set is unavailable.");
+    const answerKey = attempt.answerKey;
+    if (!answerKey || questionIds.some((id) =>
+      !Number.isInteger(answerKey[id]) || answerKey[id] < 0 || answerKey[id] > 3
+    )) {
+      throw new HttpsError("failed-precondition", "The approved answer key is unavailable.");
     }
+    const questions = questionIds.map((id) => ({ id, correctIndex: answerKey[id] }));
     const score = scoreAttempt(questions, answers);
 
     // All reads precede writes. The transaction makes the reward one-time.
