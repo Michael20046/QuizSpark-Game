@@ -2574,9 +2574,11 @@ async function createProfile(user){
  const ref=doc(db,"players",user.uid);
  const snap=await getDoc(ref);
  if(!snap.exists()){
+  const safeName=String(user.displayName||"Player").replace(/\\s+/g," ").trim().slice(0,40)||"Player";
+  const safeCountry=String($("country")?.value||"Unknown").trim().slice(0,80)||"Unknown";
   await setDoc(ref,{
-   name:user.displayName||"Player",
-   country:$("country")?.value||"Unknown",
+   name:safeName,
+   country:safeCountry,
    points:0,gamesPlayed:0,correctAnswers:0,
    lessonsCompleted:[],lessonQuizzesCompleted:[],createdAt:serverTimestamp()
   });
