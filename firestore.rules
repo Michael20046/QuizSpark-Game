@@ -1,0 +1,73 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && request.auth.uid == "NtzGfpCFHFODJuZ5sl8GeyxK4Br2";
+    }
+
+    // Existing QuizSpark player profile access. Field-level points protection
+    // remains a separate migration and must be completed before tightening this.
+    match /players/{userId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.auth.uid == userId;
+      allow update: if signedIn() && request.auth.uid == userId;
+      allow delete: if false;
+    }
+
+    match /reviews/{userId} {
+      allow read: if signedIn();
+      allow create, update: if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5
+        && request.resource.data.comment is string
+        && request.resource.data.comment.size() > 0
+        && request.resource.data.comment.size() <= 500;
+      allow delete: if false;
+    }
+
+    // Connect records are written/read through trusted callable functions.
+    // The Admin SDK bypasses these client rules.
+    match /friendRequests/{requestId} {
+      allow read, write: if false;
+    }
+    match /friendships/{friendshipId} {
+      allow read, write: if false;
+    }
+    match /userBlocks/{blockId} {
+      allow read, write: if false;
+    }
+    match /connectReports/{reportId} {
+      allow read, write: if false;
+    }
+    match /directConversations/{conversationId} {
+      allow read, write: if false;
+      match /messages/{messageId} {
+        allow read, write: if false;
+      }
+    }
+    match /connectGroups/{groupId} {
+      allow read, write: if false;
+      match /members/{memberId} {
+        allow read, write: if false;
+      }
+      match /messages/{messageId} {
+        allow read, write: if false;
+      }
+    }
+
+    // Default deny for every collection not explicitly listed above.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
