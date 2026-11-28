@@ -1299,6 +1299,7 @@ setupInviteFriends();
 </script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getFunctions,httpsCallable} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js";
 import {
  getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,
  GoogleAuthProvider,signInWithPopup,signOut,
@@ -1327,6 +1328,9 @@ setPersistence(auth,browserSessionPersistence).catch(persistenceError=>{
  console.error("QuizSpark: session persistence could not be applied; continuing with Firebase default persistence.",persistenceError);
 });
 const db=getFirestore(app);
+const functions=getFunctions(app,"us-central1");
+const submitCommunityPollVoteCall=httpsCallable(functions,"submitCommunityPollVote");
+const getCommunityPollResultsCall=httpsCallable(functions,"getCommunityPollResults");
 const googleProvider=new GoogleAuthProvider();
 googleProvider.setCustomParameters({prompt:"select_account"});
 
@@ -2641,25 +2645,19 @@ async function submitCommunityQuestionVote(choice,today,item){
  $("communityQuestionOptions").querySelectorAll("button").forEach(button=>button.disabled=true);
  $("communityQuestionMessage").textContent="Recording your vote...";
  try{
-  const ref=doc(db,"players",currentUser.uid);let recorded=false;
-  await runTransaction(db,async tx=>{
-   const snap=await tx.get(ref);if(!snap.exists())throw new Error("Player profile not found.");
-   const data=snap.data();
-   if(data.communityPollDate!==today){
-    tx.update(ref,{communityPollDate:today,communityPollChoice:choice,updatedAt:serverTimestamp()});
-    recorded=true;
-   }
-  });
-  if(!recorded){
-   $("communityQuestionMessage").textContent="You have already voted in today's poll.";
-  }else{
-   $("communityQuestionMessage").textContent="🎉 Thank you! Your vote has been counted.";
-  }
-  await renderCommunityQuestion();
+  await submitCommunityPollVoteCall({pollDate:today,choice});
+  $("communityQuestionMessage").textContent="🎉 Thank you! Your vote has been counted.";
+  await loadCommunityQuestionResults(today,item);
  }catch(error){
-  $("communityQuestionMessage").textContent="Your vote could not be saved. Please try again.";
-  $("communityQuestionMessage").className="message error";
-  $("communityQuestionOptions").querySelectorAll("button").forEach(button=>button.disabled=false);
+  if(error&&error.code==="functions/already-exists"){
+   $("communityQuestionMessage").textContent="You have already voted in today's poll.";
+   await renderCommunityQuestion();
+  }else{
+   console.error("QuizSpark community poll vote failed:",error);
+   $("communityQuestionMessage").textContent="Your vote could not be saved. Please try again.";
+   $("communityQuestionMessage").className="message error";
+   $("communityQuestionOptions").querySelectorAll("button").forEach(button=>button.disabled=false);
+  }
  }finally{communityVoteSaving=false;}
 }
 async function loadCommunityQuestionResults(today,item){
@@ -2667,15 +2665,12 @@ async function loadCommunityQuestionResults(today,item){
  if(!results||!bars)return;
  bars.replaceChildren();results.hidden=false;
  try{
-  const snapshot=await getDocs(collection(db,"players"));
-  const counts=Object.fromEntries(item.options.map(option=>[option,0]));
-  snapshot.docs.forEach(player=>{
-   const data=player.data();
-   if(data.communityPollDate===today&&Object.prototype.hasOwnProperty.call(counts,data.communityPollChoice))counts[data.communityPollChoice]++;
-  });
-  const total=Object.values(counts).reduce((sum,count)=>sum+count,0);
+  const response=await getCommunityPollResultsCall({pollDate:today});
+  const data=response.data||{};
+  const counts=data.counts||{};
+  const total=Number(data.totalVotes)||0;
   item.options.forEach(option=>{
-   const count=counts[option],percent=total?Math.round(count/total*100):0;
+   const count=Number(counts[option])||0,percent=total?Math.round(count/total*100):0;
    const wrap=document.createElement("div");
    const line=document.createElement("div");line.style.cssText="display:flex;justify-content:space-between;gap:8px;font-size:14px";
    const label=document.createElement("span");label.textContent=option;
@@ -2687,6 +2682,7 @@ async function loadCommunityQuestionResults(today,item){
   });
   $("communityQuestionTotal").textContent=total+" vote"+(total===1?"":"s")+" recorded today.";
  }catch(error){
+  console.error("QuizSpark community poll results failed:",error);
   $("communityQuestionTotal").textContent="Your vote is saved. Community totals are temporarily unavailable.";
  }
 }
