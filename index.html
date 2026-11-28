@@ -3549,7 +3549,7 @@ $("startLessonQuizBtn").onclick=()=>{
  lessonQuestions=shuffle(source).slice(0,5).map(([q,correct,wrong])=>{
   const options=shuffle([correct,...wrong]);return {q,a:options,correct:options.indexOf(correct)};
  });
- lessonQuestionIndex=0;lessonScore=0;lessonAnswered=false;
+ lessonQuestionIndex=0;lessonScore=0;lessonSubmittedAnswers=[];lessonAnswered=false;
  $("startLessonQuizBtn").classList.add("hidden");
  $("lessonQuizPanel").classList.remove("hidden");
  $("lessonQuizScore").textContent="0/50";
