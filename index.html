@@ -3766,8 +3766,8 @@ function restoreServerAttempt(data,draft){
  const completed=new Set(serverCorrectQuestionIds);
  questionIndex=0;
  while(questionIndex<quizQuestions.length&&completed.has(quizQuestions[questionIndex].id))questionIndex++;
- if(questionIndex>=quizQuestions.length){questionIndex=quizQuestions.length-1;answered=true;disabledAnswers=[];}
- else{answered=completed.has(quizQuestions[questionIndex].id);disabledAnswers=tried[quizQuestions[questionIndex].id]||[];}
+ if(questionIndex>=quizQuestions.length){answered=false;disabledAnswers=[];}
+ else{answered=false;disabledAnswers=tried[quizQuestions[questionIndex].id]||[];}
  score=serverCorrectQuestionIds.length*10;
  $("gamePoints").textContent=String(score);
  $("quizGame").classList.remove("quiz-complete");
