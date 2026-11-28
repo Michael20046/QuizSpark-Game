@@ -86,6 +86,11 @@ async function startFullQuizAttempt({
     const selected = shuffle(pool, randomInt).slice(0, questionCount);
     questions = prepareQuestions(selected, randomInt);
   } else {
+    const playerSnap = await db.collection("players").doc(uid).get();
+    if (!playerSnap.exists) throw new HttpsError("failed-precondition", "Player profile not found.");
+    if (playerSnap.data().dailyTournamentDate === date) {
+      throw new HttpsError("already-exists", "You have already completed today's tournament.");
+    }
     questions = buildTournamentQuestions(date).map((q) => ({
       id: q.id, question: q.question, options: q.options.slice(), correctIndex: q.correctIndex
     }));
@@ -105,6 +110,33 @@ async function startFullQuizAttempt({
   return { attemptId, mode, date, expiresAt, questions: questions.map(publicQuestion) };
 }
 
+
+async function getFullQuizAttempt({ db, uid, data, now = Date.now, HttpsError }) {
+  if (!uid) throw new HttpsError("unauthenticated", "Please sign in first.");
+  const attemptId = data && data.attemptId;
+  if (typeof attemptId !== "string" || !/^[0-9a-f-]{36}$/i.test(attemptId)) {
+    throw new HttpsError("invalid-argument", "A valid quiz attempt ID is required.");
+  }
+  const snap = await db.collection("quizAttempts").doc(attemptId).get();
+  if (!snap.exists) throw new HttpsError("not-found", "Quiz attempt not found.");
+  const attempt = snap.data();
+  if (attempt.uid !== uid) throw new HttpsError("permission-denied", "This quiz attempt belongs to another account.");
+  if (attempt.status !== "open" || isAttemptExpired(attempt.expiresAt, now())) {
+    throw new HttpsError("deadline-exceeded", "This quiz attempt has expired. Please start a new quiz.");
+  }
+  if (!Array.isArray(attempt.questions) || !Array.isArray(attempt.questionIds) ||
+      attempt.questions.length !== attempt.questionIds.length) {
+    throw new HttpsError("failed-precondition", "Saved quiz questions are unavailable.");
+  }
+  return {
+    attemptId, mode: attempt.mode, date: attempt.date || null,
+    category: attempt.category || null, difficulty: attempt.difficulty || null,
+    expiresAt: attempt.expiresAt,
+    questions: attempt.questions.map(publicQuestion),
+    correctQuestionIds: Object.keys(attempt.correctAnswers || {}).filter((id) => attempt.correctAnswers[id] === true),
+    triedGuesses: attempt.guesses || {}
+  };
+}
 
 async function recordFullQuizAnswer({ db, uid, data, now = Date.now, HttpsError }) {
   if (!uid) throw new HttpsError("unauthenticated", "Please sign in first.");
@@ -237,5 +269,5 @@ async function submitFullQuizAttempt({ db, uid, data, now = Date.now, HttpsError
 
 module.exports = {
   LEVELS, COUNTS, levelUnlocks, shuffle, prepareQuestions, todayUtc,
-  startFullQuizAttempt, recordFullQuizAnswer, submitFullQuizAttempt
+  startFullQuizAttempt, getFullQuizAttempt, recordFullQuizAnswer, submitFullQuizAttempt
 };
