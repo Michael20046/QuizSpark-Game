@@ -81,4 +81,46 @@ async function sendGroupMessage({ db, uid, data, now = Date.now, randomUUID = cr
   return { success: true, groupId, messageId: messageRef.id };
 }
 
-module.exports = { sendDirectMessage, sendGroupMessage, directConversationId };
+
+async function listDirectMessages({ db, uid, data, HttpsError }) {
+  requireUid(uid, HttpsError);
+  const otherUid = data && data.otherUid;
+  if (typeof otherUid !== "string" || !SAFE_ID.test(otherUid) || otherUid === uid) {
+    throw new HttpsError("invalid-argument", "Choose a valid friend.");
+  }
+  const conversationId = directConversationId(uid, otherUid);
+  const [friendship, block, reverseBlock] = await Promise.all([
+    db.collection("friendships").doc(conversationId).get(),
+    db.collection("userBlocks").doc(uid + "_" + otherUid).get(),
+    db.collection("userBlocks").doc(otherUid + "_" + uid).get()
+  ]);
+  if (!friendship.exists || block.exists || reverseBlock.exists) {
+    throw new HttpsError("permission-denied", "This conversation is unavailable.");
+  }
+  const snapshot = await db.collection("directConversations").doc(conversationId)
+    .collection("messages").orderBy("createdAt", "desc").limit(50).get();
+  return { conversationId, messages: snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })).reverse() };
+}
+
+async function listGroupMessages({ db, uid, data, HttpsError }) {
+  requireUid(uid, HttpsError);
+  const groupId = data && data.groupId;
+  if (typeof groupId !== "string" || !/^[0-9a-f-]{36}$/i.test(groupId)) {
+    throw new HttpsError("invalid-argument", "Choose a valid group.");
+  }
+  const groupRef = db.collection("connectGroups").doc(groupId);
+  const [group, member] = await Promise.all([
+    groupRef.get(),
+    groupRef.collection("members").doc(uid).get()
+  ]);
+  if (!group.exists || group.data().status !== "active") {
+    throw new HttpsError("not-found", "This group is unavailable.");
+  }
+  if (!member.exists || member.data().status !== "active") {
+    throw new HttpsError("permission-denied", "Join this group to view its messages.");
+  }
+  const snapshot = await groupRef.collection("messages").orderBy("createdAt", "desc").limit(50).get();
+  return { groupId, messages: snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })).reverse() };
+}
+
+module.exports = { sendDirectMessage, sendGroupMessage, listDirectMessages, listGroupMessages, directConversationId };
