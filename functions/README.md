@@ -21,7 +21,7 @@ the live website is unchanged.
 2. Extend deletion to every confirmed account-linked record and decide how to
    handle partial failures/retries.
 3. Add client-side reauthentication and a clear in-app confirmation flow.
-4. Run the Firebase Emulator Suite integration tests against Auth and Firestore before deployment. The current Node unit tests use mocked dependencies and do not replace emulator tests.
+4. Run the Firebase Emulator Suite integration test against Auth and Firestore before deployment. The emulator test seeds a disposable Auth user and two Firestore documents, calls the deletion helper, and verifies all three are gone.
 5. Review App Check, logging, rate limits, region, and operational monitoring.
 6. Deploy only after the project owner approves enabling Blaze billing.
 
@@ -57,3 +57,20 @@ The current Node test suite covers the recent-authentication policy and the
 account-deletion helper's success, Firestore failure, Auth failure, retry,
 and input-validation paths. These are unit tests with mocked services; they
 do not prove Firebase Emulator behavior or live-project deletion.
+
+
+## Firebase Emulator integration test
+
+The repository config defines local Auth (9099) and Firestore (8080)
+emulators. From the repository root, the integration test can be run with:
+
+```sh
+npm --prefix functions install
+npm --prefix functions run test:emulator
+```
+
+This starts the local emulators, runs the integration test against a disposable
+`demo-quizspark` project, and shuts them down. It does not connect to the
+production Firebase project. The test is also included in the backend GitHub
+Actions workflow. It must pass in CI before this scaffold is considered
+integration-tested.
