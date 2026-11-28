@@ -17,8 +17,32 @@ service cloud.firestore {
     // that return only displayName and ranking values.
     match /players/{userId} {
       allow read: if signedIn() && request.auth.uid == userId;
-      allow create: if signedIn() && request.auth.uid == userId;
-      allow update: if signedIn() && request.auth.uid == userId;
+      allow create: if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasAll([
+          "name", "country", "points", "gamesPlayed", "correctAnswers",
+          "lessonsCompleted", "lessonQuizzesCompleted", "createdAt"
+        ])
+        && request.resource.data.keys().hasOnly([
+          "name", "country", "points", "gamesPlayed", "correctAnswers",
+          "lessonsCompleted", "lessonQuizzesCompleted", "createdAt"
+        ])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 40
+        && request.resource.data.country is string
+        && request.resource.data.country.size() > 0
+        && request.resource.data.country.size() <= 80
+        && request.resource.data.points == 0
+        && request.resource.data.gamesPlayed == 0
+        && request.resource.data.correctAnswers == 0
+        && request.resource.data.lessonsCompleted is list
+        && request.resource.data.lessonsCompleted.size() == 0
+        && request.resource.data.lessonQuizzesCompleted is list
+        && request.resource.data.lessonQuizzesCompleted.size() == 0
+        && request.resource.data.createdAt is timestamp;
+      // All profile progress and reward changes must come from trusted Functions.
+      allow update: if false;
       allow delete: if false;
     }
 
