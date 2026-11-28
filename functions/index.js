@@ -5,6 +5,7 @@
  * This scaffold is not deployed and the live website does not call these functions.
  */
 
+const { getAdminDashboardData } = require("./admin-service");
 const { initializeApp } = require("firebase-admin/app");
 const { getAuth } = require("firebase-admin/auth");
 const { getFirestore } = require("firebase-admin/firestore");
@@ -19,6 +20,10 @@ const { sendDirectMessage, sendGroupMessage, listDirectMessages, listGroupMessag
 initializeApp();
 const db = getFirestore();
 const auth = getAuth();
+
+exports.getAdminDashboardData = onCall({ region: "us-central1" }, async (request) =>
+  getAdminDashboardData({ db, uid: request.auth && request.auth.uid, HttpsError })
+);
 
 exports.deleteMyAccount = onCall({ region: "us-central1" }, async (request) => {
   const uid = request.auth && request.auth.uid;
