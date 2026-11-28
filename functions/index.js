@@ -14,7 +14,7 @@ const { hasRecentAuthentication } = require("./account-deletion-policy");
 const { createQuizAttempt, submitQuizAttempt } = require("./quiz-attempts");
 const { sendFriendRequest, respondToFriendRequest, createConnectGroup, joinConnectGroup, blockConnectMember, unblockConnectMember, reportConnectMember, removeConnectGroupMember } = require("./connect-service");
 
-const { sendDirectMessage, sendGroupMessage } = require("./messaging-service");
+const { sendDirectMessage, sendGroupMessage, listDirectMessages, listGroupMessages } = require("./messaging-service");
 
 initializeApp();
 const db = getFirestore();
@@ -74,4 +74,11 @@ exports.sendDirectMessage = onCall({ region: "us-central1" }, async (request) =>
 );
 exports.sendGroupMessage = onCall({ region: "us-central1" }, async (request) =>
   sendGroupMessage({ db, uid: request.auth && request.auth.uid, data: request.data, HttpsError })
+);
+
+exports.listDirectMessages = onCall({ region: "us-central1" }, async (request) =>
+  listDirectMessages({ db, uid: request.auth && request.auth.uid, data: request.data, HttpsError })
+);
+exports.listGroupMessages = onCall({ region: "us-central1" }, async (request) =>
+  listGroupMessages({ db, uid: request.auth && request.auth.uid, data: request.data, HttpsError })
 );
