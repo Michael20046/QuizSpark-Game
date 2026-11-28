@@ -3799,7 +3799,7 @@ async function startOrResumeQuiz(){
   restoreServerAttempt(response.data,null);
   trackAnalytics("quiz_start",{category:selectedCategory,difficulty:$("difficulty").value,question_count:quizQuestions.length});
  }catch(e){setMessage("gameMessage","Could not start your quiz: "+friendlyError(e),"error");}
- finally{saving=false;refreshStartButton();}
+ finally{saving=false;refreshStartButton();if(gameRunning&&quizQuestions.length&&questionIndex>=quizQuestions.length)finishQuiz();}
 }
 $("startBtn").onclick=startOrResumeQuiz;
 
