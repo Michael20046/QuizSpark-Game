@@ -20,13 +20,28 @@ function makeDependencies({ failBatch = false, failAuth = false, failQuery = fal
               return {
                 async get() {
                   if (failQuery) throw new Error("firestore query failed");
-                  return { empty: true, docs: [] };
+                  return { empty: true, docs: [], size: 0 };
                 }
               };
             }
           };
         }
       };
+    },
+    collectionGroup(name) {
+      return {
+        where(field, operator, value) {
+          queryFilters.push({ collection: name, field, operator, value });
+          return { async get() {
+            if (failQuery) throw new Error("firestore query failed");
+            return { docs: [], size: 0 };
+          }};
+        }
+      };
+    },
+    async runTransaction(callback) {
+      const tx = { get: async () => ({ exists: false }), update() {} };
+      return callback(tx);
     },
     batch() {
       const paths = [];
@@ -58,6 +73,8 @@ test("cleans account-owned collections before profile, review and Auth deletion"
   assert.deepEqual(deps.deletedPaths, ["players/user-123", "reviews/user-123"]);
   assert.deepEqual(deps.authDeleted, ["user-123"]);
   assert.deepEqual(deps.queryFilters, [
+    { collection: "connectGroups", field: "ownerUid", operator: "==", value: "user-123" },
+    { collection: "members", field: "uid", operator: "==", value: "user-123" },
     { collection: "quizAttempts", field: "uid", operator: "==", value: "user-123" },
     { collection: "quizRewardLedger", field: "uid", operator: "==", value: "user-123" },
     { collection: "friendRequests", field: "fromUid", operator: "==", value: "user-123" },
@@ -68,6 +85,24 @@ test("cleans account-owned collections before profile, review and Auth deletion"
     { collection: "notifications", field: "recipientUid", operator: "==", value: "user-123" },
     { collection: "notifications", field: "actorUid", operator: "==", value: "user-123" }
   ]);
+});
+
+test("does not change any account data when the user still owns a group", async () => {
+  const deps = makeDependencies();
+  deps.db.collection = (name) => ({
+    doc(uid) { return { path: name + "/" + uid }; },
+    where(field, operator, value) {
+      deps.queryFilters.push({ collection: name, field, operator, value });
+      return { limit() { return { async get() {
+        return name === "connectGroups"
+          ? { empty: false, docs: [{ id: "owned-group" }] }
+          : { empty: true, docs: [] };
+      }}; }};
+    }
+  });
+  await assert.rejects(deleteAccountRecords("user-123", deps), (error) => error.code === "failed-precondition");
+  assert.deepEqual(deps.deletedPaths, []);
+  assert.deepEqual(deps.authDeleted, []);
 });
 
 test("does not delete Auth account when an account-data query fails", async () => {
