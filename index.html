@@ -1329,6 +1329,8 @@ setPersistence(auth,browserSessionPersistence).catch(persistenceError=>{
 });
 const db=getFirestore(app);
 const functions=getFunctions(app,"us-central1");
+const getLeaderboardCall=httpsCallable(functions,"getLeaderboard");
+const getTournamentStandingsCall=httpsCallable(functions,"getTournamentStandings");
 const submitCommunityPollVoteCall=httpsCallable(functions,"submitCommunityPollVote");
 const getCommunityPollResultsCall=httpsCallable(functions,"getCommunityPollResults");
 const submitDailyChallengeAnswerCall=httpsCallable(functions,"submitDailyChallengeAnswer");
@@ -3964,20 +3966,13 @@ async function loadDailyTournamentLeaderboard(){
  const today=tournamentToday();
  $("tournamentDate").textContent="Tournament date: "+today+" · Best score counts";
  try{
-  const snap=await getDocs(collection(db,"players"));
-  const entries=[];
-  snap.forEach(player=>{
-   const data=player.data();
-   if(data.dailyTournamentDate===today){
-    entries.push({name:data.name||"Player",score:Number(data.dailyTournamentScore)||0,correct:Number(data.dailyTournamentCorrect)||0});
-   }
-  });
-  entries.sort((a,b)=>b.score-a.score||b.correct-a.correct||a.name.localeCompare(b.name));
+  const response=await getTournamentStandingsCall({date:today});
+  const entries=response.data?.entries||[];
   if(!entries.length){host.textContent="No scores yet today. Be the first to enter!";return;}
   entries.slice(0,10).forEach((entry,index)=>{
    const row=document.createElement("div");row.className="rank-row";
    const rank=document.createElement("strong");rank.textContent=["🥇","🥈","🥉"][index]||String(index+1)+".";
-   const name=document.createElement("span");name.textContent=entry.name;
+   const name=document.createElement("span");name.textContent=entry.displayName||"Player";
    const points=document.createElement("strong");points.textContent=entry.score+" / 50";
    row.append(rank,name,points);host.appendChild(row);
   });
@@ -4175,20 +4170,18 @@ async function loadLeaderboard(){
  if(!currentUser)return;
  $("leaderboard").textContent="Loading leaderboard...";
  try{
-  const q=query(collection(db,"players"),orderBy("points","desc"),limit(20));
-  const snap=await getDocs(q);
+  const response=await getLeaderboardCall({});
+  const entries=response.data?.entries||[];
   $("leaderboard").replaceChildren();
-  if(snap.empty){$("leaderboard").textContent="No players yet.";return;}
-  let position=1;
-  snap.forEach(player=>{
-   const data=player.data();
+  if(!entries.length){$("leaderboard").textContent="No players yet.";return;}
+  entries.forEach((entry,index)=>{
    const row=document.createElement("div");row.className="rank-row";
    const rank=document.createElement("strong");rank.className="yellow";
-   rank.textContent=position===1?"🥇":position===2?"🥈":position===3?"🥉":position+".";
-   const name=document.createElement("span");name.textContent=data.name||"Player";name.style.flex="1";
+   rank.textContent=index===0?"🥇":index===1?"🥈":index===2?"🥉":(index+1)+".";
+   const name=document.createElement("span");name.textContent=entry.displayName||"Player";name.style.flex="1";
    const points=document.createElement("strong");points.className="yellow";
-   points.textContent=(Number(data.points)||0).toLocaleString()+" ⚡";
-   row.append(rank,name,points);$("leaderboard").appendChild(row);position++;
+   points.textContent=Number(entry.points||0).toLocaleString()+" ⚡";
+   row.append(rank,name,points);$("leaderboard").appendChild(row);
   });
  }catch(e){$("leaderboard").textContent=friendlyError(e);}
 }
