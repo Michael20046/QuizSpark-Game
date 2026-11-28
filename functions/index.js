@@ -9,6 +9,7 @@ const { getAdminDashboardData } = require("./admin-service");
 const { submitCommunityPollVote } = require("./community-poll-service");
 const { getCommunityPollResults } = require("./community-poll-results-service");
 const { submitDailyChallengeAnswer } = require("./daily-challenge-service");
+const { submitLessonQuiz } = require("./lesson-quiz-service");
 const { initializeApp } = require("firebase-admin/app");
 const { getAuth } = require("firebase-admin/auth");
 const { getFirestore } = require("firebase-admin/firestore");
@@ -26,6 +27,10 @@ const auth = getAuth();
 
 exports.submitDailyChallengeAnswer = onCall({ region: "us-central1" }, async (request) =>
   submitDailyChallengeAnswer({ db, uid: request.auth && request.auth.uid, data: request.data, HttpsError, serverTimestamp: () => require("firebase-admin/firestore").FieldValue.serverTimestamp() })
+);
+
+exports.submitLessonQuiz = onCall({ region: "us-central1" }, async (request) =>
+  submitLessonQuiz({ db, uid: request.auth && request.auth.uid, data: request.data, HttpsError, serverTimestamp: () => require("firebase-admin/firestore").FieldValue.serverTimestamp() })
 );
 
 exports.getCommunityPollResults = onCall({ region: "us-central1" }, async (request) =>
