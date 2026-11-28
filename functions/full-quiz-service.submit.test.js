@@ -167,3 +167,52 @@ test("daily tournament duplicate entry receives no second reward", async () => {
   assert.equal(result.points, 0);
   assert.equal(db.records.get("players/player-1").points, 40);
 });
+
+
+test("answer recording rejects unauthenticated, foreign, expired and invalid requests", async () => {
+  const id = "11111111-1111-4111-8111-111111111111";
+  const base = { uid: "player-1", data: { attemptId: id, questionId: "q1", selectedIndex: 1 }, HttpsError };
+  await assert.rejects(recordFullQuizAnswer({ ...base, db: fakeDb() }), (error) => error.code === "not-found");
+  const seeded = (overrides = {}) => fakeDb({
+    ["quizAttempts/" + id]: seedAttempt({ correctAnswers: {}, ...overrides })
+  });
+  await assert.rejects(recordFullQuizAnswer({ ...base, uid: null, db: seeded(), now: () => 1000 }), (error) => error.code === "unauthenticated");
+  await assert.rejects(recordFullQuizAnswer({ ...base, uid: "player-2", db: seeded(), now: () => 1000 }), (error) => error.code === "permission-denied");
+  await assert.rejects(recordFullQuizAnswer({ ...base, db: seeded({ expiresAt: 999 }), now: () => 1000 }), (error) => error.code === "deadline-exceeded");
+  await assert.rejects(recordFullQuizAnswer({ ...base, db: seeded(), now: () => 1000, data: { ...base.data, selectedIndex: 4 } }), (error) => error.code === "invalid-argument");
+  await assert.rejects(recordFullQuizAnswer({ ...base, db: seeded(), now: () => 1000, data: { ...base.data, questionId: "not-in-quiz" } }), (error) => error.code === "invalid-argument");
+});
+
+test("submission refuses to award an incomplete quiz or a missing profile", async () => {
+  const id = "11111111-1111-4111-8111-111111111111";
+  const args = { uid: "player-1", data: { attemptId: id }, now: () => 1000, HttpsError };
+  const incomplete = fakeDb({
+    ["quizAttempts/" + id]: seedAttempt({ correctAnswers: { q1: true, q2: true } }),
+    "players/player-1": seedPlayer()
+  });
+  await assert.rejects(submitFullQuizAttempt({ ...args, db: incomplete }), (error) => error.code === "failed-precondition");
+  assert.equal(incomplete.records.get("players/player-1").points, 40);
+
+  const noProfile = fakeDb({ ["quizAttempts/" + id]: seedAttempt() });
+  await assert.rejects(submitFullQuizAttempt({ ...args, db: noProfile }), (error) => error.code === "failed-precondition");
+});
+
+test("a completed daily tournament awards points and records the UTC date once", async () => {
+  const id = "11111111-1111-4111-8111-111111111111";
+  const db = fakeDb({
+    ["quizAttempts/" + id]: seedAttempt({
+      mode: "tournament", category: null, difficulty: null, date: "2026-11-28"
+    }),
+    "players/player-1": seedPlayer()
+  });
+  const result = await submitFullQuizAttempt({
+    db, uid: "player-1", data: { attemptId: id }, now: () => 1000, HttpsError
+  });
+  assert.equal(result.points, 30);
+  const player = db.records.get("players/player-1");
+  assert.equal(player.points, 70);
+  assert.equal(player.dailyTournamentDate, "2026-11-28");
+  assert.equal(player.dailyTournamentScore, 30);
+  assert.equal(player.dailyTournamentCorrect, 3);
+  assert.equal(db.records.get("quizAttempts/" + id).status, "completed");
+});
