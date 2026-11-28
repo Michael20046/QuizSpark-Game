@@ -1,0 +1,80 @@
+# Backend release-readiness audit: Firestore rules and callable safeguards
+
+Status: static source and emulator-test review on `backend-foundation`. No production deployment, Firebase data, billing, or live website code was changed.
+
+## Confirmed findings
+
+### 1. Player profile reads are broader than necessary — release blocker
+
+`firestore.rules` currently allows any authenticated user to read any document in `players`. The rules emulator test explicitly verifies that Bob can read Alice's complete player document.
+
+This is risky because the production player document is used for account and gameplay data, and the admin UI also displays account details. A signed-in user should not automatically receive every field in every other player's document.
+
+Required remediation:
+- Inventory every field in `players/{uid}` and every feature that reads another player's profile.
+- Separate public profile/leaderboard fields from private account and activity fields, or expose a narrowly scoped callable response.
+- Restrict reads to owner/admin and the minimum public fields required by the product.
+- Add negative tests proving one player cannot read another player's private fields.
+
+Do not tighten the rule until all live website reads and writes have been migrated; the current live site depends on existing player access patterns.
+
+### 2. Review reads are also available to every authenticated user
+
+`firestore.rules` allows all signed-in users to read every `reviews/{uid}` document. The live review UI reads the collection and displays reviews after sign-in. This should be an intentional product/privacy decision, with moderation and visibility documented. If reviews are intended to be public, expose only approved review fields and do not include unnecessary identifiers.
+
+### 3. Admin UI authorization is not a substitute for database authorization
+
+The existing admin pages perform a browser-side UID comparison, but the Firestore rules do not grant an admin-only read path; they grant broad reads to every signed-in user. Hiding the admin screen does not secure the underlying data. A separate admin-only callable or equivalent server-enforced authorization is required for private player and review administration.
+
+### 4. Callable functions do not enable App Check enforcement in the inspected entry point
+
+The exported callable functions in `functions/index.js` specify a region but no `enforceAppCheck: true` option. Authentication checks exist inside the service functions, but authentication alone does not prevent arbitrary clients from invoking public callable endpoints. Before production, assess App Check compatibility with the web app, enable enforcement only after valid clients are registered, and test legitimate and rejected requests.
+
+### 5. No Storage security rules file was found at the expected repository root
+
+The inspected `firebase.json` configures Functions and Firestore rules/indexes but does not configure Storage rules. The current website source audit did not find Storage SDK uploads, but the Firebase project has a configured Storage bucket. Confirm whether the bucket contains data or is used by another client before release; if used, add and test least-privilege Storage rules.
+
+### 6. The current rules tests encode the broad profile-read behavior
+
+`functions/firestore-rules.emulator.test.js` explicitly expects a different authenticated user to read another user's player document. The test suite therefore currently protects this permissive behavior rather than preventing it. Update the tests only alongside a complete live-feature migration plan.
+
+### 7. Existing tests are useful but not production end-to-end coverage
+
+The inspected emulator tests cover callable service logic for friend requests, group membership, direct/group messaging, notification privacy, and account-deletion fixtures. They do not prove:
+- deployed Cloud Functions work against the production Firebase project;
+- the website's complete sign-up/sign-in and Connect browser journey works end to end;
+- App Check is enforced;
+- abuse/rate limits and spam controls work under load;
+- report moderation and retention operations exist;
+- deletion handles direct/group message subcollections and report-retention policy;
+- the live site's existing points, stories, university, tournament, and quiz flows are all migrated to trusted reward endpoints.
+
+## Release gates
+
+Do not merge or deploy this backend foundation until all of the following are complete:
+
+1. Resolve the branch divergence and PR merge conflicts, then review the complete final diff.
+2. Complete the player-field inventory and replace broad cross-user profile reads with minimal public data.
+3. Decide and implement review visibility, moderation and admin-only access.
+4. Evaluate and test App Check enforcement, callable abuse controls, rate limiting and operational monitoring.
+5. Confirm whether Firebase Storage is in use and secure it if so.
+6. Complete account-deletion policy decisions and implementation for nested messages, reports, group ownership, durable retries, and local-device cleanup.
+7. Migrate every live points/reward path to server-verified logic before restricting client writes.
+8. Add browser end-to-end tests for new-account signup, sign-in, Connect, messaging, groups, quizzes, stories, university, points and deletion.
+9. Verify Firebase billing/plan requirements and obtain explicit owner approval before any billing change or deployment that could incur charges.
+10. Re-run all tests against the final merge candidate and separately verify production configuration before deployment.
+
+## Files reviewed
+
+- `firestore.rules`
+- `firebase.json`
+- `firestore.indexes.json`
+- `functions/index.js`
+- `functions/package.json`
+- `functions/firestore-rules.emulator.test.js`
+- `functions/connect-service.js` and its emulator tests
+- `functions/messaging-service.js` and its emulator tests
+- `functions/account-deletion.js` and its emulator tests
+- Existing account-deletion browser/external-services audit
+
+This is a source review, not a penetration test or live Firebase-console audit. No production changes were made.
