@@ -178,13 +178,13 @@ function buildQuestionPool(category, difficulty) {
   if (difficulty === "Expert" && category === "Mathematics") {
     for (let i = 0; i < 15; i += 1) {
       const a = 17 + i * 3, b = 7 + (i % 9), answer = a * b;
-      source.push([\`What is \${a} × \${b}?\`, String(answer), [String(answer + 7), String(answer - 9), String(answer + 13)]]);
+      source.push([`What is ${a} × ${b}?`, String(answer), [String(answer + 7), String(answer - 9), String(answer + 13)]]);
     }
   }
   if (category === "Mathematics" && difficulty !== "Beginner") {
     for (let i = 0; i < 12; i += 1) {
       const a = 10 + i * 2, b = 3 + (i % 8), answer = a * b;
-      source.push([\`Calculate \${a} × \${b}.\`, String(answer), [String(answer + 2), String(answer - 3), String(answer + 10)]]);
+      source.push([`Calculate ${a} × ${b}.`, String(answer), [String(answer + 2), String(answer - 3), String(answer + 10)]]);
     }
   }
   if (difficulty === "Beginner") source = source.slice(0, Math.min(10, source.length));
