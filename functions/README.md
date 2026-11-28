@@ -108,3 +108,8 @@ Data model:
 - `connectGroups/{groupId}/members/{uid}`
 
 These functions use the Admin SDK and are not called by the website. This is not yet a complete social system: block/report, rate limits, private-group invitations, member removal/moderation, notifications, message delivery, pagination, retention rules and Firestore client security rules remain outstanding. Before deployment, add emulator integration tests for cross-user attempts, repeated joins, concurrent membership updates, expiry and abuse limits. Do not expose these collections for direct client writes. No production Firestore rules, billing or deployment changes have been made.
+
+
+## Connect Emulator coverage
+
+`connect-service.emulator.test.js` checks authentication, self-request rejection, unknown recipients, duplicate pending requests, recipient-only acceptance, friendship creation, duplicate friendship rejection, group creation and owner membership, joining a public group, and idempotent repeated joins. It is included in `npm run test:emulator`. These tests run against a disposable local Firestore Emulator and do not establish production Firestore client rules or deployment readiness.
