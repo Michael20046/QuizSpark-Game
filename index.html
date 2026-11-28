@@ -1332,6 +1332,7 @@ const functions=getFunctions(app,"us-central1");
 const submitCommunityPollVoteCall=httpsCallable(functions,"submitCommunityPollVote");
 const getCommunityPollResultsCall=httpsCallable(functions,"getCommunityPollResults");
 const submitDailyChallengeAnswerCall=httpsCallable(functions,"submitDailyChallengeAnswer");
+const submitLessonQuizCall=httpsCallable(functions,"submitLessonQuiz");
 const googleProvider=new GoogleAuthProvider();
 googleProvider.setCustomParameters({prompt:"select_account"});
 
@@ -1350,7 +1351,7 @@ let quizQuestions=[],questionIndex=0,score=0;
 let answered=false,gameRunning=false,saving=false;
 let quizMode="standard",tournamentDate=null;
 let currentLessonId=null,disabledAnswers=[];
-let lessonQuestions=[],lessonQuestionIndex=0,lessonScore=0;
+let lessonQuestions=[],lessonQuestionIndex=0,lessonScore=0,lessonSubmittedAnswers=[];
 let lessonAnswered=false,lessonQuizSaving=false;
 
 /* REVIEW STATE */
@@ -3528,7 +3529,7 @@ function openLesson(category,id){
 
 /* LESSON QUIZ */
 function resetLessonQuiz(){
- lessonQuestions=[];lessonQuestionIndex=0;lessonScore=0;lessonAnswered=false;lessonQuizSaving=false;
+ lessonQuestions=[];lessonQuestionIndex=0;lessonScore=0;lessonSubmittedAnswers=[];lessonAnswered=false;lessonQuizSaving=false;
  $("lessonQuizPanel").classList.add("hidden");
  $("startLessonQuizBtn").classList.remove("hidden");
  $("lessonQuizScore").textContent="0/50";
@@ -3577,7 +3578,7 @@ function checkLessonAnswer(index,button){
  const q=lessonQuestions[lessonQuestionIndex];
  const buttons=$("lessonQuizAnswers").querySelectorAll("button");
  if(index===q.correct){
-  lessonAnswered=true;lessonScore+=10;
+  lessonAnswered=true;lessonScore+=10;lessonSubmittedAnswers.push({question:q.q,answer:q.a[index]});
   buttons.forEach((b,i)=>{b.disabled=true;if(i===q.correct)b.classList.add("correct");});
   $("lessonQuizScore").textContent=lessonScore+"/50";
   setMessage("lessonQuizMessage","🎉 Correct! You earned 10 points.","success");
@@ -3599,37 +3600,21 @@ $("lessonQuizNextBtn").onclick=handleLessonQuizNext;
 async function finishLessonQuiz(){
  if(!currentUser||!currentLessonId||lessonQuizSaving)return;
  lessonQuizSaving=true;$("lessonQuizNextBtn").disabled=true;
- setMessage("lessonQuizMessage","Saving your lesson quiz result...");
+ setMessage("lessonQuizMessage","Checking your lesson quiz result...");
  const lessonId=currentLessonId;
- const earnedCorrect=lessonScore/10;
- let pointsAwarded=false;
  try{
-  const ref=doc(db,"players",currentUser.uid);
-  await runTransaction(db,async tx=>{
-   const snap=await tx.get(ref);
-   if(!snap.exists())throw new Error("Player profile not found.");
-   const data=snap.data();
-   const completed=Array.isArray(data.lessonQuizzesCompleted)?data.lessonQuizzesCompleted:[];
-   if(!completed.includes(lessonId)){
-    tx.update(ref,{
-     points:(Number(data.points)||0)+lessonScore,
-     correctAnswers:(Number(data.correctAnswers)||0)+earnedCorrect,
-     lessonQuizzesCompleted:[...completed,lessonId],
-     updatedAt:serverTimestamp()
-    });
-    pointsAwarded=true;
-   }
-  });
+  const response=await submitLessonQuizCall({lessonId,answers:lessonSubmittedAnswers});
+  const result=response.data||{};
   await loadProfile(currentUser);
-  if(pointsAwarded)trackAnalytics("lesson_quiz_complete",{lesson_id:lessonId,score:lessonScore,question_count:5});
+  if(result.awarded)trackAnalytics("lesson_quiz_complete",{lesson_id:lessonId,score:result.pointsAwarded,question_count:5});
   $("lessonQuizProgress").style.width="100%";
   $("lessonQuizQuestion").textContent="Lesson Quiz Completed! 🎉";
   $("lessonQuizAnswers").replaceChildren();
   $("lessonQuizNextBtn").classList.add("hidden");
-  if(pointsAwarded){
-   setMessage("lessonQuizMessage","🏆 You scored "+lessonScore+"/50 and earned "+lessonScore+" points! Your new balance is "+savedPoints+".","success");
+  if(result.awarded){
+   setMessage("lessonQuizMessage","🏆 You scored "+result.pointsAwarded+"/50 and earned "+result.pointsAwarded+" points! Your new balance is "+savedPoints+".","success");
   }else{
-   setMessage("lessonQuizMessage","You scored "+lessonScore+"/50. You have already received the points for this lesson quiz, so no extra points were added.","success");
+   setMessage("lessonQuizMessage","You scored "+(Number(result.correctAnswers)||0)*10+"/50. You have already received the points for this lesson quiz, so no extra points were added.","success");
   }
   $("startLessonQuizBtn").textContent="Practise Lesson Quiz Again";
   $("startLessonQuizBtn").classList.remove("hidden");
