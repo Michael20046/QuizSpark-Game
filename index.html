@@ -1323,10 +1323,12 @@ const firebaseConfig={
 
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
-// Apply session-only authentication in the background. Do not block app startup
-// while the browser initializes IndexedDB or Firebase persistence.
-setPersistence(auth,browserSessionPersistence).catch(persistenceError=>{
- console.error("QuizSpark: session persistence could not be applied; continuing with Firebase default persistence.",persistenceError);
+// Start session-only persistence immediately, but require it to finish before
+// allowing a new sign-in or account creation. Never silently fall back to a
+// longer-lived default session when the requested security setting fails.
+const authPersistenceReady=setPersistence(auth,browserSessionPersistence).then(()=>true).catch(persistenceError=>{
+ console.error("QuizSpark: session persistence could not be applied.",persistenceError);
+ return false;
 });
 const db=getFirestore(app);
 const functions=getFunctions(app,"us-central1");
@@ -2972,6 +2974,7 @@ $("signupBtn").onclick=async()=>{
  if(!$("country").value){setMessage("authMessage","Please select your country.","error");return;}
  if(name.length>50){setMessage("authMessage","Your name must be 50 characters or fewer.","error");return;}
  if(!validAuthDetails(email,password))return;
+ if(!await authPersistenceReady){setMessage("authMessage","QuizSpark could not establish secure session-only sign-in. Please refresh the page and try again.","error");return;}
  const button=$("signupBtn");button.disabled=true;
  try{
   setMessage("authMessage","Creating your account...");
@@ -2989,6 +2992,7 @@ $("signupBtn").onclick=async()=>{
 $("loginBtn").onclick=async()=>{
  const email=$("email").value.trim(),password=$("password").value;
  if(!validAuthDetails(email,password))return;
+ if(!await authPersistenceReady){setMessage("authMessage","QuizSpark could not establish secure session-only sign-in. Please refresh the page and try again.","error");return;}
  const button=$("loginBtn");button.disabled=true;
  $("signupBtn").disabled=true;$("googleBtn").disabled=true;
  try{
@@ -3001,6 +3005,7 @@ $("loginBtn").onclick=async()=>{
 
 /* GOOGLE SIGN IN — POPUP AVOIDS REDIRECT SESSION-STATE ERRORS */
 $("googleBtn").onclick=async()=>{
+ if(!await authPersistenceReady){setMessage("authMessage","QuizSpark could not establish secure session-only sign-in. Please refresh the page and try again.","error");return;}
  const button=$("googleBtn");
  button.disabled=true;
  try{
@@ -3045,7 +3050,7 @@ $("forgotBtn").onclick=async()=>{
 $("logoutBtn").onclick=async()=>{
  const button=$("logoutBtn");
  try{
-  if(!confirm("Sign out of QuizSpark? Your locally saved reading progress, bookmarks, favourites, private story notes, preferences and unfinished quiz drafts may remain on this device after sign-out. Anyone using the same browser profile may be able to access them."))return;
+  if(!confirm("Sign out of QuizSpark? Your reading progress, bookmarks, favourites, private story notes and unfinished quiz drafts are saved separately to your account. Device preferences such as reading theme, font size and voice may remain on this browser."))return;
   button.disabled=true;button.textContent="Signing out...";
   currentUser=null;
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
