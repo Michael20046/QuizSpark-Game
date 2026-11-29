@@ -3076,6 +3076,7 @@ onAuthStateChanged(auth,async user=>{
   if(thoughtInput)thoughtInput.value="";
  }
  currentUser=user;
+ if(previousUser&&(!user||previousUser.uid!==user.uid))window.dispatchEvent(new Event("quizspark-account-cleared"));
  if(!user){
   stopStoryReadAloud();
   activeStory=null;activeStoryPage=0;
@@ -3104,6 +3105,7 @@ onAuthStateChanged(auth,async user=>{
   if(auth.currentUser?.uid!==user.uid)return;
   await loadProfile(user);
   if(auth.currentUser?.uid!==user.uid)return;
+  window.dispatchEvent(new Event("quizspark-account-ready"));
   showPage("home");
   refreshStartButton();
   await loadReviews();
@@ -5517,6 +5519,19 @@ document.getElementById("interactiveStoryBack")?.addEventListener("click",closeI
 renderRecentStoryShelf();
 renderStoryBookmarkShelf();
 renderCompletedStories();
+window.addEventListener("quizspark-account-ready",()=>{
+ renderStoryShelf();
+ renderInteractiveStoryShelf();
+ renderRecentStoryShelf();
+ renderStoryBookmarkShelf();
+ renderCompletedStories();
+ renderReadingStatistics();
+});
+window.addEventListener("quizspark-account-cleared",()=>{
+ ["storyShelf","interactiveStoryShelf","recentStoryShelf","storyBookmarkShelf","completedStoryShelf"].forEach(id=>document.getElementById(id)?.replaceChildren());
+ ["readingBooksStarted","readingBooksCompleted","readingPagesReached","readingLevelName","readingLevelIcon","readingLevelProgress","readingLevelNext","readingCurrentStreak","readingBestStreak","readingStreakMessage"].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent="—";});
+ const bar=document.getElementById("readingLevelProgressFill");if(bar)bar.style.width="0%";
+});
 document.getElementById("clearReadingHistory")?.addEventListener("click",()=>{
  accountStorage.remove(QUIZSPARK_READING_HISTORY_KEY);renderRecentStoryShelf();
 });
