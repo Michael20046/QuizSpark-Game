@@ -261,7 +261,13 @@ async function listConnectFriends({ db, uid, HttpsError }) {
     .limit(100)
     .get();
   const friends = await Promise.all(snapshot.docs.map(async friendship => {
-    const otherUid = (friendship.data().memberUids || []).find(memberUid => memberUid !== uid);
+    const memberUids = friendship.data().memberUids;
+    if (!Array.isArray(memberUids) || memberUids.length !== 2
+        || memberUids[0] === memberUids[1] || !memberUids.includes(uid)
+        || memberUids.some(memberUid => typeof memberUid !== "string" || !SAFE_ID.test(memberUid))) {
+      return null;
+    }
+    const otherUid = memberUids.find(memberUid => memberUid !== uid);
     if (!otherUid) return null;
     const [profile, outgoingBlock, incomingBlock] = await Promise.all([
       db.collection("players").doc(otherUid).get(),
@@ -324,7 +330,20 @@ async function listConnectNotifications({ db, uid, data, HttpsError }) {
     .orderBy("createdAt", "desc")
     .limit(pageSize)
     .get();
-  return { notifications: snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })) };
+  return {
+    notifications: snapshot.docs.map(doc => {
+      const item = doc.data();
+      return {
+        id: doc.id,
+        type: typeof item.type === "string" ? item.type.slice(0, 40) : "notice",
+        title: typeof item.title === "string" ? item.title.slice(0, 120) : "",
+        body: typeof item.body === "string" ? item.body.slice(0, 500) : "",
+        entityId: typeof item.entityId === "string" ? item.entityId.slice(0, 128) : null,
+        read: item.read === true,
+        createdAt: item.createdAt || null
+      };
+    })
+  };
 }
 
 async function markConnectNotificationRead({ db, uid, data, now = Date.now, HttpsError }) {
