@@ -55,15 +55,14 @@ exports.getAdminDashboardData = onCall({ region: "us-central1" }, async (request
   getAdminDashboardData({ db, uid: request.auth && request.auth.uid, HttpsError })
 );
 
-exports.deleteMyAccount = onCall({ region: "us-central1" }, async (request) => {
-  const uid = request.auth && request.auth.uid;
-  if (!uid) throw new HttpsError("unauthenticated", "Please sign in first.");
-  const authTime = request.auth.token.auth_time;
-  if (!hasRecentAuthentication(authTime, Date.now() / 1000, 300)) {
-    throw new HttpsError("failed-precondition", "Please sign in again before deleting your account.");
-  }
-  await deleteAccountRecords(uid, { db, auth });
-  return { success: true };
+// Account deletion is deliberately unavailable until the durable deletion job,
+ // message/report retention policy, group ownership handling and end-to-end
+ // cleanup tests are complete. Never perform partial erasure and then delete Auth.
+exports.deleteMyAccount = onCall({ region: "us-central1" }, async () => {
+  throw new HttpsError(
+    "failed-precondition",
+    "Account deletion is temporarily unavailable while complete and safe data removal is being prepared. Please contact QuizSpark support for assistance."
+  );
 });
 
 exports.startFullQuizAttempt = onCall({ region: "us-central1" }, async (request) =>
