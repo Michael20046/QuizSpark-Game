@@ -32,6 +32,16 @@ test("Connect friend requests and group membership use authenticated, idempotent
     assert.deepEqual(await joinConnectGroup({ db, uid: bob, data: { groupId }, now: () => now, HttpsError: TestHttpsError }), { success: true, status: "already-member" });
     assert.equal((await group.get()).data().memberCount, 2);
     assert.equal((await group.collection("members").doc(bob).get()).exists, true);
+    await group.collection("members").doc(stranger).set({ uid: stranger, role: "moderator", joinedAt: now, status: "active" });
+    await group.collection("members").doc(bob).update({ role: "moderator" });
+    await assert.rejects(
+      removeConnectGroupMember({ db, uid: stranger, data: { groupId, targetUid: bob }, HttpsError: TestHttpsError }),
+      error("permission-denied")
+    );
+    await assert.rejects(
+      removeConnectGroupMember({ db, uid: stranger, data: { groupId, targetUid: alice }, HttpsError: TestHttpsError }),
+      error("failed-precondition")
+    );
     await assert.rejects(joinConnectGroup({ db, uid: stranger, data: { groupId: "bad-id" }, HttpsError: TestHttpsError }), error("invalid-argument"));
     await assert.deepEqual(await blockConnectMember({ db, uid: alice, data: { targetUid: bob }, now: () => now, HttpsError: TestHttpsError }), { success: true, status: "blocked" });
     await assert.rejects(sendFriendRequest({ db, uid: bob, data: { toUid: alice }, HttpsError: TestHttpsError }), error("permission-denied"));
@@ -47,6 +57,7 @@ test("Connect friend requests and group membership use authenticated, idempotent
     await Promise.all([
       group.collection("members").doc(alice).delete().catch(() => {}),
       group.collection("members").doc(bob).delete().catch(() => {}),
+      group.collection("members").doc(stranger).delete().catch(() => {}),
       group.delete().catch(() => {}),
       db.collection("friendRequests").doc("connect-alice_connect-bob").delete().catch(() => {}),
       db.collection("friendships").doc("connect-alice_connect-bob").delete().catch(() => {}),
