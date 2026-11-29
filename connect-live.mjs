@@ -194,7 +194,13 @@ $("passwordReset").addEventListener("click", async () => {
 $("signOut").addEventListener("click", () => signOut(auth).catch(e => showError(e, "Sign out failed")));
 $("googleSignIn").addEventListener("click", async () => {
   try { await signInWithPopup(auth, new GoogleAuthProvider()); }
-  catch (e) { status("Google sign-in failed: " + (e.message || "Please try again."), "err"); }
+  catch (e) {
+    if (e?.code === "auth/unauthorized-domain") {
+      status("Google sign-in is blocked because this website address is not authorized in Firebase. Add the exact website hostname under Firebase Console → Authentication → Settings → Authorized domains, then try again.", "err");
+    } else {
+      status("Google sign-in failed: " + (e.message || "Please try again."), "err");
+    }
+  }
 });
 $("friendForm").addEventListener("submit", async event => {
   event.preventDefault();
@@ -265,6 +271,14 @@ onAuthStateChanged(auth, async user => {
   const results = await Promise.allSettled([loadFriends(), loadGroups(), loadNotifications()]);
   const failed = results.filter(r => r.status === "rejected");
   if (failed.length) {
+    const unavailable = "Connect backend is not deployed or is not responding yet.";
+    if (results[0].status === "rejected") {
+      $("friendList").textContent = unavailable;
+      $("requestList").textContent = unavailable;
+      $("outgoingRequestList").textContent = unavailable;
+    }
+    if (results[1].status === "rejected") $("groupList").textContent = unavailable;
+    if (results[2].status === "rejected") $("notificationList").textContent = unavailable;
     const first = failed[0].reason;
     showError(first, "Your account is signed in, but Connect data could not load");
   } else {
