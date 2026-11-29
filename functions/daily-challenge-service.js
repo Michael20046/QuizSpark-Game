@@ -37,17 +37,21 @@ async function submitDailyChallengeAnswer({ db, uid, data, HttpsError, serverTim
     throw new HttpsError("invalid-argument", "That answer is not correct. Try again.");
   }
   const playerRef = db.collection("players").doc(uid);
+  const utcClaimDate = new Date(now()).toISOString().slice(0, 10);
   let awarded = false;
   await db.runTransaction(async (tx) => {
     const snap = await tx.get(playerRef);
     if (!snap.exists) throw new HttpsError("failed-precondition", "Your player profile is not ready yet.");
     const player = snap.data() || {};
     const completed = Array.isArray(player.dailyChallengeDates) ? player.dailyChallengeDates : [];
-    if (completed.includes(date)) return;
+    // A client may use a local calendar date (which can differ from UTC by one day),
+    // but it can still earn no more than one daily reward per server UTC day.
+    if (player.dailyChallengeClaimedUtcDate === utcClaimDate || completed.includes(date)) return;
     tx.update(playerRef, {
       points: (Number.isSafeInteger(player.points) && player.points >= 0 ? player.points : 0) + 10,
       correctAnswers: (Number.isSafeInteger(player.correctAnswers) && player.correctAnswers >= 0 ? player.correctAnswers : 0) + 1,
       dailyChallengeDates: [...completed.slice(-59), date],
+      dailyChallengeClaimedUtcDate: utcClaimDate,
       updatedAt: typeof serverTimestamp === "function" ? serverTimestamp() : new Date(now())
     });
     awarded = true;
