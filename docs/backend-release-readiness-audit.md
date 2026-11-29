@@ -133,3 +133,11 @@ The earlier findings above describe the initial audit snapshot. The following ch
 - Duplicate page claims remain idempotent and do not need to wait; the per-book completion bonus remains separately guarded by the existing completion key.
 - Added a regression test that starts two page sessions together, verifies the second reward is rate-limited after the first, and verifies it can be claimed after another 20 seconds.
 - This is a development-branch change only. Run the complete Functions test suite and preview checks before treating the change as release-ready. No live reward balances or production data were changed.
+
+
+### Follow-up: direct-message conversation identity check — 2026-11-29
+
+- Review found that legacy direct-conversation IDs are formed by sorting two UIDs and joining them with an underscore. Because valid Firebase UIDs can themselves contain underscores, distinct pairs can produce the same document ID (for example, `a_b` + `c` and `a` + `b_c`).
+- The message send and history callables now verify that the accepted friendship document's `memberUids` exactly matches the requesting pair before accessing the conversation. A matching document ID alone is no longer sufficient authorization.
+- Added an emulator regression test for the colliding pair and verifies both send and history access are denied without creating a conversation.
+- Existing valid conversation IDs remain unchanged; this is a compatibility-preserving authorization guard. Run the emulator test suite before release. Development branch only; no live messages or friendships were modified.
