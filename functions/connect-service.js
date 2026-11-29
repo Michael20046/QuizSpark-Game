@@ -154,9 +154,16 @@ async function blockConnectMember({ db, uid, data, now = Date.now, HttpsError })
   const targetRef = db.collection("players").doc(targetUid);
   const blockRef = db.collection("userBlocks").doc(uid + "_" + targetUid);
   await db.runTransaction(async tx => {
-    const target = await tx.get(targetRef);
+    const [target, existingBlock] = await Promise.all([tx.get(targetRef), tx.get(blockRef)]);
     if (!target.exists) throw new HttpsError("not-found", "That member could not be found.");
-    tx.set(blockRef, { blockerUid: uid, blockedUid: targetUid, createdAt: now() });
+    if (existingBlock.exists) {
+      const existing = existingBlock.data();
+      if (existing.blockerUid !== uid || existing.blockedUid !== targetUid) {
+        throw new HttpsError("already-exists", "This block record conflicts with another connection and cannot be changed.");
+      }
+      return;
+    }
+    tx.create(blockRef, { blockerUid: uid, blockedUid: targetUid, createdAt: now() });
   });
   return { success: true, status: "blocked" };
 }
@@ -167,7 +174,16 @@ async function unblockConnectMember({ db, uid, data, HttpsError }) {
   if (typeof targetUid !== "string" || !SAFE_ID.test(targetUid) || targetUid === uid) {
     throw new HttpsError("invalid-argument", "Choose a valid member to unblock.");
   }
-  await db.collection("userBlocks").doc(uid + "_" + targetUid).delete();
+  const blockRef = db.collection("userBlocks").doc(uid + "_" + targetUid);
+  await db.runTransaction(async tx => {
+    const block = await tx.get(blockRef);
+    if (!block.exists) return;
+    const record = block.data();
+    if (record.blockerUid !== uid || record.blockedUid !== targetUid) {
+      throw new HttpsError("permission-denied", "This block belongs to a different connection.");
+    }
+    tx.delete(blockRef);
+  });
   return { success: true, status: "unblocked" };
 }
 
