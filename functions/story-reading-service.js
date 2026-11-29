@@ -98,15 +98,16 @@ async function completeStoryPageRead({ db, uid, data, HttpsError, serverTimestam
     const lastRewardAt = typeof player.lastStoryRewardAt === "number" ? player.lastStoryRewardAt :
       player.lastStoryRewardAt && typeof player.lastStoryRewardAt.toMillis === "function" ?
         player.lastStoryRewardAt.toMillis() : null;
-    // Prevent users from opening many pages at once and claiming all their
-    // rewards together. Each newly rewarded page must be separated by the
-    // same minimum interval as the reading-time check.
-    if (lastRewardAt !== null && now() - lastRewardAt < MIN_READING_TIME_MS) {
-      throw new HttpsError("resource-exhausted", "Please spend more time reading before earning points for another page.");
-    }
     const rewards = Array.isArray(player.storyReadingRewards) ? player.storyReadingRewards : [];
     pageAwarded = !rewards.includes(pageKey);
     completionAwarded = pageIndex === STORY_PAGE_COUNTS[storyId] - 1 && !rewards.includes(completionKey);
+    // Prevent users from opening many pages at once and claiming all their
+    // rewards together. Each newly rewarded page must be separated by the
+    // same minimum interval as the reading-time check. Duplicate claims stay
+    // idempotent and do not need to wait.
+    if (pageAwarded && lastRewardAt !== null && now() - lastRewardAt < MIN_READING_TIME_MS) {
+      throw new HttpsError("resource-exhausted", "Please spend more time reading before earning points for another page.");
+    }
 
     if (pageAwarded || completionAwarded) {
       tx.update(playerRef, {
