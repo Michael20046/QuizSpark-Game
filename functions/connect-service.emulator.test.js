@@ -185,6 +185,45 @@ test("Connect block and unblock reject colliding composite IDs", async () => {
 });
 
 
+
+test("Connect friend-request and friendship composite IDs reject collisions", async () => {
+  assert.ok(process.env.FIRESTORE_EMULATOR_HOST, "Firestore emulator must be running");
+  const app = initializeApp({ projectId: process.env.GCLOUD_PROJECT || "demo-quizspark" }, "connect-friend-collision-test");
+  const db = getFirestore(app);
+  const requestRef = db.collection("friendRequests").doc("a_b_c");
+  const friendshipRef = db.collection("friendships").doc("a_b_c");
+  const error = code => e => e.code === code;
+  try {
+    await db.collection("players").doc("c").set({ displayName: "C" });
+    await requestRef.set({ fromUid: "a", toUid: "b_c", status: "pending" });
+    await assert.rejects(
+      sendFriendRequest({ db, uid: "a_b", data: { toUid: "c" }, HttpsError: TestHttpsError }),
+      error("already-exists")
+    );
+    assert.deepEqual((await requestRef.get()).data(), { fromUid: "a", toUid: "b_c", status: "pending" });
+
+    await requestRef.set({ fromUid: "a_b", toUid: "c", status: "pending", expiresAt: Date.now() + 60000 });
+    await friendshipRef.set({ memberUids: ["a", "b_c"] });
+    await assert.rejects(
+      respondToFriendRequest({ db, uid: "c", data: { fromUid: "a_b", decision: "accept" }, HttpsError: TestHttpsError }),
+      error("already-exists")
+    );
+    assert.deepEqual((await friendshipRef.get()).data(), { memberUids: ["a", "b_c"] });
+    assert.equal((await requestRef.get()).data().status, "pending");
+  } finally {
+    await Promise.all([
+      requestRef.delete().catch(() => {}),
+      friendshipRef.delete().catch(() => {}),
+      db.collection("friendRequests").doc("c_a_b").delete().catch(() => {}),
+      db.collection("userBlocks").doc("c_a_b").delete().catch(() => {}),
+      db.collection("userBlocks").doc("a_b_c").delete().catch(() => {}),
+      db.collection("players").doc("c").delete().catch(() => {})
+    ]);
+    await deleteApp(app);
+  }
+});
+
+
 test("Recorded Connect group owner regains owner role if membership is restored", async () => {
   assert.ok(process.env.FIRESTORE_EMULATOR_HOST, "Firestore emulator must be running");
   const app = initializeApp({ projectId: process.env.GCLOUD_PROJECT || "demo-quizspark" }, "connect-owner-restore-test");
