@@ -98,7 +98,11 @@ async function respondToFriendRequest({ db, uid, data, now = Date.now, HttpsErro
     if (!request.exists || request.data().toUid !== uid || request.data().status !== "pending") {
       throw new HttpsError("not-found", "A pending request from this member was not found.");
     }
-    if (request.data().expiresAt <= now()) {
+    const expiresAt = request.data().expiresAt;
+    if (typeof expiresAt !== "number" || !Number.isFinite(expiresAt)) {
+      throw new HttpsError("failed-precondition", "This friend request has invalid expiry data and cannot be accepted.");
+    }
+    if (expiresAt <= now()) {
       tx.update(requestRef, { status: "expired", updatedAt: now() });
       return { success: false, status: "expired" };
     }
@@ -345,6 +349,12 @@ async function listConnectFriendRequests({ db, uid, HttpsError }) {
   const hydrate = async (requestDoc, direction) => {
     const request = requestDoc.data();
     const otherUid = direction === "incoming" ? request.fromUid : request.toUid;
+    const expectedFrom = direction === "incoming" ? otherUid : uid;
+    const expectedTo = direction === "incoming" ? uid : otherUid;
+    if (typeof otherUid !== "string" || !SAFE_ID.test(otherUid) || otherUid === uid
+        || request.fromUid !== expectedFrom || request.toUid !== expectedTo
+        || typeof request.expiresAt !== "number" || !Number.isFinite(request.expiresAt)
+        || request.expiresAt <= Date.now()) return null;
     const [profile, outgoingBlock, incomingBlock] = await Promise.all([
       db.collection("players").doc(otherUid).get(),
       db.collection("userBlocks").doc(uid + "_" + otherUid).get(),
