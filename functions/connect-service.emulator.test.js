@@ -85,8 +85,8 @@ test("Connect listing callables return only relevant public groups, friends, and
       db.collection("players").doc(carol).set({ displayName: "Carol" }),
       db.collection("friendships").doc("list-alice_list-bob").set({ memberUids: [alice, bob] }),
       db.collection("friendships").doc("malformed-friendship").set({ memberUids: [alice, bob, carol] }),
-      db.collection("friendRequests").doc("list-carol_list-alice").set({ fromUid: carol, toUid: alice, status: "pending", createdAt: 100, expiresAt: 999999 }),
-      db.collection("friendRequests").doc("list-alice_list-carol").set({ fromUid: alice, toUid: carol, status: "pending", createdAt: 101, expiresAt: 999999 }),
+      db.collection("friendRequests").doc("list-carol_list-alice").set({ fromUid: carol, toUid: alice, status: "pending", createdAt: 100, expiresAt: Date.now() + 24 * 60 * 60 * 1000 }),
+      db.collection("friendRequests").doc("list-alice_list-carol").set({ fromUid: alice, toUid: carol, status: "pending", createdAt: 101, expiresAt: Date.now() + 24 * 60 * 60 * 1000 }),
       db.collection("connectGroups").doc(groupId).set({ name: "Study Circle", description: "Biology", ownerUid: bob, visibility: "public", status: "active", memberCount: 2, createdAt: 200 })
     ]);
     const groups = await listPublicConnectGroups({ db, uid: alice, data: { limit: 10 }, HttpsError });
