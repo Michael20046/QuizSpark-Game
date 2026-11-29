@@ -5251,7 +5251,7 @@ function renderStoryBookmarkShelf(){
   const pageTitle=document.createElement("p");pageTitle.textContent=item.pageTitle||story.pages[page].title;
   const meta=document.createElement("div");meta.className="story-meta";meta.textContent=(item.chapter||story.pages[page].chapter)+" · Page "+(page+1)+" of "+story.pages.length;
   const open=document.createElement("button");open.className="primary";open.type="button";open.textContent="Open Bookmarked Page →";
-  open.addEventListener("click",()=>{activeStory=story;activeStoryPage=page;renderQuizSparkStoryPage();showPage("storyReader");window.scrollTo({top:0,behavior:"smooth"});});
+  open.addEventListener("click",()=>{openQuizSparkStory(story.id,page);window.scrollTo({top:0,behavior:"smooth"});});
   const remove=document.createElement("button");remove.className="secondary";remove.type="button";remove.textContent="Remove Bookmark";
   remove.addEventListener("click",()=>{accountStorage.set(QUIZSPARK_STORY_BOOKMARKS_KEY,JSON.stringify(getStoryBookmarks().filter(saved=>!(saved.id===item.id&&Number(saved.page)===page))));renderStoryBookmarkShelf();updateStoryBookmarkButton();});
   card.append(title,pageTitle,meta,open,remove);shelf.appendChild(card);
