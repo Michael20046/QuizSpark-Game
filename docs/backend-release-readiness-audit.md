@@ -178,3 +178,11 @@ The earlier findings above describe the initial audit snapshot. The following ch
 - Friendship checks and acceptance now verify the exact two-member pair before treating an existing document as a connection. A colliding friendship is rejected without granting access or changing the request.
 - Added an emulator regression test for both collision cases and verifies that the unrelated records remain unchanged.
 - No live friend requests or friendships were modified.
+
+
+### Follow-up: malformed friend-request expiry validation — 2026-11-29
+
+- Review found that a pending request with a missing or non-numeric expiry could bypass the expiry comparison and be accepted.
+- Request acceptance now fails closed when expiry data is missing or invalid; request listings exclude malformed and expired records.
+- Added emulator regression coverage proving a request without expiry cannot be accepted or presented as a valid pending request.
+- No live friend requests were changed.
