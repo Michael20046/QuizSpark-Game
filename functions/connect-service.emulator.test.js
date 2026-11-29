@@ -34,6 +34,7 @@ test("Connect friend requests and group membership use authenticated, idempotent
     assert.equal((await group.collection("members").doc(bob).get()).exists, true);
     await group.collection("members").doc(stranger).set({ uid: stranger, role: "moderator", joinedAt: now, status: "active" });
     await group.collection("members").doc(bob).update({ role: "moderator" });
+    await group.update({ memberCount: 3 });
     await assert.rejects(
       removeConnectGroupMember({ db, uid: stranger, data: { groupId, targetUid: bob }, HttpsError: TestHttpsError }),
       error("permission-denied")
@@ -51,7 +52,7 @@ test("Connect friend requests and group membership use authenticated, idempotent
     assert.equal((await db.collection("connectReports").doc("report-emulator-001").get()).data().targetUid, bob);
     await assert.deepEqual(await removeConnectGroupMember({ db, uid: alice, data: { groupId, targetUid: bob }, now: () => now, HttpsError: TestHttpsError }), { success: true, status: "removed" });
     assert.equal((await group.collection("members").doc(bob).get()).data().status, "removed");
-    assert.equal((await group.get()).data().memberCount, 1);
+    assert.equal((await group.get()).data().memberCount, 2);
   } finally {
     const group = db.collection("connectGroups").doc(groupId);
     await Promise.all([
