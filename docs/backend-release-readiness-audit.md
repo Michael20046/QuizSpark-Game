@@ -221,3 +221,24 @@ The admin compatibility conflict identified above has been corrected on the deve
 - Latest pull-request checks for commit `d4bbf5fecd83d1f464d0f8b87e51f39fbc687f72` completed successfully: browser JavaScript module validation, backend unit tests and syntax checks, Auth/Firestore Emulator integration tests, JSON configuration validation, and the Cloudflare Pages check.
 
 This removes the admin-page modification from the release candidate and preserves admin access without granting ordinary users cross-player reads. It is still an emulator/static validation, not a test against production Firebase. Do not deploy the new Firestore rules until the complete release bundle and Functions have been staged and verified together.
+
+### Follow-up: precise browser-local account isolation review — 2026-11-29
+
+A targeted inspection of the current `index.html` confirms that the local-data issue is broader than a generic device preference concern:
+
+- Quiz history and unfinished quiz drafts already use the signed-in UID in their storage keys.
+- Tournament completion markers also include the UID.
+- Story reading position (`quizspark-story-<storyId>`), reading history, bookmarks, favourites, completed-book list, reading-day streak, interactive-story progress, and private story-thought notes use shared browser-profile keys without a UID.
+- Story font size, reading theme and selected speech voice are also browser-profile preferences. These are less sensitive than reading notes, but should be deliberately classified as either account preferences or device preferences.
+- The sign-out confirmation currently warns that these values remain on the device, but warning text does not isolate one account's private notes from another account using the same browser profile.
+
+Release requirement:
+1. Introduce a single tested storage-key helper that scopes account-owned reading state to the authenticated UID.
+2. Keep genuinely device-wide accessibility preferences separate and label them as device preferences.
+3. Do not automatically attach existing unscoped private notes or progress to whichever account signs in next. Design an explicit, privacy-preserving migration or leave legacy values untouched and explain the behavior.
+4. Clear in-memory account-specific story/quiz state on sign-out and account switch without deleting another user's saved data.
+5. Add tests for two different users on one browser profile, sign-out/sign-in transitions, malformed stored values, storage quota failures, and legacy-key handling.
+6. Verify the stories shelf, bookmarks, history, completed books, reading streak, interactive adventures, and private notes all load only the current account's data.
+
+No local storage migration was applied in this pass. This is intentionally left as a release blocker rather than risking silent loss or reassignment of existing reader data.
+
