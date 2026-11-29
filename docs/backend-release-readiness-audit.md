@@ -141,3 +141,10 @@ The earlier findings above describe the initial audit snapshot. The following ch
 - The message send and history callables now verify that the accepted friendship document's `memberUids` exactly matches the requesting pair before accessing the conversation. A matching document ID alone is no longer sufficient authorization.
 - Added an emulator regression test for the colliding pair and verifies both send and history access are denied without creating a conversation.
 - Existing valid conversation IDs remain unchanged; this is a compatibility-preserving authorization guard. Run the emulator test suite before release. Development branch only; no live messages or friendships were modified.
+
+
+### Follow-up: group moderation hierarchy — 2026-11-29
+
+- Review found that any active moderator could remove another moderator. The removal callable now enforces the recorded `ownerUid` as the source of owner authority, prevents a forged/stale owner role from acting as owner, prevents moderators from removing the owner, and restricts moderators to removing ordinary members (not peer moderators).
+- Added emulator regression coverage for moderator-to-moderator removal denial and group-owner protection. The test also checks the member-count result after the owner removes a moderator.
+- Group membership and role writes remain callable-only under Firestore rules. No live groups or memberships were changed. Emulator and CI checks are still required before release.
