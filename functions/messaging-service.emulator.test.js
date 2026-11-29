@@ -51,3 +51,28 @@ test("Connect messaging requires accepted friendship or active group membership"
     await deleteApp(app);
   }
 });
+
+test("direct messaging rejects colliding conversation IDs for different UID pairs", async () => {
+  assert.ok(process.env.FIRESTORE_EMULATOR_HOST, "Firestore emulator must be running");
+  const app = initializeApp({ projectId: process.env.GCLOUD_PROJECT || "demo-quizspark" }, "messaging-collision-test");
+  const db = getFirestore(app);
+  const error = code => e => e.code === code;
+  // ["a_b", "c"] and ["a", "b_c"] both produced "a_b_c" under
+  // the legacy underscore-joined conversation ID.
+  const collisionRef = db.collection("friendships").doc("a_b_c");
+  try {
+    await collisionRef.set({ memberUids: ["a", "b_c"] });
+    await assert.rejects(
+      sendDirectMessage({ db, uid: "a_b", data: { toUid: "c", text: "Must not enter another pair's chat" }, HttpsError: TestHttpsError }),
+      error("permission-denied")
+    );
+    await assert.rejects(
+      listDirectMessages({ db, uid: "a_b", data: { otherUid: "c" }, HttpsError: TestHttpsError }),
+      error("permission-denied")
+    );
+    assert.equal((await db.collection("directConversations").doc("a_b_c").get()).exists, false);
+  } finally {
+    await collisionRef.delete().catch(() => {});
+    await deleteApp(app);
+  }
+});
