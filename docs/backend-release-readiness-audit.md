@@ -162,3 +162,10 @@ The earlier findings above describe the initial audit snapshot. The following ch
 - Block document IDs are also built by joining two UIDs with an underscore. Distinct pairs can collide. Previously, a colliding pair could overwrite an existing block or delete it through the unblock callable.
 - Blocking now verifies any existing record belongs to the exact requested pair and refuses conflicting records. Unblocking checks both stored participant IDs before deletion.
 - Added an emulator regression test using the colliding pairs `["a_b","c"]` and `["a","b_c"]`; the test verifies the unrelated block remains intact. No live block records were changed.
+
+
+### Follow-up: Connect group owner membership recovery — 2026-11-29
+
+- If the recorded group owner's membership document is missing or no longer active, a public-group join could previously recreate it with the ordinary `member` role. That would leave the recorded owner unable to perform owner-only moderation.
+- Joining now restores the `owner` role only when the authenticated UID exactly matches the group's stored `ownerUid`. Other members still join as ordinary members, and an already-active recorded owner with a downgraded role is restored without incrementing the member count.
+- Added an emulator regression test for owner membership restoration. No live groups or memberships were changed.
