@@ -78,3 +78,24 @@ Do not merge or deploy this backend foundation until all of the following are co
 - Existing account-deletion browser/external-services audit
 
 This is a source review, not a penetration test or live Firebase-console audit. No production changes were made.
+
+
+## Follow-up verification — 2026-11-29 (development branch)
+
+The earlier findings above describe the initial audit snapshot. The following changes have since been made on `backend-foundation`; they are not deployed to production:
+
+- `players/{uid}` reads are now owner-only. Client create is limited to a new zero-points profile with a strict field allowlist; client updates and deletes are denied.
+- The browser's leaderboard and daily tournament standings use authenticated callable endpoints. The returned ranking payloads contain display names and ranking values only, not email, country, or UID.
+- The browser source was re-scanned for direct player writes. The only remaining client write to `players` is the initial zero-value profile creation. Review submission writes to `reviews`, not `players`.
+- The current browser reward flows call trusted Functions for daily challenge answers, lesson quizzes, lesson completion, full quiz submission, and story reading. The backend services update player records using the Admin SDK. These functions still require deployment and end-to-end testing before the stricter rules can work on the live site.
+- The story reader catalogue was executed from the current website source and contains 36 books. The server-side story reward allowlist has been aligned to all 36 current IDs and their exact page counts (including the 20-page Larry and Adesola story). Tests now cover every allowed page boundary, the actual final page, and the Larry and Adesola story.
+
+### Remaining release gates
+
+1. Run the current GitHub checks and emulator tests on the final branch head.
+2. Verify new-account creation and every reward path in a browser against an emulator or staging Firebase project.
+3. Decide and test App Check enforcement and callable abuse controls.
+4. Complete the account-deletion nested-data and retention review.
+5. Confirm Storage usage and rules.
+6. Confirm Firebase Functions billing requirements. Do not change billing or deploy paid resources without explicit owner approval.
+7. Merge and deploy only after explicit owner approval; no production deployment is implied by this audit update.
