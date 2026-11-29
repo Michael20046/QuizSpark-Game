@@ -135,12 +135,22 @@ async function joinConnectGroup({ db, uid, data, now = Date.now, HttpsError }) {
     if (group.data().visibility !== "public") {
       throw new HttpsError("permission-denied", "This group requires an invitation.");
     }
+    const isRecordedOwner = typeof group.data().ownerUid === "string" && group.data().ownerUid === uid;
     if (member.exists && member.data().status === "active") {
+      if (isRecordedOwner && member.data().role !== "owner") {
+        tx.update(memberRef, { role: "owner" });
+        return { success: true, status: "owner-restored" };
+      }
       return { success: true, status: "already-member" };
     }
-    tx.set(memberRef, { uid, role: "member", joinedAt: now(), status: "active" });
+    tx.set(memberRef, {
+      uid,
+      role: isRecordedOwner ? "owner" : "member",
+      joinedAt: now(),
+      status: "active"
+    });
     tx.update(groupRef, { memberCount: (Number(group.data().memberCount) || 0) + 1 });
-    return { success: true, status: "joined" };
+    return { success: true, status: isRecordedOwner ? "owner-restored" : "joined" };
   });
 }
 
