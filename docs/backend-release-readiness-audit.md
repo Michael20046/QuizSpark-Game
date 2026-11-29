@@ -99,3 +99,11 @@ The earlier findings above describe the initial audit snapshot. The following ch
 5. Confirm Storage usage and rules.
 6. Confirm Firebase Functions billing requirements. Do not change billing or deploy paid resources without explicit owner approval.
 7. Merge and deploy only after explicit owner approval; no production deployment is implied by this audit update.
+
+
+### Follow-up: daily challenge reward boundary and App Check — 2026-11-29
+
+- The browser and server daily challenge question banks were compared. The question text, answer and options match, and both derive the challenge index from the same YYYYMMDD date key.
+- The server accepts the browser's local calendar date within one day of UTC to accommodate timezone differences. That window previously allowed a player to submit different adjacent dates on the same UTC day. The service now records `dailyChallengeClaimedUtcDate` in the trusted player profile and awards at most one daily challenge reward per server UTC day. A regression test covers attempts using two adjacent local dates in the same UTC day.
+- App Check is not initialized in the current website source, and the callable exports do not enforce App Check. Do not enable enforcement until the web app is registered with an appropriate reCAPTCHA provider/key, the client SDK is initialized, legitimate traffic is verified, and a staged enforcement test is complete. Authentication remains required, but App Check is still a release-hardening item.
+- Cloudflare preview deployment for the daily-reward change completed successfully. GitHub syntax/configuration checks were still running at the time of this audit update.
