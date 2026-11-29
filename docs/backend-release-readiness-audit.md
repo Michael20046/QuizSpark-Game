@@ -169,3 +169,12 @@ The earlier findings above describe the initial audit snapshot. The following ch
 - If the recorded group owner's membership document is missing or no longer active, a public-group join could previously recreate it with the ordinary `member` role. That would leave the recorded owner unable to perform owner-only moderation.
 - Joining now restores the `owner` role only when the authenticated UID exactly matches the group's stored `ownerUid`. Other members still join as ordinary members, and an already-active recorded owner with a downgraded role is restored without incrementing the member count.
 - Added an emulator regression test for owner membership restoration. No live groups or memberships were changed.
+
+
+### Follow-up: friend-request and friendship ID collision protection — 2026-11-29
+
+- Friend-request and friendship document IDs also concatenate UIDs with underscores, so distinct account pairs can produce the same ID.
+- Friend-request creation and response now compare the stored participant IDs before updating a document. A colliding request is rejected without overwriting it.
+- Friendship checks and acceptance now verify the exact two-member pair before treating an existing document as a connection. A colliding friendship is rejected without granting access or changing the request.
+- Added an emulator regression test for both collision cases and verifies that the unrelated records remain unchanged.
+- No live friend requests or friendships were modified.
