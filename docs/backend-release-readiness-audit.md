@@ -107,3 +107,13 @@ The earlier findings above describe the initial audit snapshot. The following ch
 - The server accepts the browser's local calendar date within one day of UTC to accommodate timezone differences. That window previously allowed a player to submit different adjacent dates on the same UTC day. The service now records `dailyChallengeClaimedUtcDate` in the trusted player profile and awards at most one daily challenge reward per server UTC day. A regression test covers attempts using two adjacent local dates in the same UTC day.
 - App Check is not initialized in the current website source, and the callable exports do not enforce App Check. Do not enable enforcement until the web app is registered with an appropriate reCAPTCHA provider/key, the client SDK is initialized, legitimate traffic is verified, and a staged enforcement test is complete. Authentication remains required, but App Check is still a release-hardening item.
 - Cloudflare preview deployment for the daily-reward change completed successfully. GitHub syntax/configuration checks were still running at the time of this audit update.
+
+
+### Follow-up: account-deletion safety gate — 2026-11-29
+
+- The source inventory confirms account-linked quiz attempts, reward-ledger entries, social graph records, notifications, nested direct/group messages, reports and group ownership.
+- The existing synchronous deletion helper does not yet process direct-conversation messages, group messages, or reports; it also has no durable job/checkpoint worker for arbitrarily large accounts. Firestore parent deletion does not cascade to nested messages.
+- To prevent partial erasure from being presented as complete deletion, the deleteMyAccount callable now fails closed with failed-precondition. It does not delete records or the Firebase Auth user while this work is incomplete.
+- This is a development-branch safeguard only. It has not been deployed, and no live account has been changed.
+- Before re-enabling deletion: implement a durable, retry-safe deletion job; define message retention/anonymization and group-owner transfer/closure behavior; define report retention and moderator access; audit Storage and external processors; add emulator tests for nested records, large accounts, retries and unrelated-user preservation; update the privacy notice and user-facing deletion flow.
+- Until those gates pass, do not advertise account deletion as available or complete.
