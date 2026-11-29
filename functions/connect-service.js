@@ -46,6 +46,18 @@ async function sendFriendRequest({ db, uid, data, now = Date.now, HttpsError }) 
     const block = await tx.get(blockRef);
     const reverseBlock = await tx.get(reverseBlockRef);
     if (!target.exists) throw new HttpsError("not-found", "That member could not be found.");
+    if (existing.exists && (existing.data().fromUid !== uid || existing.data().toUid !== toUid)) {
+      throw new HttpsError("already-exists", "This friend-request record conflicts with another connection.");
+    }
+    if (reverse.exists && (reverse.data().fromUid !== toUid || reverse.data().toUid !== uid)) {
+      throw new HttpsError("already-exists", "This friend-request record conflicts with another connection.");
+    }
+    if (friendship.exists) {
+      const members = friendship.data().memberUids;
+      if (!Array.isArray(members) || members.length !== 2 || !members.includes(uid) || !members.includes(toUid)) {
+        throw new HttpsError("already-exists", "This friendship record conflicts with another connection.");
+      }
+    }
     if (block.exists || reverseBlock.exists) throw new HttpsError("permission-denied", "This connection is unavailable.");
     if (friendship.exists) throw new HttpsError("already-exists", "You are already connected.");
     if (existing.exists && existing.data().status === "pending") {
@@ -80,6 +92,9 @@ async function respondToFriendRequest({ db, uid, data, now = Date.now, HttpsErro
     const block = await tx.get(blockRef);
     const reverseBlock = await tx.get(reverseBlockRef);
     if (block.exists || reverseBlock.exists) throw new HttpsError("permission-denied", "This connection is unavailable.");
+    if (request.exists && (request.data().fromUid !== fromUid || request.data().toUid !== uid)) {
+      throw new HttpsError("already-exists", "This friend-request record conflicts with another connection.");
+    }
     if (!request.exists || request.data().toUid !== uid || request.data().status !== "pending") {
       throw new HttpsError("not-found", "A pending request from this member was not found.");
     }
@@ -88,6 +103,16 @@ async function respondToFriendRequest({ db, uid, data, now = Date.now, HttpsErro
       return { success: false, status: "expired" };
     }
     if (decision === "accept") {
+      const existingFriendship = await tx.get(friendshipRef);
+      if (existingFriendship.exists) {
+        const members = existingFriendship.data().memberUids;
+        if (!Array.isArray(members) || members.length !== 2
+            || members[0] !== [fromUid, uid].sort()[0]
+            || members[1] !== [fromUid, uid].sort()[1]) {
+          throw new HttpsError("already-exists", "This friendship record conflicts with another connection.");
+        }
+        throw new HttpsError("already-exists", "You are already connected.");
+      }
       tx.create(friendshipRef, {
         memberUids: [fromUid, uid].sort(), createdAt: now()
       });
