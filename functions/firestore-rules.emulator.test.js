@@ -31,6 +31,7 @@ test("Firestore client rules protect private player records and deny Connect dat
     const alice = testEnv.authenticatedContext("rules-alice").firestore();
     const bob = testEnv.authenticatedContext("rules-bob").firestore();
     const anonymous = testEnv.unauthenticatedContext().firestore();
+    const admin = testEnv.authenticatedContext("NtzGfpCFHFODJuZ5sl8GeyxK4Br2").firestore();
 
     // New profiles may be created only with zero rewards and an exact safe schema.
     const initialProfile = {
@@ -54,6 +55,9 @@ test("Firestore client rules protect private player records and deny Connect dat
     }));
     await assertFails(getDoc(doc(bob, "players/rules-alice")));
     await assertFails(getDocs(collection(bob, "players")));
+    // The administrator can read the dashboard dataset; ordinary users cannot.
+    await assertSucceeds(getDoc(doc(admin, "players/rules-alice")));
+    await assertSucceeds(getDocs(collection(admin, "players")));
     await assertFails(getDoc(doc(anonymous, "players/rules-alice")));
     await assertFails(setDoc(doc(bob, "players/rules-alice"), initialProfile));
 
