@@ -16,7 +16,7 @@ service cloud.firestore {
     // Cross-player rankings are served through authenticated callable endpoints
     // that return only displayName and ranking values.
     match /players/{userId} {
-      allow read: if signedIn() && request.auth.uid == userId;
+      allow read: if signedIn() && (request.auth.uid == userId || isAdmin());
       allow create: if signedIn()
         && request.auth.uid == userId
         && request.resource.data.keys().hasAll([
