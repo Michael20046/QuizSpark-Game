@@ -2567,6 +2567,7 @@ window.showPage=function(page){
  if(!target)return;
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  target.classList.add("active");
+ window.dispatchEvent(new CustomEvent("quizspark-page-change",{detail:{page}}));
  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
  if(page==="leaderboard")loadLeaderboard();
  if(page==="home")loadReviews();
@@ -5426,15 +5427,18 @@ function openQuizSparkStory(id,resumePage){
 }
 
 const QUIZSPARK_STORY_READING_REWARDS_KEY="quizspark-story-reading-rewards-v1";
+let quizSparkReadingRun=0;
+window.addEventListener("quizspark-page-change",event=>{if(event.detail?.page!=="storyReader")quizSparkReadingRun++;});
 async function awardStoryReadingPoints(storyId,pageIndex,isFinalPage){
  if(!currentUser||!activeStory)return;
+ const readingRun=++quizSparkReadingRun;
  const readingUserId=currentUser.uid;
  const message=document.getElementById("storyPointsMessage");
  if(message)message.textContent="📖 Keep this page open and read for 20 seconds to earn its points.";
  try{
   await startStoryPageReadCall({storyId,pageIndex});
   setTimeout(async()=>{
-   if(!currentUser||currentUser.uid!==readingUserId||!activeStory||activeStory.id!==storyId||activeStoryPage!==pageIndex)return;
+   if(readingRun!==quizSparkReadingRun||!currentUser||currentUser.uid!==readingUserId||!activeStory||activeStory.id!==storyId||activeStoryPage!==pageIndex)return;
    await saveStoryReadingRewardAfterReading(storyId,pageIndex,readingUserId);
   },20000);
  }catch(error){
@@ -5528,6 +5532,7 @@ window.addEventListener("quizspark-account-ready",()=>{
  renderReadingStatistics();
 });
 window.addEventListener("quizspark-account-cleared",()=>{
+ quizSparkReadingRun++;
  ["storyShelf","interactiveStoryShelf","recentStoryShelf","storyBookmarkShelf","completedStoryShelf"].forEach(id=>document.getElementById(id)?.replaceChildren());
  ["readingBooksStarted","readingBooksCompleted","readingPagesReached","readingLevelName","readingLevelIcon","readingLevelProgress","readingLevelNext","readingCurrentStreak","readingBestStreak","readingStreakMessage"].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent="—";});
  const bar=document.getElementById("readingLevelProgressFill");if(bar)bar.style.width="0%";
