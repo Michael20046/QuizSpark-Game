@@ -31,15 +31,15 @@ function setBackendStatus(message, kind = "") {
 }
 function showError(error, context) {
   const code = String(error?.code || "");
-  const missingBackend = code.includes("not-found") || code.includes("unavailable");
+  const missingBackend = code.includes("not-found") || code.includes("unavailable") || code.includes("internal");
   if (missingBackend) {
-    setBackendStatus("not available yet. Your account is signed in, but social features are waiting for the secure Firebase backend deployment.", "err");
+    setBackendStatus("not available yet. The Connect callable backend has not been deployed to Firebase, so social data cannot load yet.", "err");
   } else {
-    setBackendStatus("responded, but account data could not be loaded. Check access and try refreshing.", "err");
+    setBackendStatus("the request failed. Your sign-in is valid, but Connect data is not available until the secure backend is deployed and verified.", "err");
   }
   const detail = missingBackend
-    ? "The secure Connect backend is not available yet. Signing in worked; social features are not active."
-    : (error?.message || "Please try again.");
+    ? "Your account sign-in succeeded. The Connect backend is not deployed yet, so friends, groups and notifications cannot load. This does not mean your account is broken."
+    : "Your account sign-in succeeded, but the Connect service could not complete its request. The backend is still awaiting deployment and verification.";
   status(context + ": " + detail, "err");
 }
 function element(tag, text, className) {
