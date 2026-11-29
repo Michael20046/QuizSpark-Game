@@ -1299,6 +1299,7 @@ setupInviteFriends();
 </script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {createAccountStorage} from "./account-storage.mjs";
 import {getFunctions,httpsCallable} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js";
 import {
  getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,
@@ -1352,6 +1353,7 @@ function trackAnalytics(eventName,parameters={}){
 const $=id=>document.getElementById(id);
 
 let currentUser=null,savedPoints=0,games=0,correctTotal=0;
+const accountStorage=createAccountStorage(localStorage,()=>currentUser?.uid||null);
 let quizLevelStats={attempts:0,correct:0,total:0};
 let dailyChallengeDates=[]; // quizspark-daily-challenge-v1
 let lessonsDone=[],lessonQuizzesDone=[];
@@ -4838,12 +4840,12 @@ const interactiveStoryBooks=[
 const INTERACTIVE_STORY_PROGRESS_KEY="quizspark-interactive-story-progress-v1";
 let activeInteractiveStory=null,activeInteractiveNode=null;
 function getInteractiveStoryProgress(){
- try{const value=JSON.parse(localStorage.getItem(INTERACTIVE_STORY_PROGRESS_KEY)||"{}");return value&&typeof value==="object"?value:{};}catch(error){return {};}
+ try{const value=JSON.parse(accountStorage.get(INTERACTIVE_STORY_PROGRESS_KEY)||"{}");return value&&typeof value==="object"?value:{};}catch(error){return {};}
 }
 function saveInteractiveStoryProgress(){
  if(!activeInteractiveStory||!activeInteractiveNode)return;
  const progress=getInteractiveStoryProgress();progress[activeInteractiveStory.id]={node:activeInteractiveNode,updatedAt:new Date().toISOString()};
- try{localStorage.setItem(INTERACTIVE_STORY_PROGRESS_KEY,JSON.stringify(progress));}catch(error){}
+ try{accountStorage.set(INTERACTIVE_STORY_PROGRESS_KEY,JSON.stringify(progress));}catch(error){}
 }
 function renderInteractiveStoryShelf(){
  const shelf=document.getElementById("interactiveStoryShelf");if(!shelf)return;shelf.replaceChildren();
@@ -5020,7 +5022,7 @@ function readStoryAloud(){
 const QUIZSPARK_COMPLETED_STORIES_KEY="quizspark-completed-stories-v1";
 function getCompletedStoryIds(){
  try{
-  const saved=JSON.parse(localStorage.getItem(QUIZSPARK_COMPLETED_STORIES_KEY)||"[]");
+  const saved=JSON.parse(accountStorage.get(QUIZSPARK_COMPLETED_STORIES_KEY)||"[]");
   return Array.isArray(saved)?saved.filter(item=>item&&typeof item.id==="string"&&quizSparkStories.some(story=>story.id===item.id)): [];
  }catch(error){return [];}
 }
@@ -5039,7 +5041,7 @@ function shiftReadingDate(dateString,days){
 }
 function getReadingDays(){
  try{
-  const days=JSON.parse(localStorage.getItem(QUIZSPARK_READING_DAYS_KEY)||"[]");
+  const days=JSON.parse(accountStorage.get(QUIZSPARK_READING_DAYS_KEY)||"[]");
   return Array.isArray(days)?[...new Set(days.filter(day=>typeof day==="string"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(day)))].sort():[];
  }catch(error){return [];}
 }
@@ -5048,7 +5050,7 @@ function recordReadingDay(){
  const today=getLocalReadingDate();
  if(!days.includes(today)){
   days.push(today);
-  try{localStorage.setItem(QUIZSPARK_READING_DAYS_KEY,JSON.stringify(days));}catch(error){}
+  try{accountStorage.set(QUIZSPARK_READING_DAYS_KEY,JSON.stringify(days));}catch(error){}
  }
 }
 function calculateReadingStreaks(){
@@ -5099,7 +5101,7 @@ function renderReadingStatistics(){
  const completedIds=new Set(completed.map(item=>item.id));
  let started=0,pagesReached=0;
  quizSparkStories.forEach(story=>{
-  const saved=localStorage.getItem("quizspark-story-"+story.id);
+  const saved=accountStorage.get("quizspark-story-"+story.id);
   if(saved===null&&!completedIds.has(story.id))return;
   started++;
   const pageCount=story.pages.length;
@@ -5153,7 +5155,7 @@ function renderCompletedStories(){
   const reopen=document.createElement("button");reopen.className="primary";reopen.type="button";reopen.textContent="Read Again →";
   reopen.addEventListener("click",()=>{activeStory=story;activeStoryPage=0;renderQuizSparkStoryPage();showPage("storyReader");window.scrollTo({top:0,behavior:"smooth"});});
   const remove=document.createElement("button");remove.className="secondary";remove.type="button";remove.textContent="Remove from Completed";
-  remove.addEventListener("click",()=>{localStorage.setItem(QUIZSPARK_COMPLETED_STORIES_KEY,JSON.stringify(getCompletedStoryIds().filter(saved=>saved.id!==item.id)));renderCompletedStories();
+  remove.addEventListener("click",()=>{accountStorage.set(QUIZSPARK_COMPLETED_STORIES_KEY,JSON.stringify(getCompletedStoryIds().filter(saved=>saved.id!==item.id)));renderCompletedStories();
 renderReadingStatistics();});
   card.append(title,meta,date,reopen,remove);shelf.appendChild(card);
  });
@@ -5163,7 +5165,7 @@ function completeActiveStory(){
  const completed=getCompletedStoryIds();
  if(!completed.some(item=>item.id===activeStory.id)){
   completed.unshift({id:activeStory.id,completedAt:Date.now()});
-  try{localStorage.setItem(QUIZSPARK_COMPLETED_STORIES_KEY,JSON.stringify(completed));}
+  try{accountStorage.set(QUIZSPARK_COMPLETED_STORIES_KEY,JSON.stringify(completed));}
   catch(error){const message=document.getElementById("storySaveMessage");if(message)message.textContent="Could not save completion on this device. Check available storage.";return;}
  }
  renderCompletedStories();
@@ -5176,7 +5178,7 @@ function completeActiveStory(){
 const QUIZSPARK_STORY_BOOKMARKS_KEY="quizspark-story-bookmarks-v1";
 function getStoryBookmarks(){
  try{
-  const saved=JSON.parse(localStorage.getItem(QUIZSPARK_STORY_BOOKMARKS_KEY)||"[]");
+  const saved=JSON.parse(accountStorage.get(QUIZSPARK_STORY_BOOKMARKS_KEY)||"[]");
   return Array.isArray(saved)?saved.filter(item=>item&&typeof item.id==="string"&&Number.isInteger(Number(item.page))&&quizSparkStories.some(story=>story.id===item.id)).slice(0,100):[];
  }catch(error){return [];}
 }
@@ -5198,7 +5200,7 @@ function toggleCurrentStoryBookmark(){
   ?bookmarks.filter(item=>!(item.id===activeStory.id&&Number(item.page)===activeStoryPage))
   :[{id:activeStory.id,page:activeStoryPage,title:activeStory.title,chapter:activeStory.pages[activeStoryPage].chapter,pageTitle:activeStory.pages[activeStoryPage].title,savedAt:Date.now()},...bookmarks].slice(0,100);
  try{
-  localStorage.setItem(QUIZSPARK_STORY_BOOKMARKS_KEY,JSON.stringify(next));
+  accountStorage.set(QUIZSPARK_STORY_BOOKMARKS_KEY,JSON.stringify(next));
   renderStoryBookmarkShelf();
   updateStoryBookmarkButton();
  }catch(error){
@@ -5225,14 +5227,14 @@ function renderStoryBookmarkShelf(){
   const open=document.createElement("button");open.className="primary";open.type="button";open.textContent="Open Bookmarked Page →";
   open.addEventListener("click",()=>{activeStory=story;activeStoryPage=page;renderQuizSparkStoryPage();showPage("storyReader");window.scrollTo({top:0,behavior:"smooth"});});
   const remove=document.createElement("button");remove.className="secondary";remove.type="button";remove.textContent="Remove Bookmark";
-  remove.addEventListener("click",()=>{localStorage.setItem(QUIZSPARK_STORY_BOOKMARKS_KEY,JSON.stringify(getStoryBookmarks().filter(saved=>!(saved.id===item.id&&Number(saved.page)===page))));renderStoryBookmarkShelf();updateStoryBookmarkButton();});
+  remove.addEventListener("click",()=>{accountStorage.set(QUIZSPARK_STORY_BOOKMARKS_KEY,JSON.stringify(getStoryBookmarks().filter(saved=>!(saved.id===item.id&&Number(saved.page)===page))));renderStoryBookmarkShelf();updateStoryBookmarkButton();});
   card.append(title,pageTitle,meta,open,remove);shelf.appendChild(card);
  });
 }
 const QUIZSPARK_READING_HISTORY_KEY="quizspark-reading-history-v1";
 function getReadingHistory(){
  try{
-  const saved=JSON.parse(localStorage.getItem(QUIZSPARK_READING_HISTORY_KEY)||"[]");
+  const saved=JSON.parse(accountStorage.get(QUIZSPARK_READING_HISTORY_KEY)||"[]");
   return Array.isArray(saved)?saved.filter(item=>item&&typeof item.id==="string"&&quizSparkStories.some(story=>story.id===item.id)).slice(0,10):[];
  }catch(error){return [];}
 }
@@ -5240,7 +5242,7 @@ function saveReadingHistory(id,page){
  recordReadingDay();
  const history=getReadingHistory().filter(item=>item.id!==id);
  history.unshift({id,page:Math.max(0,Number(page)||0),lastReadAt:Date.now()});
- localStorage.setItem(QUIZSPARK_READING_HISTORY_KEY,JSON.stringify(history.slice(0,10)));
+ accountStorage.set(QUIZSPARK_READING_HISTORY_KEY,JSON.stringify(history.slice(0,10)));
  renderRecentStoryShelf();
  renderReadingStatistics();
 }
@@ -5276,14 +5278,14 @@ function renderRecentStoryShelf(){
 const QUIZSPARK_FAVOURITES_KEY="quizspark-favourite-stories-v1";
 function getFavouriteStoryIds(){
  try{
-  const saved=JSON.parse(localStorage.getItem(QUIZSPARK_FAVOURITES_KEY)||"[]");
+  const saved=JSON.parse(accountStorage.get(QUIZSPARK_FAVOURITES_KEY)||"[]");
   return Array.isArray(saved)?saved.filter(id=>typeof id==="string"):[];
  }catch(error){return [];}
 }
 function toggleFavouriteStory(id){
  const favourites=getFavouriteStoryIds();
  const next=favourites.includes(id)?favourites.filter(item=>item!==id):[...favourites,id];
- localStorage.setItem(QUIZSPARK_FAVOURITES_KEY,JSON.stringify(next));
+ accountStorage.set(QUIZSPARK_FAVOURITES_KEY,JSON.stringify(next));
  renderStoryShelf();
 }
 function renderStoryShelf(){
@@ -5345,7 +5347,7 @@ function renderStoryShelf(){
    card.replaceChildren(backCover);
   }
   const tag=document.createElement("span");tag.className="story-tag";tag.textContent="✦ Original fiction";
-  const saved=Math.min(Math.max(Number(localStorage.getItem("quizspark-story-"+story.id)||0),0),story.pages.length-1);
+  const saved=Math.min(Math.max(Number(accountStorage.get("quizspark-story-"+story.id)||0),0),story.pages.length-1);
   const progress=document.createElement("p");progress.className="story-progress-note";
   progress.textContent=saved>0?"📖 Continue from page "+(saved+1)+" of "+story.pages.length:"✨ Ready to begin";
   const btn=document.createElement("button");btn.className="primary";btn.type="button";
@@ -5383,7 +5385,7 @@ function setupStoryFilters(){
 function openQuizSparkStory(id,resumePage){
  stopStoryReadAloud();
  activeStory=quizSparkStories.find(story=>story.id===id);if(!activeStory)return;
- const saved=Number(localStorage.getItem("quizspark-story-"+id)||0);
+ const saved=Number(accountStorage.get("quizspark-story-"+id)||0);
  const historyItem=getReadingHistory().find(item=>item.id===id);
  const requestedPage=resumePage!==undefined?Number(resumePage):(historyItem?Number(historyItem.page)||0:saved);
  activeStoryPage=Math.min(Math.max(Number.isFinite(requestedPage)?requestedPage:0,0),activeStory.pages.length-1);
@@ -5423,7 +5425,7 @@ async function saveStoryReadingRewardAfterReading(storyId,pageIndex){
 
 const QUIZSPARK_STORY_THOUGHTS_KEY="quizspark-story-thoughts-v1";
 function getStoryThoughts(){
- try{const value=JSON.parse(localStorage.getItem(QUIZSPARK_STORY_THOUGHTS_KEY)||"{}");return value&&typeof value==="object"&&!Array.isArray(value)?value:{};}catch(error){return {};}
+ try{const value=JSON.parse(accountStorage.get(QUIZSPARK_STORY_THOUGHTS_KEY)||"{}");return value&&typeof value==="object"&&!Array.isArray(value)?value:{};}catch(error){return {};}
 }
 function loadCurrentStoryThought(){
  const input=document.getElementById("storyThoughtInput"),message=document.getElementById("storyThoughtMessage"),button=document.getElementById("saveStoryThoughtBtn");
@@ -5440,7 +5442,7 @@ function saveCurrentStoryThought(){
  if(!note){if(message)message.textContent="Write a thought before saving.";return;}
  const thoughts=getStoryThoughts();thoughts[activeStory.id]=note;
  try{
-  localStorage.setItem(QUIZSPARK_STORY_THOUGHTS_KEY,JSON.stringify(thoughts));
+  accountStorage.set(QUIZSPARK_STORY_THOUGHTS_KEY,JSON.stringify(thoughts));
   if(message)message.textContent="✓ Your private story thought has been saved on this device.";
   if(button)button.textContent="Update My Thought";
  }catch(error){if(message)message.textContent="Could not save your thought. Please check available device storage.";}
@@ -5458,7 +5460,7 @@ function renderQuizSparkStoryPage(){
  document.getElementById("storyPrevBtn").disabled=activeStoryPage===0;
  document.getElementById("storyNextBtn").textContent=activeStoryPage===total-1?"Finish Book ✓":"Next Page →";
  updateStoryBookmarkButton();
- localStorage.setItem("quizspark-story-"+activeStory.id,String(activeStoryPage));
+ accountStorage.set("quizspark-story-"+activeStory.id,String(activeStoryPage));
  saveReadingHistory(activeStory.id,activeStoryPage);
  awardStoryReadingPoints(activeStory.id,activeStoryPage,activeStoryPage===total-1);
 }
@@ -5471,7 +5473,7 @@ document.getElementById("storyStopReadingBtn")?.addEventListener("click",stopSto
 document.getElementById("toggleStoryBookmark")?.addEventListener("click",toggleCurrentStoryBookmark);
 document.getElementById("saveStoryThoughtBtn")?.addEventListener("click",saveCurrentStoryThought);
 document.getElementById("clearStoryBookmarks")?.addEventListener("click",()=>{
- try{localStorage.removeItem(QUIZSPARK_STORY_BOOKMARKS_KEY);}catch(error){}
+ try{accountStorage.remove(QUIZSPARK_STORY_BOOKMARKS_KEY);}catch(error){}
  renderStoryBookmarkShelf();updateStoryBookmarkButton();
 });
 renderStoryShelf();
@@ -5482,7 +5484,7 @@ renderRecentStoryShelf();
 renderStoryBookmarkShelf();
 renderCompletedStories();
 document.getElementById("clearReadingHistory")?.addEventListener("click",()=>{
- localStorage.removeItem(QUIZSPARK_READING_HISTORY_KEY);renderRecentStoryShelf();
+ accountStorage.remove(QUIZSPARK_READING_HISTORY_KEY);renderRecentStoryShelf();
 });
 
 </script>
