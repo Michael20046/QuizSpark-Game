@@ -148,3 +148,10 @@ The earlier findings above describe the initial audit snapshot. The following ch
 - Review found that any active moderator could remove another moderator. The removal callable now enforces the recorded `ownerUid` as the source of owner authority, prevents a forged/stale owner role from acting as owner, prevents moderators from removing the owner, and restricts moderators to removing ordinary members (not peer moderators).
 - Added emulator regression coverage for moderator-to-moderator removal denial and group-owner protection. The test also checks the member-count result after the owner removes a moderator.
 - Group membership and role writes remain callable-only under Firestore rules. No live groups or memberships were changed. Emulator and CI checks are still required before release.
+
+
+### Follow-up: Connect response-data minimization — 2026-11-29
+
+- Friend listing now rejects malformed friendship documents unless they contain exactly two distinct, valid member IDs including the signed-in user. This prevents a malformed record from being treated as a valid connection.
+- Notification listing now returns an explicit allowlist of display fields instead of spreading the full stored document into the callable response. Internal recipient and actor identifiers are no longer returned to the client.
+- Emulator regression coverage checks that malformed friendship records are excluded and that notification responses omit internal routing identifiers. No live Connect records were changed.
