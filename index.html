@@ -5063,7 +5063,7 @@ function shiftReadingDate(dateString,days){
 function getReadingDays(){
  try{
   const days=JSON.parse(accountStorage.get(QUIZSPARK_READING_DAYS_KEY)||"[]");
-  return Array.isArray(days)?[...new Set(days.filter(day=>typeof day==="string"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(day)))].sort():[];
+  return Array.isArray(days)?[...new Set(days.filter(day=>typeof day==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(day)))].sort():[];
  }catch(error){return [];}
 }
 function recordReadingDay(){
@@ -5183,6 +5183,7 @@ renderReadingStatistics();});
 }
 function completeActiveStory(){
  if(!activeStory)return;
+ if(quizSparkSpeechActive)stopStoryReadAloud();
  const completed=getCompletedStoryIds();
  if(!completed.some(item=>item.id===activeStory.id)){
   completed.unshift({id:activeStory.id,completedAt:Date.now()});
@@ -5486,8 +5487,8 @@ function renderQuizSparkStoryPage(){
  saveReadingHistory(activeStory.id,activeStoryPage);
  awardStoryReadingPoints(activeStory.id,activeStoryPage,activeStoryPage===total-1);
 }
-document.getElementById("storyPrevBtn").addEventListener("click",()=>{if(activeStory&&activeStoryPage>0){activeStoryPage--;renderQuizSparkStoryPage();window.scrollTo({top:0,behavior:"smooth"});}});
-document.getElementById("storyNextBtn").addEventListener("click",()=>{if(!activeStory)return;if(activeStoryPage<activeStory.pages.length-1){activeStoryPage++;renderQuizSparkStoryPage();window.scrollTo({top:0,behavior:"smooth"});}else{completeActiveStory();}});
+document.getElementById("storyPrevBtn").addEventListener("click",()=>{if(activeStory&&activeStoryPage>0){if(quizSparkSpeechActive)stopStoryReadAloud();activeStoryPage--;renderQuizSparkStoryPage();window.scrollTo({top:0,behavior:"smooth"});}});
+document.getElementById("storyNextBtn").addEventListener("click",()=>{if(!activeStory)return;if(quizSparkSpeechActive)stopStoryReadAloud();if(activeStoryPage<activeStory.pages.length-1){activeStoryPage++;renderQuizSparkStoryPage();window.scrollTo({top:0,behavior:"smooth"});}else{completeActiveStory();}});
 setupStoryFilters();
 setupStoryReadingTools();
 document.getElementById("storyReadAloudBtn")?.addEventListener("click",readStoryAloud);
