@@ -209,3 +209,15 @@ The earlier callable-contract audit identified that the proposed branch changed 
 - This keeps the admin UI unchanged while avoiding the former broad read permission for every signed-in player.
 
 The updated rule and test changes are on `backend-foundation` only. The emulator workflow must pass on this exact commit before the branch can advance. This does not authorize a production rules deployment or any live data change.
+
+### Follow-up: preserve the existing admin page and verify its rules access — 2026-11-29
+
+The admin compatibility conflict identified above has been corrected on the development branch:
+
+- Restored `admin.html` byte-for-byte to the version on `main`; it is no longer in the pull request's changed-file list.
+- Kept the existing admin dashboard's direct Firestore reads, and adjusted only the player read rule so the signed-in owner OR the configured administrator UID may read player documents.
+- Added emulator assertions that an ordinary signed-in user cannot read another player's profile or query the player collection, while the configured administrator can read a player document and query the collection.
+- Existing review read access remains unchanged; the current admin dashboard's review query continues to work under that rule.
+- Latest pull-request checks for commit `d4bbf5fecd83d1f464d0f8b87e51f39fbc687f72` completed successfully: browser JavaScript module validation, backend unit tests and syntax checks, Auth/Firestore Emulator integration tests, JSON configuration validation, and the Cloudflare Pages check.
+
+This removes the admin-page modification from the release candidate and preserves admin access without granting ordinary users cross-player reads. It is still an emulator/static validation, not a test against production Firebase. Do not deploy the new Firestore rules until the complete release bundle and Functions have been staged and verified together.
