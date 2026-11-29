@@ -186,3 +186,15 @@ The earlier findings above describe the initial audit snapshot. The following ch
 - Request acceptance now fails closed when expiry data is missing or invalid; request listings exclude malformed and expired records.
 - Added emulator regression coverage proving a request without expiry cannot be accepted or presented as a valid pending request.
 - No live friend requests were changed.
+
+### Follow-up: frontend/backend callable contract audit — 2026-11-29
+
+A source-level contract comparison was performed against the current `backend-foundation` branch:
+
+- The main `index.html` references 13 named callable endpoints. All 13 names have matching `onCall` exports in `functions/index.js`.
+- The Connect adapter `connect-client.mjs` references the Connect operations through a single dynamic adapter. The existing `functions/check-connect-contract.js` verifies every adapter callable name against an exported callable and verifies that every element ID referenced by `connect-live.mjs` exists in `connect-live.html`.
+- The Connect contract check is included in the Functions package's `check` script. This is a static contract check, not a browser end-to-end test; it does not prove Firebase deployment, authorization, UI behavior, or production data compatibility.
+- The Functions entry point exports the admin dashboard callable, and `admin.html` has been changed in this branch to call it instead of directly querying Firestore. This is a real change to the admin page, despite the standing instruction to leave the admin area alone. Do not silently merge or deploy that admin-page change. At the same time, do not deploy the stricter owner-only player rules while reverting the admin page to direct cross-player Firestore reads: that combination would break the dashboard. The admin compatibility decision must be resolved as one coordinated release item.
+- `firebase.json` configures Functions and Firestore but no Storage rules. No production deployment was performed during this audit.
+
+This check improves confidence in callable naming and page-element wiring only. Browser testing, staged Firebase validation, App Check, local browser-data account isolation, account-deletion completion, and the admin constraint remain release gates.
