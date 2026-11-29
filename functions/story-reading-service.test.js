@@ -81,6 +81,28 @@ test("enforces a server-recorded 20-second reading interval", async () => {
   assert.equal(players.get("u1").points, 2);
 });
 
+test("prevents parallel page sessions from producing rapid reward farming", async () => {
+  let now = 200000;
+  const { db, players } = makeDb({ points: 0, storyReadingRewards: [] });
+  await startStoryPageRead({ db, uid: "u1", data: { storyId, pageIndex: 0 }, HttpsError, now: () => now });
+  await startStoryPageRead({ db, uid: "u1", data: { storyId, pageIndex: 1 }, HttpsError, now: () => now });
+  now += 20000;
+  const first = await completeStoryPageRead({
+    db, uid: "u1", data: { storyId, pageIndex: 0 }, HttpsError, now: () => now
+  });
+  assert.equal(first.pointsAwarded, 2);
+  await assert.rejects(
+    completeStoryPageRead({ db, uid: "u1", data: { storyId, pageIndex: 1 }, HttpsError, now: () => now }),
+    (error) => error.code === "resource-exhausted"
+  );
+  now += 20000;
+  const second = await completeStoryPageRead({
+    db, uid: "u1", data: { storyId, pageIndex: 1 }, HttpsError, now: () => now
+  });
+  assert.equal(second.pointsAwarded, 2);
+  assert.equal(players.get("u1").points, 4);
+});
+
 test("awards the actual final page and book completion once", async () => {
   let now = 50000;
   const finalPage = STORY_PAGE_COUNTS[storyId] - 1;
