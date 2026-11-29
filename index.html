@@ -5242,7 +5242,11 @@ function renderStoryBookmarkShelf(){
   const story=quizSparkStories.find(book=>book.id===item.id);if(!story)return;
   const page=Math.min(Math.max(Number(item.page)||0,0),story.pages.length-1);
   const card=document.createElement("article");card.className="story-card";
-  if(story.coverImage){const cover=document.createElement("img");cover.className="story-front-cover";cover.src=story.coverImage;cover.alt="Front cover for "+story.title;cover.loading="lazy";cover.onerror=()=>{const fallback=document.createElement("div");fallback.className="story-cover-placeholder";fallback.innerHTML='<span class="cover-art" aria-hidden="true">📖</span><strong></strong><small>QuizSpark Stories</small>';fallback.querySelector("strong").textContent=story.title;cover.replaceWith(fallback);};card.appendChild(cover);}else{const cover=document.createElement("div");cover.className="story-cover-placeholder";const art=document.createElement("span");art.className="cover-art";art.setAttribute("aria-hidden","true");art.textContent=/romance|love|heartbreak/i.test(story.genre+" "+story.title)?"❤️":/mystery|secret|clue/i.test(story.genre+" "+story.title)?"🔎":/adventure|journey|travel/i.test(story.genre+" "+story.title)?"🌍":/nature|garden|tree|wildlife/i.test(story.genre+" "+story.title)?"🌿":"✨";const coverTitle=document.createElement("strong");coverTitle.textContent=story.title;const imprint=document.createElement("small");imprint.textContent="QuizSpark Stories";cover.append(art,coverTitle,imprint);card.appendChild(cover);}
+  if(story.coverImage){
+   const cover=document.createElement("img");cover.className="story-front-cover";cover.alt="Front cover for "+story.title;cover.loading="lazy";cover.decoding="async";
+   cover.src=new URL(String(story.coverImage).replace(/^\\/+/, ""),document.baseURI).href;
+   cover.addEventListener("error",()=>cover.replaceWith(createStoryFallbackCover(story)));card.appendChild(cover);
+  }else{card.appendChild(createStoryFallbackCover(story));}
   const title=document.createElement("h3");title.textContent=story.title;
   const pageTitle=document.createElement("p");pageTitle.textContent=item.pageTitle||story.pages[page].title;
   const meta=document.createElement("div");meta.className="story-meta";meta.textContent=(item.chapter||story.pages[page].chapter)+" · Page "+(page+1)+" of "+story.pages.length;
@@ -5268,6 +5272,14 @@ function saveReadingHistory(id,page){
  renderRecentStoryShelf();
  renderReadingStatistics();
 }
+function createStoryFallbackCover(story){
+ const cover=document.createElement("div");cover.className="story-cover-placeholder";
+ const art=document.createElement("span");art.className="cover-art";art.setAttribute("aria-hidden","true");
+ art.innerHTML='<svg viewBox="0 0 240 190" role="presentation" aria-hidden="true"><defs><linearGradient id="qsFallbackSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4c95d"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><rect x="5" y="5" width="230" height="180" rx="18" fill="url(#qsFallbackSky)"/><circle cx="190" cy="38" r="20" fill="#fff0b8"/><path d="M5 135 42 92 73 126 112 76 150 128 184 88 235 137V185H5Z" fill="#3b2d65"/><path d="M5 155Q65 128 120 153T235 149V185H5Z" fill="#211b43"/><path d="M48 184Q49 112 91 109Q132 113 135 184" fill="#d94e91"/><circle cx="91" cy="82" r="25" fill="#8a563d"/><path d="M66 82Q62 48 92 49Q121 50 117 82Q105 63 82 66Z" fill="#171326"/><path d="M126 184Q128 119 166 116Q205 119 209 184" fill="#7047eb"/><circle cx="167" cy="89" r="24" fill="#75452f"/><path d="M143 88Q140 56 168 55Q194 57 191 88Q178 70 158 72Z" fill="#171326"/><path d="M15 164H225" stroke="#ffe6a3" stroke-width="2" opacity=".8"/></svg>';
+ const title=document.createElement("strong");title.textContent=story.title;
+ const imprint=document.createElement("small");imprint.textContent="QUIZSPARK STORIES";
+ cover.append(art,title,imprint);return cover;
+}
 function renderRecentStoryShelf(){
  const shelf=document.getElementById("recentStoryShelf");if(!shelf)return;
  shelf.replaceChildren();
@@ -5279,14 +5291,12 @@ function renderRecentStoryShelf(){
  history.forEach(item=>{
   const story=quizSparkStories.find(book=>book.id===item.id);if(!story)return;
   const card=document.createElement("article");card.className="story-card";
-  const cover=document.createElement("img");
-  cover.className="story-front-cover";
-  cover.alt=story.title+" front cover";
-  cover.loading="lazy";
-  cover.decoding="async";
-  cover.src=story.coverImage?new URL(String(story.coverImage).replace(/^\\/+/, ""),document.baseURI).href:"";
-  if(!story.coverImage){cover.hidden=true;}
-  cover.addEventListener("error",()=>{cover.hidden=true;});
+  let cover;
+  if(story.coverImage){
+   cover=document.createElement("img");cover.className="story-front-cover";cover.alt=story.title+" front cover";cover.loading="lazy";cover.decoding="async";
+   cover.src=new URL(String(story.coverImage).replace(/^\\/+/, ""),document.baseURI).href;
+   cover.addEventListener("error",()=>cover.replaceWith(createStoryFallbackCover(story)));
+  }else{cover=createStoryFallbackCover(story);}
   const title=document.createElement("h3");title.textContent=story.title;
   const meta=document.createElement("div");meta.className="story-meta";meta.textContent=story.country+" · "+story.genre;
   const progress=document.createElement("p");progress.className="story-progress-note";
