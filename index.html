@@ -5283,7 +5283,7 @@ function renderRecentStoryShelf(){
   cover.alt=story.title+" front cover";
   cover.loading="lazy";
   cover.decoding="async";
-  cover.src=story.coverImage||"";
+  cover.src=story.coverImage?new URL(String(story.coverImage).replace(/^\\/+/, ""),document.baseURI).href:"";
   if(!story.coverImage){cover.hidden=true;}
   cover.addEventListener("error",()=>{cover.hidden=true;});
   const title=document.createElement("h3");title.textContent=story.title;
@@ -5293,7 +5293,7 @@ function renderRecentStoryShelf(){
   progress.textContent="Last opened at page "+(page+1)+" of "+story.pages.length;
   const button=document.createElement("button");button.className="primary";button.type="button";button.textContent="Continue Reading →";
   button.addEventListener("click",()=>openQuizSparkStory(story.id,page));
-  card.append(title,meta,progress,button);shelf.appendChild(card);
+  card.append(cover,title,meta,progress,button);shelf.appendChild(card);
  });
 }
 const QUIZSPARK_FAVOURITES_KEY="quizspark-favourite-stories-v1";
