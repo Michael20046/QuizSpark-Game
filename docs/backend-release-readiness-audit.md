@@ -242,3 +242,15 @@ Release requirement:
 
 No local storage migration was applied in this pass. This is intentionally left as a release blocker rather than risking silent loss or reassignment of existing reader data.
 
+### Implemented: account-scoped reader storage — 2026-11-29
+
+The browser now uses the shared `account-storage.mjs` helper for account-owned reading data. Keys are namespaced by the authenticated Firebase UID. The following are scoped: book page positions, completed books, reading-day history, bookmarks, reading history, favourites, private story-thought notes, and interactive-story progress.
+
+The helper fails closed when no authenticated UID is available and catches browser storage access/quota errors. It does not read, copy, overwrite, or delete the previous unscoped legacy keys. This avoids silently assigning one browser profile's old private notes to whichever account signs in next. Existing legacy data remains untouched and is not automatically imported; a separately designed, explicit migration would be needed to recover it safely.
+
+Authentication state changes now clear in-memory active reader/adventure state and the private-note input. Story-reading reward timers also capture the originating UID and stop if the signed-in account changes before the reward is completed.
+
+Accessibility preferences (font size, reader theme and speech voice) remain device-wide by design; they do not contain a user's private reading notes or progress.
+
+Automated tests cover two users sharing one browser profile, sign-out/sign-in, malformed JSON pass-through for caller validation, storage access/quota failures, missing UID behavior, and non-migration of legacy unscoped values. The tests are wired into the Functions package test/check scripts. Browser-level end-to-end verification is still required before production release.
+
