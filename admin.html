@@ -66,7 +66,7 @@ small{color:var(--muted)}@media(max-width:480px){main{padding:10px}header{paddin
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,signInWithEmailAndPassword,GoogleAuthProvider,signInWithRedirect,getRedirectResult,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFunctions,httpsCallable} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js";
+import {getFirestore,collection,getDocs} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig={
  apiKey:"AIzaSyBrrmbHAlWHholQbaxzDfVMBP8c42tmnaw",
@@ -77,7 +77,7 @@ const firebaseConfig={
  appId:"1:328231530287:web:9a2f4bb9b92b5faa267bda"
 };
 const ADMIN_UID="NtzGfpCFHFODJuZ5sl8GeyxK4Br2";
-const app=initializeApp(firebaseConfig),auth=getAuth(app),functions=getFunctions(app,"us-central1"),getAdminDashboardData=httpsCallable(functions,"getAdminDashboardData");
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const googleProvider=new GoogleAuthProvider();
 const $=id=>document.getElementById(id);
 let playersCache=[];
@@ -97,10 +97,9 @@ function renderPlayers(){
 async function loadDashboard(){
  showMessage("dashboardMessage","Loading QuizSpark data...");
  try{
-  const response=await getAdminDashboardData();
-  const dashboardData=response.data||{};
-  playersCache=Array.isArray(dashboardData.players)?dashboardData.players:[];
-  const reviews=Array.isArray(dashboardData.reviews)?dashboardData.reviews:[];
+  const [playerSnap,reviewSnap]=await Promise.all([getDocs(collection(db,"players")),getDocs(collection(db,"reviews"))]);
+  playersCache=playerSnap.docs.map(d=>({id:d.id,...d.data()}));
+  const reviews=reviewSnap.docs.map(d=>({id:d.id,...d.data()}));
   $("playerCount").textContent=playersCache.length;
   $("gamesCount").textContent=playersCache.reduce((n,p)=>n+(Number(p.gamesPlayed)||0),0);
   $("correctCount").textContent=playersCache.reduce((n,p)=>n+(Number(p.correctAnswers)||0),0);
