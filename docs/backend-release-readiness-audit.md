@@ -254,3 +254,12 @@ Accessibility preferences (font size, reader theme and speech voice) remain devi
 
 Automated tests cover two users sharing one browser profile, sign-out/sign-in, malformed JSON pass-through for caller validation, storage access/quota failures, missing UID behavior, and non-migration of legacy unscoped values. The tests are wired into the Functions package test/check scripts. Browser-level end-to-end verification is still required before production release.
 
+
+
+### Follow-up: privacy notice aligned with account-scoped reader storage — 2026-11-29
+
+- Updated the published Privacy Policy source on `backend-foundation` to state that reading positions, completed books, reading days, bookmarks, favourites, interactive-story progress and private story notes are stored in a browser-storage namespace for the signed-in account.
+- The notice now clarifies that these records are device-local, are not automatically synchronised to another device, remain on the device after sign-out, and can become available again when the same account signs in through the same browser profile.
+- Device-wide accessibility preferences remain separately described as browser/device settings.
+- The policy also continues to explain that local browser data is distinct from server-side account data and that sign-out or clearing browser storage does not delete Firebase records.
+- This is a development-branch document update only. Latest commit `65573fc11bf75dc8b6d89c0293d9e51c1e70f3cc` passed the syntax/configuration and Cloudflare Pages checks. No production deployment, billing change, Firebase data change, or admin-page change was made.
