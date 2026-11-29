@@ -186,6 +186,29 @@ test("Connect block and unblock reject colliding composite IDs", async () => {
 
 
 
+
+test("Connect rejects friend requests with missing or malformed expiry data", async () => {
+  assert.ok(process.env.FIRESTORE_EMULATOR_HOST, "Firestore emulator must be running");
+  const app = initializeApp({ projectId: process.env.GCLOUD_PROJECT || "demo-quizspark" }, "connect-request-expiry-test");
+  const db = getFirestore(app);
+  const fromUid = "expiry-sender", toUid = "expiry-recipient";
+  const requestRef = db.collection("friendRequests").doc(fromUid + "_" + toUid);
+  try {
+    await requestRef.set({ fromUid, toUid, status: "pending" });
+    await assert.rejects(
+      respondToFriendRequest({ db, uid: toUid, data: { fromUid, decision: "accept" }, HttpsError: TestHttpsError }),
+      e => e.code === "failed-precondition"
+    );
+    assert.equal((await requestRef.get()).data().status, "pending");
+    const listed = await listConnectFriendRequests({ db, uid: toUid, HttpsError: TestHttpsError });
+    assert.equal(listed.incoming.length, 0);
+  } finally {
+    await requestRef.delete().catch(() => {});
+    await deleteApp(app);
+  }
+});
+
+
 test("Connect friend-request and friendship composite IDs reject collisions", async () => {
   assert.ok(process.env.FIRESTORE_EMULATOR_HOST, "Firestore emulator must be running");
   const app = initializeApp({ projectId: process.env.GCLOUD_PROJECT || "demo-quizspark" }, "connect-friend-collision-test");
