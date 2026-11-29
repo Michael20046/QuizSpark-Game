@@ -198,3 +198,14 @@ A source-level contract comparison was performed against the current `backend-fo
 - `firebase.json` configures Functions and Firestore but no Storage rules. No production deployment was performed during this audit.
 
 This check improves confidence in callable naming and page-element wiring only. Browser testing, staged Firebase validation, App Check, local browser-data account isolation, account-deletion completion, and the admin constraint remain release gates.
+
+### Follow-up: preserve the existing admin dashboard — 2026-11-29
+
+The earlier callable-contract audit identified that the proposed branch changed `admin.html`, contrary to the instruction to leave the admin area alone. This has now been corrected on the development branch:
+
+- `admin.html` has been restored byte-for-byte to the current `main` version. No dashboard layout, login, or JavaScript code changes remain in this branch.
+- The existing `isAdmin()` Firestore rule helper is now used for player reads: an authenticated user may read their own player document, and the configured administrator may read player documents for the existing dashboard. Other signed-in users remain denied cross-player reads and collection-wide player queries.
+- Firestore emulator tests now assert that an ordinary user cannot read another player's document or list all players, while the configured administrator can read a player document and query the dashboard collection.
+- This keeps the admin UI unchanged while avoiding the former broad read permission for every signed-in player.
+
+The updated rule and test changes are on `backend-foundation` only. The emulator workflow must pass on this exact commit before the branch can advance. This does not authorize a production rules deployment or any live data change.
