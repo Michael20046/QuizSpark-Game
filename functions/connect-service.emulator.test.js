@@ -155,3 +155,31 @@ test("Connect notifications are private to recipients and can be marked read", a
     await deleteApp(app);
   }
 });
+
+
+test("Connect block and unblock reject colliding composite IDs", async () => {
+  assert.ok(process.env.FIRESTORE_EMULATOR_HOST, "Firestore emulator must be running");
+  const app = initializeApp({ projectId: process.env.GCLOUD_PROJECT || "demo-quizspark" }, "connect-block-collision-test");
+  const db = getFirestore(app);
+  const collisionRef = db.collection("userBlocks").doc("a_b_c");
+  const error = code => e => e.code === code;
+  try {
+    await db.collection("players").doc("c").set({ displayName: "C" });
+    await collisionRef.set({ blockerUid: "a", blockedUid: "b_c", createdAt: Date.now() });
+    await assert.rejects(
+      blockConnectMember({ db, uid: "a_b", data: { targetUid: "c" }, HttpsError: TestHttpsError }),
+      error("already-exists")
+    );
+    await assert.rejects(
+      unblockConnectMember({ db, uid: "a_b", data: { targetUid: "c" }, HttpsError: TestHttpsError }),
+      error("permission-denied")
+    );
+    assert.deepEqual((await collisionRef.get()).data(), { blockerUid: "a", blockedUid: "b_c", createdAt: (await collisionRef.get()).data().createdAt });
+  } finally {
+    await Promise.all([
+      collisionRef.delete().catch(() => {}),
+      db.collection("players").doc("c").delete().catch(() => {})
+    ]);
+    await deleteApp(app);
+  }
+});
