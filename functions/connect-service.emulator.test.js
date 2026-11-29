@@ -183,3 +183,31 @@ test("Connect block and unblock reject colliding composite IDs", async () => {
     await deleteApp(app);
   }
 });
+
+
+test("Recorded Connect group owner regains owner role if membership is restored", async () => {
+  assert.ok(process.env.FIRESTORE_EMULATOR_HOST, "Firestore emulator must be running");
+  const app = initializeApp({ projectId: process.env.GCLOUD_PROJECT || "demo-quizspark" }, "connect-owner-restore-test");
+  const db = getFirestore(app);
+  const ownerUid = "restore-owner";
+  const groupId = "62345678-1234-4234-8234-123456789abc";
+  const groupRef = db.collection("connectGroups").doc(groupId);
+  try {
+    await createConnectGroup({
+      db, uid: ownerUid, data: { name: "Owner Restore", description: "" },
+      randomUUID: () => groupId, HttpsError: TestHttpsError
+    });
+    await groupRef.collection("members").doc(ownerUid).delete();
+    const result = await joinConnectGroup({
+      db, uid: ownerUid, data: { groupId }, HttpsError: TestHttpsError
+    });
+    assert.deepEqual(result, { success: true, status: "owner-restored" });
+    assert.equal((await groupRef.collection("members").doc(ownerUid).get()).data().role, "owner");
+  } finally {
+    await Promise.all([
+      groupRef.collection("members").doc(ownerUid).delete().catch(() => {}),
+      groupRef.delete().catch(() => {})
+    ]);
+    await deleteApp(app);
+  }
+});
