@@ -1357,6 +1357,8 @@ const $=id=>document.getElementById(id);
 
 let currentUser=null,savedPoints=0,games=0,correctTotal=0;
 const accountStorage=createAccountStorage(localStorage,()=>currentUser?.uid||null);
+// Expose the UID-scoped storage adapter to the later classic-script Stories modules.
+window.accountStorage=accountStorage;
 let quizLevelStats={attempts:0,correct:0,total:0};
 let dailyChallengeDates=[]; // quizspark-daily-challenge-v1
 let lessonsDone=[],lessonQuizzesDone=[];
