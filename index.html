@@ -3043,7 +3043,7 @@ $("forgotBtn").onclick=async()=>{
 $("logoutBtn").onclick=async()=>{
  const button=$("logoutBtn");
  try{
-  if(gameRunning&&!confirm("Your unfinished quiz is saved on this device. Sign out anyway?"))return;
+  if(!confirm("Sign out of QuizSpark? Your locally saved reading progress, bookmarks, favourites, private story notes, preferences and unfinished quiz drafts may remain on this device after sign-out. Anyone using the same browser profile may be able to access them."))return;
   button.disabled=true;button.textContent="Signing out...";
   currentUser=null;
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
