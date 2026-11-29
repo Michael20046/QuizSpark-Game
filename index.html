@@ -5337,10 +5337,11 @@ function renderStoryShelf(){
   const frontCover=document.createElement("div");frontCover.className="story-cover-placeholder";
   const coverArt=document.createElement("span");coverArt.className="cover-art";
   const genreText=(story.genre||"").toLowerCase();
-  coverArt.textContent="";
+  coverArt.setAttribute("aria-hidden","true");
+  coverArt.innerHTML='<svg viewBox="0 0 240 190" role="presentation" aria-hidden="true"><defs><linearGradient id="qsFallbackSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4c95d"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><rect x="5" y="5" width="230" height="180" rx="18" fill="url(#qsFallbackSky)"/><circle cx="190" cy="38" r="20" fill="#fff0b8"/><path d="M5 135 42 92 73 126 112 76 150 128 184 88 235 137V185H5Z" fill="#3b2d65"/><path d="M5 155Q65 128 120 153T235 149V185H5Z" fill="#211b43"/><path d="M48 184Q49 112 91 109Q132 113 135 184" fill="#d94e91"/><circle cx="91" cy="82" r="25" fill="#8a563d"/><path d="M66 82Q62 48 92 49Q121 50 117 82Q105 63 82 66Z" fill="#171326"/><path d="M126 184Q128 119 166 116Q205 119 209 184" fill="#7047eb"/><circle cx="167" cy="89" r="24" fill="#75452f"/><path d="M143 88Q140 56 168 55Q194 57 191 88Q178 70 158 72Z" fill="#171326"/><path d="M15 164H225" stroke="#ffe6a3" stroke-width="2" opacity=".8"/></svg>';
   const coverTitle=document.createElement("strong");coverTitle.textContent=story.title;
   const coverBrand=document.createElement("small");coverBrand.textContent="QUIZSPARK STORIES";
-  frontCover.append(coverTitle,coverBrand);
+  frontCover.append(coverArt,coverTitle,coverBrand);
   if(story.coverImage){
    const coverImage=document.createElement("img");coverImage.className="story-front-cover";coverImage.alt=story.title+" front cover";coverImage.loading="lazy";coverImage.decoding="async";coverImage.src=new URL(String(story.coverImage).replace(/^\/+/, ""),document.baseURI).href;
    coverImage.addEventListener("error",()=>{frontCover.hidden=false;coverImage.replaceWith(frontCover);});
