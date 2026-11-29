@@ -3059,8 +3059,21 @@ $("logoutBtn").onclick=async()=>{
 
 /* AUTHENTICATION STATE */
 onAuthStateChanged(auth,async user=>{
+ const previousUser=currentUser;
+ if(previousUser&&user&&previousUser.uid!==user.uid){
+  stopStoryReadAloud();
+  activeStory=null;activeStoryPage=0;
+  activeInteractiveStory=null;activeInteractiveNode=null;
+  const thoughtInput=document.getElementById("storyThoughtInput");
+  if(thoughtInput)thoughtInput.value="";
+ }
  currentUser=user;
  if(!user){
+  stopStoryReadAloud();
+  activeStory=null;activeStoryPage=0;
+  activeInteractiveStory=null;activeInteractiveNode=null;
+  const thoughtInput=document.getElementById("storyThoughtInput");
+  if(thoughtInput)thoughtInput.value="";
   $("email").value="";$("password").value="";
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
   $("authPage").classList.add("active");
@@ -5395,21 +5408,22 @@ function openQuizSparkStory(id,resumePage){
 const QUIZSPARK_STORY_READING_REWARDS_KEY="quizspark-story-reading-rewards-v1";
 async function awardStoryReadingPoints(storyId,pageIndex,isFinalPage){
  if(!currentUser||!activeStory)return;
+ const readingUserId=currentUser.uid;
  const message=document.getElementById("storyPointsMessage");
  if(message)message.textContent="📖 Keep this page open and read for 20 seconds to earn its points.";
  try{
   await startStoryPageReadCall({storyId,pageIndex});
   setTimeout(async()=>{
-   if(!currentUser||!activeStory||activeStory.id!==storyId||activeStoryPage!==pageIndex)return;
-   await saveStoryReadingRewardAfterReading(storyId,pageIndex);
+   if(!currentUser||currentUser.uid!==readingUserId||!activeStory||activeStory.id!==storyId||activeStoryPage!==pageIndex)return;
+   await saveStoryReadingRewardAfterReading(storyId,pageIndex,readingUserId);
   },20000);
  }catch(error){
   console.warn("Story reading session could not be started.",error);
   if(message)message.textContent="Reading points could not be started. Please check your connection and reopen this page.";
  }
 }
-async function saveStoryReadingRewardAfterReading(storyId,pageIndex){
- if(!currentUser||!activeStory||activeStory.id!==storyId||activeStoryPage!==pageIndex)return;
+async function saveStoryReadingRewardAfterReading(storyId,pageIndex,expectedUserId){
+ if(!currentUser||currentUser.uid!==expectedUserId||!activeStory||activeStory.id!==storyId||activeStoryPage!==pageIndex)return;
  const message=document.getElementById("storyPointsMessage");
  try{
   const response=await completeStoryPageReadCall({storyId,pageIndex}),result=response.data||{};
