@@ -5265,7 +5265,6 @@ function getReadingHistory(){
  }catch(error){return [];}
 }
 function saveReadingHistory(id,page){
- recordReadingDay();
  const history=getReadingHistory().filter(item=>item.id!==id);
  history.unshift({id,page:Math.max(0,Number(page)||0),lastReadAt:Date.now()});
  accountStorage.set(QUIZSPARK_READING_HISTORY_KEY,JSON.stringify(history.slice(0,10)));
@@ -5446,6 +5445,8 @@ async function saveStoryReadingRewardAfterReading(storyId,pageIndex,expectedUser
  const message=document.getElementById("storyPointsMessage");
  try{
   const response=await completeStoryPageReadCall({storyId,pageIndex}),result=response.data||{};
+  recordReadingDay();
+  renderReadingStatistics();
   if(result.pointsAwarded){
    await loadProfile(currentUser);
    if(message)message.textContent="✨ You earned "+result.pointsAwarded+" reading points! Your balance is "+savedPoints+" points.";
