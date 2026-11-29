@@ -63,3 +63,22 @@ For each reward path:
 - It does not establish whether every field listed above is currently populated in production.
 - It does not inspect third-party clients or older deployed website copies.
 - It does not change points, account records, leaderboard data, Firestore rules, the live site, billing, or deployed functions.
+
+
+## Follow-up implementation status — 2026-11-29 (development branch)
+
+The original inventory above records the pre-migration browser behavior. Current `backend-foundation` source has since been changed as follows:
+
+| Feature | Current browser path | Current trust boundary | Status |
+|---|---|---|---|
+| New player profile | Creates only a zero-points profile with the strict initial field set | Firestore rules permit owner-only initial create; all later profile writes denied to clients | Implemented in branch; emulator/real signup regression still required |
+| Quiz and tournament rewards | Callable attempt/start/answer/submit flow | Server owns answer keys, validates answers and calculates results/rewards | Implemented in branch; staging browser verification required |
+| Daily challenge | Callable submission | Server validates date and answer, then awards once | Implemented in branch; staging verification required |
+| Lesson quiz and completion | Callable submission/completion | Server validates lesson answers/completion and updates player record | Implemented in branch; staging verification required |
+| Story reading | Callable start and completion | Server checks known story ID/page, a 20-second session, deduplicates page rewards, and awards final-book completion once | Implemented in branch; 36 story IDs/page counts aligned; tests added |
+| Leaderboard and tournament standings | Authenticated callable reads | Server returns minimal display-name and score fields | Implemented in branch; staging verification required |
+| Community poll vote | Callable submission | Server validates the active question/choice and enforces one vote per player/date | Implemented in branch; staging verification required |
+
+The current browser source scan found no direct client updates to existing `players` documents. The only remaining client write to that collection is initial profile creation with zero points and zero progress. The website still writes its own review document through the existing review flow.
+
+These are source-code findings on the development branch, not proof that the deployed Functions exist or that the live Firebase project has the matching rules. The branch remains unmerged and no production data has been changed.
