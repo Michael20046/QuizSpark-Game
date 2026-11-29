@@ -155,3 +155,10 @@ The earlier findings above describe the initial audit snapshot. The following ch
 - Friend listing now rejects malformed friendship documents unless they contain exactly two distinct, valid member IDs including the signed-in user. This prevents a malformed record from being treated as a valid connection.
 - Notification listing now returns an explicit allowlist of display fields instead of spreading the full stored document into the callable response. Internal recipient and actor identifiers are no longer returned to the client.
 - Emulator regression coverage checks that malformed friendship records are excluded and that notification responses omit internal routing identifiers. No live Connect records were changed.
+
+
+### Follow-up: block-record collision protection — 2026-11-29
+
+- Block document IDs are also built by joining two UIDs with an underscore. Distinct pairs can collide. Previously, a colliding pair could overwrite an existing block or delete it through the unblock callable.
+- Blocking now verifies any existing record belongs to the exact requested pair and refuses conflicting records. Unblocking checks both stored participant IDs before deletion.
+- Added an emulator regression test using the colliding pairs `["a_b","c"]` and `["a","b_c"]`; the test verifies the unrelated block remains intact. No live block records were changed.
