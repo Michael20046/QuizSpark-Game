@@ -15,6 +15,14 @@ function validateText(value, HttpsError) {
   }
   return text;
 }
+function friendshipMatchesPair(friendshipData, uidA, uidB) {
+  const members = friendshipData && friendshipData.memberUids;
+  if (!Array.isArray(members) || members.length !== 2) return false;
+  const expected = [uidA, uidB].sort();
+  const actual = members.slice().sort();
+  return actual[0] === expected[0] && actual[1] === expected[1];
+}
+
 function directConversationId(uidA, uidB) {
   return [uidA, uidB].sort().join("_");
 }
@@ -36,7 +44,7 @@ async function sendDirectMessage({ db, uid, data, now = Date.now, randomUUID = c
     const friendship = await tx.get(friendshipRef);
     const block = await tx.get(blockRef);
     const reverseBlock = await tx.get(reverseBlockRef);
-    if (!friendship.exists) throw new HttpsError("permission-denied", "Private messages are available only between accepted friends.");
+    if (!friendship.exists || !friendshipMatchesPair(friendship.data(), uid, toUid)) throw new HttpsError("permission-denied", "Private messages are available only between accepted friends.");
     if (block.exists || reverseBlock.exists) throw new HttpsError("permission-denied", "Messaging is unavailable for this connection.");
     const sentAt = now();
     tx.create(messageRef, { senderUid: uid, text, createdAt: sentAt });
@@ -94,7 +102,7 @@ async function listDirectMessages({ db, uid, data, HttpsError }) {
     db.collection("userBlocks").doc(uid + "_" + otherUid).get(),
     db.collection("userBlocks").doc(otherUid + "_" + uid).get()
   ]);
-  if (!friendship.exists || block.exists || reverseBlock.exists) {
+  if (!friendship.exists || !friendshipMatchesPair(friendship.data(), uid, otherUid) || block.exists || reverseBlock.exists) {
     throw new HttpsError("permission-denied", "This conversation is unavailable.");
   }
   const snapshot = await db.collection("directConversations").doc(conversationId)
