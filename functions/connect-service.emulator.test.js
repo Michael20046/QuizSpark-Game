@@ -84,6 +84,7 @@ test("Connect listing callables return only relevant public groups, friends, and
       db.collection("players").doc(bob).set({ displayName: "Bob" }),
       db.collection("players").doc(carol).set({ displayName: "Carol" }),
       db.collection("friendships").doc("list-alice_list-bob").set({ memberUids: [alice, bob] }),
+      db.collection("friendships").doc("malformed-friendship").set({ memberUids: [alice, bob, carol] }),
       db.collection("friendRequests").doc("list-carol_list-alice").set({ fromUid: carol, toUid: alice, status: "pending", createdAt: 100, expiresAt: 999999 }),
       db.collection("friendRequests").doc("list-alice_list-carol").set({ fromUid: alice, toUid: carol, status: "pending", createdAt: 101, expiresAt: 999999 }),
       db.collection("connectGroups").doc(groupId).set({ name: "Study Circle", description: "Biology", ownerUid: bob, visibility: "public", status: "active", memberCount: 2, createdAt: 200 })
@@ -108,6 +109,7 @@ test("Connect listing callables return only relevant public groups, friends, and
     await Promise.all([
       db.collection("connectGroups").doc(groupId).delete().catch(() => {}),
       db.collection("friendships").doc("list-alice_list-bob").delete().catch(() => {}),
+      db.collection("friendships").doc("malformed-friendship").delete().catch(() => {}),
       db.collection("friendRequests").doc("list-carol_list-alice").delete().catch(() => {}),
       db.collection("friendRequests").doc("list-alice_list-carol").delete().catch(() => {}),
       db.collection("userBlocks").doc("list-alice_list-bob").delete().catch(() => {}),
@@ -133,6 +135,8 @@ test("Connect notifications are private to recipients and can be marked read", a
     assert.equal(inbox.notifications.length, 1);
     assert.equal(inbox.notifications[0].type, "friend_request");
     assert.equal(inbox.notifications[0].read, false);
+    assert.equal("recipientUid" in inbox.notifications[0], false);
+    assert.equal("actorUid" in inbox.notifications[0], false);
     const notificationId = inbox.notifications[0].id;
     await assert.rejects(markConnectNotificationRead({ db, uid: alice, data: { notificationId }, HttpsError: TestHttpsError }), e => e.code === "not-found");
     assert.deepEqual(await markConnectNotificationRead({ db, uid: bob, data: { notificationId }, HttpsError: TestHttpsError }), { success: true, status: "read" });
