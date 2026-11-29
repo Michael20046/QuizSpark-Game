@@ -125,3 +125,11 @@ The earlier findings above describe the initial audit snapshot. The following ch
 - Do not indiscriminately clear localStorage on sign-out: that would destroy users' locally saved reading progress and notes. Before release, implement account-scoped local keys or an explicit local-profile isolation/migration strategy, with a deliberate choice about preserving data on sign-out and deleting it on account deletion. Add tests for switching between two accounts in one browser.
 - The service worker caches same-origin GET responses and the static app shell; Firebase callable operations are POST requests and Firebase APIs use external origins, so those authenticated API calls are not handled by this same-origin cache path. Revisit cache policy if authenticated same-origin endpoints are added.
 - No production Storage configuration, local browser data, service-worker cache, or user records were changed during this audit.
+
+### Follow-up: story-reading reward rate limit — 2026-11-29
+
+- Review of the trusted story-reading callable found that a user could start several page sessions in parallel, wait for the minimum 20-second interval once, and then claim multiple page rewards together. The per-page session and duplicate ledger prevented replaying the same page indefinitely, but did not prevent this parallel-session reward burst.
+- The completion transaction now also checks the player's last newly awarded story page. A new page reward must be at least 20 seconds after the previous new page reward. The check occurs in the same transaction as the points and reward-ledger update, so concurrent completions serialize against the latest player record.
+- Duplicate page claims remain idempotent and do not need to wait; the per-book completion bonus remains separately guarded by the existing completion key.
+- Added a regression test that starts two page sessions together, verifies the second reward is rate-limited after the first, and verifies it can be claimed after another 20 seconds.
+- This is a development-branch change only. Run the complete Functions test suite and preview checks before treating the change as release-ready. No live reward balances or production data were changed.
