@@ -76,3 +76,63 @@ test("direct messaging rejects colliding conversation IDs for different UID pair
     await deleteApp(app);
   }
 });
+
+
+test("message history validates conversation ownership and returns only safe message fields", async () => {
+  assert.ok(process.env.FIRESTORE_EMULATOR_HOST, "Firestore emulator must be running");
+  const app = initializeApp({ projectId: process.env.GCLOUD_PROJECT || "demo-quizspark" }, "messaging-history-integrity-test");
+  const db = getFirestore(app);
+  const alice = "history-alice", bob = "history-bob", mallory = "history-mallory";
+  const conversationId = [alice, bob].sort().join("_");
+  const conversationRef = db.collection("directConversations").doc(conversationId);
+  const friendshipRef = db.collection("friendships").doc(conversationId);
+  const groupId = "52345678-1234-4234-8234-123456789abc";
+  const groupRef = db.collection("connectGroups").doc(groupId);
+  const error = code => e => e.code === code;
+  try {
+    await friendshipRef.set({ memberUids: [alice, bob].sort() });
+    await conversationRef.set({ memberUids: [alice, mallory].sort() });
+    await assert.rejects(
+      sendDirectMessage({ db, uid: alice, data: { toUid: bob, text: "Do not overwrite a foreign conversation" }, HttpsError: TestHttpsError }),
+      error("permission-denied")
+    );
+    await assert.rejects(
+      listDirectMessages({ db, uid: bob, data: { otherUid: alice }, HttpsError: TestHttpsError }),
+      error("permission-denied")
+    );
+
+    await conversationRef.set({ memberUids: [alice, bob].sort() });
+    await conversationRef.collection("messages").doc("valid").set({
+      senderUid: alice, text: "A valid message", createdAt: new Date(1000), privateExtra: "must not be returned"
+    });
+    await conversationRef.collection("messages").doc("spoofed").set({
+      senderUid: mallory, text: "A forged sender", createdAt: new Date(2000), secret: "must not be returned"
+    });
+    const history = await listDirectMessages({ db, uid: bob, data: { otherUid: alice }, HttpsError: TestHttpsError });
+    assert.equal(history.messages.length, 1);
+    assert.deepEqual(Object.keys(history.messages[0]).sort(), ["createdAt", "id", "senderUid", "text"]);
+    assert.equal(history.messages[0].text, "A valid message");
+
+    await groupRef.set({ status: "active", memberCount: 1 });
+    await groupRef.collection("members").doc(alice).set({ uid: alice, role: "owner", status: "active" });
+    await groupRef.collection("messages").doc("group-valid").set({
+      senderUid: alice, text: "Group message", createdAt: new Date(3000), privateExtra: "must not be returned"
+    });
+    await groupRef.collection("messages").doc("group-malformed").set({
+      senderUid: "", text: "Malformed sender", createdAt: new Date(4000)
+    });
+    const groupHistory = await listGroupMessages({ db, uid: alice, data: { groupId }, HttpsError: TestHttpsError });
+    assert.equal(groupHistory.messages.length, 1);
+    assert.deepEqual(Object.keys(groupHistory.messages[0]).sort(), ["createdAt", "id", "senderUid", "text"]);
+  } finally {
+    await Promise.all([
+      ...["valid", "spoofed"].map(id => conversationRef.collection("messages").doc(id).delete().catch(() => {})),
+      conversationRef.delete().catch(() => {}),
+      friendshipRef.delete().catch(() => {}),
+      groupRef.collection("members").doc(alice).delete().catch(() => {}),
+      ...["group-valid", "group-malformed"].map(id => groupRef.collection("messages").doc(id).delete().catch(() => {})),
+      groupRef.delete().catch(() => {})
+    ]);
+    await deleteApp(app);
+  }
+});
