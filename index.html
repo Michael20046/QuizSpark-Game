@@ -5259,7 +5259,7 @@ function renderStoryBookmarkShelf(){
   const card=document.createElement("article");card.className="story-card";
   if(story.coverImage){
    const cover=document.createElement("img");cover.className="story-front-cover";cover.alt="Front cover for "+story.title;cover.loading="lazy";cover.decoding="async";
-   cover.src=new URL(String(story.coverImage).replace(/^\\/+/, ""),document.baseURI).href;
+   cover.src=new URL(String(story.coverImage).replace(/^\/+/, ""),document.baseURI).href;
    cover.addEventListener("error",()=>cover.replaceWith(createStoryFallbackCover(story)));card.appendChild(cover);
   }else{card.appendChild(createStoryFallbackCover(story));}
   const title=document.createElement("h3");title.textContent=story.title;
@@ -5308,7 +5308,7 @@ function renderRecentStoryShelf(){
   let cover;
   if(story.coverImage){
    cover=document.createElement("img");cover.className="story-front-cover";cover.alt=story.title+" front cover";cover.loading="lazy";cover.decoding="async";
-   cover.src=new URL(String(story.coverImage).replace(/^\\/+/, ""),document.baseURI).href;
+   cover.src=new URL(String(story.coverImage).replace(/^\/+/, ""),document.baseURI).href;
    cover.addEventListener("error",()=>cover.replaceWith(createStoryFallbackCover(story)));
   }else{cover=createStoryFallbackCover(story);}
   const title=document.createElement("h3");title.textContent=story.title;
