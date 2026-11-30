@@ -35,6 +35,18 @@ test("Connect friend requests and group membership use authenticated, idempotent
     await group.collection("members").doc(stranger).set({ uid: stranger, role: "moderator", joinedAt: now, status: "active" });
     await group.collection("members").doc(bob).update({ role: "moderator" });
     await group.update({ memberCount: 3 });
+    await group.collection("members").doc(stranger).update({ uid: "forged-actor" });
+    await assert.rejects(
+      removeConnectGroupMember({ db, uid: stranger, data: { groupId, targetUid: bob }, HttpsError: TestHttpsError }),
+      error("permission-denied")
+    );
+    await group.collection("members").doc(stranger).update({ uid: stranger });
+    await group.collection("members").doc(bob).update({ uid: "forged-target" });
+    await assert.rejects(
+      removeConnectGroupMember({ db, uid: alice, data: { groupId, targetUid: bob }, HttpsError: TestHttpsError }),
+      error("failed-precondition")
+    );
+    await group.collection("members").doc(bob).update({ uid: bob });
     await assert.rejects(
       removeConnectGroupMember({ db, uid: stranger, data: { groupId, targetUid: bob }, HttpsError: TestHttpsError }),
       error("permission-denied")
