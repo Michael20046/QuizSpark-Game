@@ -30,6 +30,12 @@ test("Connect friend requests and group membership use authenticated, idempotent
     assert.equal((await group.collection("members").doc(alice).get()).data().role, "owner");
     assert.deepEqual(await joinConnectGroup({ db, uid: bob, data: { groupId }, now: () => now, HttpsError: TestHttpsError }), { success: true, status: "joined" });
     assert.deepEqual(await joinConnectGroup({ db, uid: bob, data: { groupId }, now: () => now, HttpsError: TestHttpsError }), { success: true, status: "already-member" });
+    await group.collection("members").doc(bob).update({ uid: "forged-member" });
+    await assert.rejects(
+      joinConnectGroup({ db, uid: bob, data: { groupId }, now: () => now, HttpsError: TestHttpsError }),
+      error("failed-precondition")
+    );
+    await group.collection("members").doc(bob).update({ uid: bob });
     assert.equal((await group.get()).data().memberCount, 2);
     assert.equal((await group.collection("members").doc(bob).get()).exists, true);
     await group.collection("members").doc(stranger).set({ uid: stranger, role: "moderator", joinedAt: now, status: "active" });
