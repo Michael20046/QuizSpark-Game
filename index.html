@@ -862,6 +862,7 @@ setupInviteFriends();
    <article class="welcome-feature"><span class="welcome-icon">🏆</span><h3>Track Your Progress</h3><p>Earn in-app points, unlock achievement badges and follow your progress.</p></article>
   </div>
   <p class="welcome-note">✨ Free to get started · Your progress and achievements are part of your QuizSpark account · Points are in-app rewards, not cash.</p>
+  <button class="primary" type="button" onclick="showPage('stories')">📖 Browse Stories — No Sign-In Required</button>
  </section>
  <div class="card">
   <h2>Your Account</h2>
@@ -2534,7 +2535,8 @@ function friendlyError(error){
 
 /* PAGE NAVIGATION — CORRECTED */
 window.showPage=function(page){
- if(!auth.currentUser||!currentUser){
+ const publicPages=["stories","storyReader"];
+ if((!auth.currentUser||!currentUser)&&!publicPages.includes(page)){
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
   $("authPage").classList.add("active");$("authPage").classList.remove("hidden");$("bottomNav").classList.add("hidden");
   return;
