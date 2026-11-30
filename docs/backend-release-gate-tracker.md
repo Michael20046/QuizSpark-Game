@@ -4,14 +4,16 @@ Status: draft planning tracker for PR #24. This is not a release approval.
 
 ## Gate 1 — Automated verification
 
-- [x] A previous backend workflow run completed successfully for commit `f366e65ebe509475816d6ca6467357c96809856b`, including browser module syntax, backend unit tests, Auth/Firestore Emulator integration tests and configuration validation (as recorded in the PR description).
-- [ ] Re-run and confirm the current branch-head checks after the latest code changes; documentation-only commits may not trigger the path-filtered backend workflow.
+- [x] Current branch-head commit `25537bbbeaf5241b419a04d0ceca277b1a4eb2ae` passed browser module syntax, backend unit tests, Auth/Firestore Emulator integration tests, Connect contract checks and configuration validation (GitHub Actions run `46341130988`, completed successfully).
+- [x] Cloudflare Pages check completed successfully for the same branch head.
+- [x] Frontend/backend callable contract and DOM element checks are included in `npm run check` and passed.
+- [ ] Re-run the full checks after any further code changes; documentation-only commits may not trigger the path-filtered backend workflow.
 - [ ] Resolve every failing or skipped check before merge.
-- [ ] Confirm current browser module syntax and frontend/backend callable contract checks on the final code head.
 
 ## Gate 2 — Emulator and security coverage
 
-- [ ] Run the full Auth and Firestore Emulator suite on the final code head.
+- [x] Full Auth and Firestore Emulator integration suite ran successfully on branch-head commit `25537bbbeaf5241b419a04d0ceca277b1a4eb2ae` (GitHub Actions run `46341130988`).
+- [ ] Re-run the emulator suite after any further backend/security code changes.
 - [ ] Confirm unauthenticated callable requests are rejected.
 - [ ] Confirm owner/member authorization, block enforcement, message history privacy, report privacy and notification recipient isolation.
 - [ ] Confirm malformed membership records and forged UIDs fail closed.
