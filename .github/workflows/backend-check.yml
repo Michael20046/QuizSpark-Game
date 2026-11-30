@@ -8,6 +8,7 @@ on:
       - "index.html"
       - "connect-client.mjs"
       - "connect-live.mjs"
+      - "service-worker.js"
       - "firebase.json"
       - "firestore.rules"
       - ".firebaserc"
