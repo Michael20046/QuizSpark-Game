@@ -1310,6 +1310,34 @@ setupInviteFriends();
  },12000);
 })();
 </script>
+<script>
+/* Make the account-scoped storage API available to classic scripts while
+   ES modules are still waiting to execute. The Firebase module replaces this
+   bootstrap with the authenticated adapter once it has initialized. */
+window.accountStorage = window.accountStorage || {
+  _key(key) {
+    const uid = window.__quizSparkStorageUserId || null;
+    if (typeof uid !== "string" || !uid.trim()) return null;
+    return "quizspark:account:" + encodeURIComponent(uid) + ":" + String(key);
+  },
+  get(key) {
+    const fullKey = this._key(key);
+    if (!fullKey) return null;
+    try { return window.localStorage.getItem(fullKey); } catch (_) { return null; }
+  },
+  set(key, value) {
+    const fullKey = this._key(key);
+    if (!fullKey) return false;
+    try { window.localStorage.setItem(fullKey, String(value)); return true; } catch (_) { return false; }
+  },
+  remove(key) {
+    const fullKey = this._key(key);
+    if (!fullKey) return false;
+    try { window.localStorage.removeItem(fullKey); return true; } catch (_) { return false; }
+  },
+  key(key) { return this._key(key); }
+};
+</script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {createAccountStorage} from "./account-storage.mjs";
@@ -1369,7 +1397,7 @@ const $=id=>document.getElementById(id);
 
 let currentUser=null,savedPoints=0,games=0,correctTotal=0;
 const accountStorage=createAccountStorage(localStorage,()=>currentUser?.uid||null);
-// Expose the UID-scoped storage adapter to the later classic-script Stories modules.
+// Replace the early bootstrap with the Firebase-authenticated, UID-scoped adapter.
 window.accountStorage=accountStorage;
 let quizLevelStats={attempts:0,correct:0,total:0};
 let dailyChallengeDates=[]; // quizspark-daily-challenge-v1
