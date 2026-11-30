@@ -4888,7 +4888,7 @@ function renderInteractiveStoryShelf(){
  const progress=getInteractiveStoryProgress();
  interactiveStoryBooks.forEach(book=>{
   const card=document.createElement("article");card.className="story-card";
-  if(book.coverImage){const cover=document.createElement("img");cover.className="story-front-cover";cover.alt=book.title+" cover";cover.loading="lazy";cover.decoding="async";cover.src=String(book.coverImage).replace(/^\/+/, "");cover.addEventListener("error",()=>{cover.hidden=true;});card.appendChild(cover);}
+  if(book.coverImage){const cover=document.createElement("img");cover.className="story-front-cover";cover.alt=book.title+" cover";cover.loading="lazy";cover.decoding="async";cover.src=new URL(String(book.coverImage).replace(/^\/+/, ""),document.baseURI).href;cover.addEventListener("error",()=>cover.replaceWith(createStoryFallbackCover(book)));card.appendChild(cover);}else{card.appendChild(createStoryFallbackCover(book));}
   const title=document.createElement("h3");title.textContent=book.title;
   const meta=document.createElement("div");meta.className="story-meta";meta.textContent=book.country+" · "+book.genre;
   const desc=document.createElement("p");desc.className="muted";desc.textContent=book.description;
