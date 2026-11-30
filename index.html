@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="QuizSpark">
 <meta property="og:title" content="QuizSpark — Stories, University & Games">
-<meta property="og:description" content="A quiet town has one rule: never open the blue door after sunset. When a curious visitor hears her name whispered from behind it, will she uncover the secret? Read more, explore courses and play at QuizSpark.">
+<meta property="og:description" content="Explore original stories, practical learning guides, interactive quizzes and games. Learn, play and grow with QuizSpark.">
 <meta property="og:url" content="https://michael20046.github.io/QuizSpark-Game/">
 <meta property="og:image" content="https://michael20046.github.io/QuizSpark-Game/quizspark-share-card.svg">
 <meta property="og:image:secure_url" content="https://michael20046.github.io/QuizSpark-Game/quizspark-share-card.svg">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="QuizSpark brings together Stories, University learning and Games.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="QuizSpark — Stories, University & Games">
-<meta name="twitter:description" content="A quiet town. A mysterious blue door. One secret waiting to be discovered. Continue the story, explore courses and play at QuizSpark.">
+<meta name="twitter:description" content="Explore original stories, practical learning guides, interactive quizzes and games. Learn, play and grow with QuizSpark.">
 <meta name="twitter:image" content="https://michael20046.github.io/QuizSpark-Game/quizspark-share-card.svg">
 <meta name="twitter:image:alt" content="QuizSpark Stories, University and Games">
 <script type="application/ld+json">
@@ -891,6 +891,18 @@ setupInviteFriends();
   <button class="google" id="googleBtn">🌐 Continue with Google</button>
   <p id="authMessage" class="message" aria-live="polite">Sign in or create an account to continue.</p>
  </div>
+
+ <section class="card public-story-preview" aria-labelledby="publicStoryPreviewTitle">
+  <p class="daily-tag">📖 READ BEFORE YOU JOIN</p>
+  <h2 id="publicStoryPreviewTitle">A free story preview</h2>
+  <p class="muted">Discover an original QuizSpark story before creating an account. Read the opening pages of <strong>Larry &amp; Adesola: The Silence Between Us</strong>.</p>
+  <a class="primary" href="./stories.html" style="display:block;text-align:center;text-decoration:none">Read the free story preview</a>
+  <p class="muted" style="margin-top:16px">Prefer practical lessons? Explore a free guide to personal budgeting, with examples and a short knowledge check.</p>
+  <a class="secondary" href="./learning.html" style="display:block;text-align:center;text-decoration:none">Read a free learning guide</a>
+  <p class="muted" style="margin-top:16px">Explore more free guides on effective study habits and staying safe online.</p>
+  <a class="secondary" href="./study-skills.html" style="display:block;text-align:center;text-decoration:none;margin-top:8px">Study Smarter: Free Study Skills Guide</a>
+  <a class="secondary" href="./digital-safety.html" style="display:block;text-align:center;text-decoration:none;margin-top:8px">Digital Safety: Free Online Safety Guide</a>
+ </section>
 </section>
 
 <section id="homePage" class="page">
@@ -898,6 +910,7 @@ setupInviteFriends();
   <h1 id="homeGreeting">Hello, Player! 👋</h1>
   <p>Discover something new every day. Learn, play and challenge yourself.</p>
   <button class="primary" onclick="showPage('university')">🎓 Explore QuizSpark University</button>
+  <button class="secondary" onclick="window.location.href='connect-live.html'">🤝 Connect with the QuizSpark Community</button>
   <button class="primary" onclick="showPage('learn')">📚 Explore Learning Centre</button>
   <button class="secondary" onclick="showPage('play')">🎮 Enter Quiz Arena</button>
  </div>
@@ -1265,10 +1278,12 @@ setupInviteFriends();
 <nav class="bottom-nav hidden" id="bottomNav" aria-label="Main navigation">
  <button class="nav-btn active" data-page="home"><span class="symbol">🏠</span>Home</button>
  <button class="nav-btn" data-page="play"><span class="symbol">🎮</span>Play</button>
- <button class="nav-btn" data-page="stories"><span class="symbol">📖</span>Stories</button>\n <button class="nav-btn" data-page="university"><span class="symbol">🎓</span>University</button>
+ <button class="nav-btn" data-page="stories"><span class="symbol">📖</span>Stories</button>
+ <button class="nav-btn" data-page="university"><span class="symbol">🎓</span>University</button>
  <button class="nav-btn" data-page="leaderboard"><span class="symbol">🏆</span>Ranks</button>
  <button class="nav-btn" data-page="wallet"><span class="symbol">💰</span>Wallet</button>
  <button class="nav-btn" data-page="profile"><span class="symbol">👤</span>Profile</button>
+ <a class="nav-btn" href="connect-live.html"><span class="symbol">🤝</span>Connect</a>
 </nav>
 
 <footer>© 2026 QuizSpark. Learn More. Play More. Grow Smarter.<br><a href="./privacy.html">Privacy Policy</a> · <a href="./terms.html">Terms of Service</a> · <a href="mailto:mj1311407@gmail.com">Contact</a></footer>
@@ -1295,8 +1310,38 @@ setupInviteFriends();
  },12000);
 })();
 </script>
+<script>
+/* Make the account-scoped storage API available to classic scripts while
+   ES modules are still waiting to execute. The Firebase module replaces this
+   bootstrap with the authenticated adapter once it has initialized. */
+window.accountStorage = window.accountStorage || {
+  _key(key) {
+    const uid = window.__quizSparkStorageUserId || null;
+    if (typeof uid !== "string" || !uid.trim()) return null;
+    return "quizspark:account:" + encodeURIComponent(uid) + ":" + String(key);
+  },
+  get(key) {
+    const fullKey = this._key(key);
+    if (!fullKey) return null;
+    try { return window.localStorage.getItem(fullKey); } catch (_) { return null; }
+  },
+  set(key, value) {
+    const fullKey = this._key(key);
+    if (!fullKey) return false;
+    try { window.localStorage.setItem(fullKey, String(value)); return true; } catch (_) { return false; }
+  },
+  remove(key) {
+    const fullKey = this._key(key);
+    if (!fullKey) return false;
+    try { window.localStorage.removeItem(fullKey); return true; } catch (_) { return false; }
+  },
+  key(key) { return this._key(key); }
+};
+</script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {createAccountStorage} from "./account-storage.mjs";
+import {getFunctions,httpsCallable} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js";
 import {
  getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,
  GoogleAuthProvider,signInWithPopup,signOut,
@@ -1319,12 +1364,28 @@ const firebaseConfig={
 
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
-// Apply session-only authentication in the background. Do not block app startup
-// while the browser initializes IndexedDB or Firebase persistence.
-setPersistence(auth,browserSessionPersistence).catch(persistenceError=>{
- console.error("QuizSpark: session persistence could not be applied; continuing with Firebase default persistence.",persistenceError);
+// Start session-only persistence immediately, but require it to finish before
+// allowing a new sign-in or account creation. Never silently fall back to a
+// longer-lived default session when the requested security setting fails.
+const authPersistenceReady=setPersistence(auth,browserSessionPersistence).then(()=>true).catch(persistenceError=>{
+ console.error("QuizSpark: session persistence could not be applied.",persistenceError);
+ return false;
 });
 const db=getFirestore(app);
+const functions=getFunctions(app,"us-central1");
+const getLeaderboardCall=httpsCallable(functions,"getLeaderboard");
+const getTournamentStandingsCall=httpsCallable(functions,"getTournamentStandings");
+const submitCommunityPollVoteCall=httpsCallable(functions,"submitCommunityPollVote");
+const getCommunityPollResultsCall=httpsCallable(functions,"getCommunityPollResults");
+const submitDailyChallengeAnswerCall=httpsCallable(functions,"submitDailyChallengeAnswer");
+const submitLessonQuizCall=httpsCallable(functions,"submitLessonQuiz");
+const completeLessonCall=httpsCallable(functions,"completeLesson");
+const startStoryPageReadCall=httpsCallable(functions,"startStoryPageRead");
+const completeStoryPageReadCall=httpsCallable(functions,"completeStoryPageRead");
+const startFullQuizAttemptCall=httpsCallable(functions,"startFullQuizAttempt");
+const getFullQuizAttemptCall=httpsCallable(functions,"getFullQuizAttempt");
+const recordFullQuizAnswerCall=httpsCallable(functions,"recordFullQuizAnswer");
+const submitFullQuizAttemptCall=httpsCallable(functions,"submitFullQuizAttempt");
 const googleProvider=new GoogleAuthProvider();
 googleProvider.setCustomParameters({prompt:"select_account"});
 
@@ -1335,6 +1396,9 @@ function trackAnalytics(eventName,parameters={}){
 const $=id=>document.getElementById(id);
 
 let currentUser=null,savedPoints=0,games=0,correctTotal=0;
+const accountStorage=createAccountStorage(localStorage,()=>currentUser?.uid||null);
+// Replace the early bootstrap with the Firebase-authenticated, UID-scoped adapter.
+window.accountStorage=accountStorage;
 let quizLevelStats={attempts:0,correct:0,total:0};
 let dailyChallengeDates=[]; // quizspark-daily-challenge-v1
 let lessonsDone=[],lessonQuizzesDone=[];
@@ -1343,7 +1407,7 @@ let quizQuestions=[],questionIndex=0,score=0;
 let answered=false,gameRunning=false,saving=false;
 let quizMode="standard",tournamentDate=null;
 let currentLessonId=null,disabledAnswers=[];
-let lessonQuestions=[],lessonQuestionIndex=0,lessonScore=0;
+let lessonQuestions=[],lessonQuestionIndex=0,lessonScore=0,lessonSubmittedAnswers=[];
 let lessonAnswered=false,lessonQuizSaving=false;
 
 /* REVIEW STATE */
@@ -2543,6 +2607,7 @@ window.showPage=function(page){
  if(!target)return;
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  target.classList.add("active");
+ window.dispatchEvent(new CustomEvent("quizspark-page-change",{detail:{page}}));
  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
  if(page==="leaderboard")loadLeaderboard();
  if(page==="home")loadReviews();
@@ -2557,14 +2622,14 @@ async function createProfile(user){
  const ref=doc(db,"players",user.uid);
  const snap=await getDoc(ref);
  if(!snap.exists()){
+  const safeName=String(user.displayName||"Player").replace(/\\s+/g," ").trim().slice(0,40)||"Player";
+  const safeCountry=String($("country")?.value||"Unknown").trim().slice(0,80)||"Unknown";
   await setDoc(ref,{
-   name:user.displayName||"Player",
-   country:$("country")?.value||"Unknown",
+   name:safeName,
+   country:safeCountry,
    points:0,gamesPlayed:0,correctAnswers:0,
    lessonsCompleted:[],lessonQuizzesCompleted:[],createdAt:serverTimestamp()
   });
- }else if(user.displayName&&user.displayName!==snap.data().name){
-  await setDoc(ref,{name:user.displayName},{merge:true});
  }
 }
 
@@ -2639,25 +2704,19 @@ async function submitCommunityQuestionVote(choice,today,item){
  $("communityQuestionOptions").querySelectorAll("button").forEach(button=>button.disabled=true);
  $("communityQuestionMessage").textContent="Recording your vote...";
  try{
-  const ref=doc(db,"players",currentUser.uid);let recorded=false;
-  await runTransaction(db,async tx=>{
-   const snap=await tx.get(ref);if(!snap.exists())throw new Error("Player profile not found.");
-   const data=snap.data();
-   if(data.communityPollDate!==today){
-    tx.update(ref,{communityPollDate:today,communityPollChoice:choice,updatedAt:serverTimestamp()});
-    recorded=true;
-   }
-  });
-  if(!recorded){
-   $("communityQuestionMessage").textContent="You have already voted in today's poll.";
-  }else{
-   $("communityQuestionMessage").textContent="🎉 Thank you! Your vote has been counted.";
-  }
-  await renderCommunityQuestion();
+  await submitCommunityPollVoteCall({pollDate:today,choice});
+  $("communityQuestionMessage").textContent="🎉 Thank you! Your vote has been counted.";
+  await loadCommunityQuestionResults(today,item);
  }catch(error){
-  $("communityQuestionMessage").textContent="Your vote could not be saved. Please try again.";
-  $("communityQuestionMessage").className="message error";
-  $("communityQuestionOptions").querySelectorAll("button").forEach(button=>button.disabled=false);
+  if(error&&error.code==="functions/already-exists"){
+   $("communityQuestionMessage").textContent="You have already voted in today's poll.";
+   await renderCommunityQuestion();
+  }else{
+   console.error("QuizSpark community poll vote failed:",error);
+   $("communityQuestionMessage").textContent="Your vote could not be saved. Please try again.";
+   $("communityQuestionMessage").className="message error";
+   $("communityQuestionOptions").querySelectorAll("button").forEach(button=>button.disabled=false);
+  }
  }finally{communityVoteSaving=false;}
 }
 async function loadCommunityQuestionResults(today,item){
@@ -2665,15 +2724,12 @@ async function loadCommunityQuestionResults(today,item){
  if(!results||!bars)return;
  bars.replaceChildren();results.hidden=false;
  try{
-  const snapshot=await getDocs(collection(db,"players"));
-  const counts=Object.fromEntries(item.options.map(option=>[option,0]));
-  snapshot.docs.forEach(player=>{
-   const data=player.data();
-   if(data.communityPollDate===today&&Object.prototype.hasOwnProperty.call(counts,data.communityPollChoice))counts[data.communityPollChoice]++;
-  });
-  const total=Object.values(counts).reduce((sum,count)=>sum+count,0);
+  const response=await getCommunityPollResultsCall({pollDate:today});
+  const data=response.data||{};
+  const counts=data.counts||{};
+  const total=Number(data.totalVotes)||0;
   item.options.forEach(option=>{
-   const count=counts[option],percent=total?Math.round(count/total*100):0;
+   const count=Number(counts[option])||0,percent=total?Math.round(count/total*100):0;
    const wrap=document.createElement("div");
    const line=document.createElement("div");line.style.cssText="display:flex;justify-content:space-between;gap:8px;font-size:14px";
    const label=document.createElement("span");label.textContent=option;
@@ -2685,6 +2741,7 @@ async function loadCommunityQuestionResults(today,item){
   });
   $("communityQuestionTotal").textContent=total+" vote"+(total===1?"":"s")+" recorded today.";
  }catch(error){
+  console.error("QuizSpark community poll results failed:",error);
   $("communityQuestionTotal").textContent="Your vote is saved. Community totals are temporarily unavailable.";
  }
 }
@@ -2724,22 +2781,15 @@ async function answerDailyChallenge(choice,button,item,today){
  $("dailyChallengeAnswers").querySelectorAll("button").forEach(b=>b.disabled=true);
  $("dailyChallengeMessage").textContent="Correct! Saving your 10 points...";
  try{
-  const ref=doc(db,"players",currentUser.uid);
-  let awarded=false;
-  await runTransaction(db,async tx=>{
-   const snap=await tx.get(ref);if(!snap.exists())throw new Error("Player profile not found.");
-   const data=snap.data(),completed=Array.isArray(data.dailyChallengeDates)?data.dailyChallengeDates:[];
-   if(!completed.includes(today)){
-    tx.update(ref,{points:(Number(data.points)||0)+10,correctAnswers:(Number(data.correctAnswers)||0)+1,dailyChallengeDates:[...completed.slice(-59),today],updatedAt:serverTimestamp()});
-    awarded=true;
-   }
-  });
+  const response=await submitDailyChallengeAnswerCall({date:today,answer:choice});
+  const result=response.data||{};
   await loadProfile(currentUser);
   $("dailyChallengeAnswers").replaceChildren();
-  $("dailyChallengeMessage").textContent=awarded?"🎉 Brilliant! You earned 10 points. Your new balance is "+savedPoints+" points. See you tomorrow!":"You've already collected today's reward. Come back tomorrow!";
+  $("dailyChallengeMessage").textContent=result.awarded?"🎉 Brilliant! You earned 10 points. Your new balance is "+savedPoints+" points. See you tomorrow!":"You've already collected today's reward. Come back tomorrow!";
   $("dailyChallengeMessage").className="message success";
-  trackAnalytics("daily_challenge_complete",{date:today,points_awarded:awarded?10:0});
+  trackAnalytics("daily_challenge_complete",{date:today,points_awarded:result.pointsAwarded||0});
  }catch(e){
+  console.error("QuizSpark daily challenge reward failed:",e);
   $("dailyChallengeMessage").textContent="We couldn't save your reward. Please try again.";
   $("dailyChallengeMessage").className="message error";
   $("dailyChallengeAnswers").querySelectorAll("button").forEach(b=>{b.disabled=false;b.classList.remove("wrong");});
@@ -2968,6 +3018,7 @@ $("signupBtn").onclick=async()=>{
  if(!$("country").value){setMessage("authMessage","Please select your country.","error");return;}
  if(name.length>50){setMessage("authMessage","Your name must be 50 characters or fewer.","error");return;}
  if(!validAuthDetails(email,password))return;
+ if(!await authPersistenceReady){setMessage("authMessage","QuizSpark could not establish secure session-only sign-in. Please refresh the page and try again.","error");return;}
  const button=$("signupBtn");button.disabled=true;
  try{
   setMessage("authMessage","Creating your account...");
@@ -2985,6 +3036,7 @@ $("signupBtn").onclick=async()=>{
 $("loginBtn").onclick=async()=>{
  const email=$("email").value.trim(),password=$("password").value;
  if(!validAuthDetails(email,password))return;
+ if(!await authPersistenceReady){setMessage("authMessage","QuizSpark could not establish secure session-only sign-in. Please refresh the page and try again.","error");return;}
  const button=$("loginBtn");button.disabled=true;
  $("signupBtn").disabled=true;$("googleBtn").disabled=true;
  try{
@@ -2997,6 +3049,7 @@ $("loginBtn").onclick=async()=>{
 
 /* GOOGLE SIGN IN — POPUP AVOIDS REDIRECT SESSION-STATE ERRORS */
 $("googleBtn").onclick=async()=>{
+ if(!await authPersistenceReady){setMessage("authMessage","QuizSpark could not establish secure session-only sign-in. Please refresh the page and try again.","error");return;}
  const button=$("googleBtn");
  button.disabled=true;
  try{
@@ -3041,7 +3094,7 @@ $("forgotBtn").onclick=async()=>{
 $("logoutBtn").onclick=async()=>{
  const button=$("logoutBtn");
  try{
-  if(gameRunning&&!confirm("Your unfinished quiz is saved on this device. Sign out anyway?"))return;
+  if(!confirm("Sign out of QuizSpark? Your reading progress, bookmarks, favourites, private story notes and unfinished quiz drafts are saved separately to your account. Device preferences such as reading theme, font size and voice may remain on this browser."))return;
   button.disabled=true;button.textContent="Signing out...";
   currentUser=null;
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
@@ -3055,8 +3108,22 @@ $("logoutBtn").onclick=async()=>{
 
 /* AUTHENTICATION STATE */
 onAuthStateChanged(auth,async user=>{
+ const previousUser=currentUser;
+ if(previousUser&&user&&previousUser.uid!==user.uid){
+  stopStoryReadAloud();
+  activeStory=null;activeStoryPage=0;
+  activeInteractiveStory=null;activeInteractiveNode=null;
+  const thoughtInput=document.getElementById("storyThoughtInput");
+  if(thoughtInput)thoughtInput.value="";
+ }
  currentUser=user;
+ if(previousUser&&(!user||previousUser.uid!==user.uid))window.dispatchEvent(new Event("quizspark-account-cleared"));
  if(!user){
+  stopStoryReadAloud();
+  activeStory=null;activeStoryPage=0;
+  activeInteractiveStory=null;activeInteractiveNode=null;
+  const thoughtInput=document.getElementById("storyThoughtInput");
+  if(thoughtInput)thoughtInput.value="";
   $("email").value="";$("password").value="";
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
   $("authPage").classList.add("active");
@@ -3079,6 +3146,7 @@ onAuthStateChanged(auth,async user=>{
   if(auth.currentUser?.uid!==user.uid)return;
   await loadProfile(user);
   if(auth.currentUser?.uid!==user.uid)return;
+  window.dispatchEvent(new Event("quizspark-account-ready"));
   showPage("home");
   refreshStartButton();
   await loadReviews();
@@ -3536,7 +3604,7 @@ function openLesson(category,id){
 
 /* LESSON QUIZ */
 function resetLessonQuiz(){
- lessonQuestions=[];lessonQuestionIndex=0;lessonScore=0;lessonAnswered=false;lessonQuizSaving=false;
+ lessonQuestions=[];lessonQuestionIndex=0;lessonScore=0;lessonSubmittedAnswers=[];lessonAnswered=false;lessonQuizSaving=false;
  $("lessonQuizPanel").classList.add("hidden");
  $("startLessonQuizBtn").classList.remove("hidden");
  $("lessonQuizScore").textContent="0/50";
@@ -3556,7 +3624,7 @@ $("startLessonQuizBtn").onclick=()=>{
  lessonQuestions=shuffle(source).slice(0,5).map(([q,correct,wrong])=>{
   const options=shuffle([correct,...wrong]);return {q,a:options,correct:options.indexOf(correct)};
  });
- lessonQuestionIndex=0;lessonScore=0;lessonAnswered=false;
+ lessonQuestionIndex=0;lessonScore=0;lessonSubmittedAnswers=[];lessonAnswered=false;
  $("startLessonQuizBtn").classList.add("hidden");
  $("lessonQuizPanel").classList.remove("hidden");
  $("lessonQuizScore").textContent="0/50";
@@ -3585,7 +3653,7 @@ function checkLessonAnswer(index,button){
  const q=lessonQuestions[lessonQuestionIndex];
  const buttons=$("lessonQuizAnswers").querySelectorAll("button");
  if(index===q.correct){
-  lessonAnswered=true;lessonScore+=10;
+  lessonAnswered=true;lessonScore+=10;lessonSubmittedAnswers.push({question:q.q,answer:q.a[index]});
   buttons.forEach((b,i)=>{b.disabled=true;if(i===q.correct)b.classList.add("correct");});
   $("lessonQuizScore").textContent=lessonScore+"/50";
   setMessage("lessonQuizMessage","🎉 Correct! You earned 10 points.","success");
@@ -3607,37 +3675,21 @@ $("lessonQuizNextBtn").onclick=handleLessonQuizNext;
 async function finishLessonQuiz(){
  if(!currentUser||!currentLessonId||lessonQuizSaving)return;
  lessonQuizSaving=true;$("lessonQuizNextBtn").disabled=true;
- setMessage("lessonQuizMessage","Saving your lesson quiz result...");
+ setMessage("lessonQuizMessage","Checking your lesson quiz result...");
  const lessonId=currentLessonId;
- const earnedCorrect=lessonScore/10;
- let pointsAwarded=false;
  try{
-  const ref=doc(db,"players",currentUser.uid);
-  await runTransaction(db,async tx=>{
-   const snap=await tx.get(ref);
-   if(!snap.exists())throw new Error("Player profile not found.");
-   const data=snap.data();
-   const completed=Array.isArray(data.lessonQuizzesCompleted)?data.lessonQuizzesCompleted:[];
-   if(!completed.includes(lessonId)){
-    tx.update(ref,{
-     points:(Number(data.points)||0)+lessonScore,
-     correctAnswers:(Number(data.correctAnswers)||0)+earnedCorrect,
-     lessonQuizzesCompleted:[...completed,lessonId],
-     updatedAt:serverTimestamp()
-    });
-    pointsAwarded=true;
-   }
-  });
+  const response=await submitLessonQuizCall({lessonId,answers:lessonSubmittedAnswers});
+  const result=response.data||{};
   await loadProfile(currentUser);
-  if(pointsAwarded)trackAnalytics("lesson_quiz_complete",{lesson_id:lessonId,score:lessonScore,question_count:5});
+  if(result.awarded)trackAnalytics("lesson_quiz_complete",{lesson_id:lessonId,score:result.pointsAwarded,question_count:5});
   $("lessonQuizProgress").style.width="100%";
   $("lessonQuizQuestion").textContent="Lesson Quiz Completed! 🎉";
   $("lessonQuizAnswers").replaceChildren();
   $("lessonQuizNextBtn").classList.add("hidden");
-  if(pointsAwarded){
-   setMessage("lessonQuizMessage","🏆 You scored "+lessonScore+"/50 and earned "+lessonScore+" points! Your new balance is "+savedPoints+".","success");
+  if(result.awarded){
+   setMessage("lessonQuizMessage","🏆 You scored "+result.pointsAwarded+"/50 and earned "+result.pointsAwarded+" points! Your new balance is "+savedPoints+".","success");
   }else{
-   setMessage("lessonQuizMessage","You scored "+lessonScore+"/50. You have already received the points for this lesson quiz, so no extra points were added.","success");
+   setMessage("lessonQuizMessage","You scored "+(Number(result.correctAnswers)||0)*10+"/50. You have already received the points for this lesson quiz, so no extra points were added.","success");
   }
   $("startLessonQuizBtn").textContent="Practise Lesson Quiz Again";
   $("startLessonQuizBtn").classList.remove("hidden");
@@ -3656,13 +3708,7 @@ $("completeLessonBtn").onclick=async()=>{
  if(!currentUser||!currentLessonId||lessonsDone.includes(currentLessonId))return;
  const btn=$("completeLessonBtn");btn.disabled=true;
  try{
-  const ref=doc(db,"players",currentUser.uid);
-  await runTransaction(db,async tx=>{
-   const snap=await tx.get(ref);
-   if(!snap.exists())throw new Error("Profile not found.");
-   const completed=Array.isArray(snap.data().lessonsCompleted)?snap.data().lessonsCompleted:[];
-   if(!completed.includes(currentLessonId))tx.update(ref,{lessonsCompleted:[...completed,currentLessonId]});
-  });
+  await completeLessonCall({lessonId:currentLessonId});
   await loadProfile(currentUser);
   $("lessonMessage").textContent="Lesson completed! Great work.";
   $("completeLessonBtn").textContent="Completed ✓";
@@ -3753,59 +3799,75 @@ function makeQuiz(){
  });
 }
 
-/* LOCAL QUIZ SAVING */
+/* SERVER-BACKED QUIZ SAVING */
 function draftKey(){return currentUser?"quizspark_quiz_"+currentUser.uid:null;}
+let activeQuizAttemptId=null;
+let serverCorrectQuestionIds=[];
 function saveQuizDraft(){
- if(!currentUser||!quizQuestions.length)return;
- try{
-  localStorage.setItem(draftKey(),JSON.stringify({
-   version:2,questions:quizQuestions,index:questionIndex,score,
-   category:selectedCategory,disabled:disabledAnswers,answered,mode:quizMode,tournamentDate
-  }));
- }catch(e){console.warn("Could not save quiz draft locally.",e);}
+ if(!currentUser||!quizQuestions.length||!activeQuizAttemptId)return;
+ try{localStorage.setItem(draftKey(),JSON.stringify({
+  version:3,attemptId:activeQuizAttemptId,index:questionIndex,
+  category:selectedCategory,mode:quizMode,tournamentDate
+ }));}catch(e){console.warn("Could not save quiz draft locally.",e);}
 }
 function readQuizDraft(){
  if(!currentUser)return null;
  try{
   const raw=localStorage.getItem(draftKey());if(!raw)return null;
   const d=JSON.parse(raw);
-  if(![1,2].includes(d.version)||!Array.isArray(d.questions)||!d.questions.length||
-   !Number.isInteger(d.index)||d.index<0||d.index>d.questions.length||
-   !Number.isFinite(d.score)||!Array.isArray(d.disabled))return null;
+  if(d.version!==3||typeof d.attemptId!=="string"||!Number.isInteger(d.index)||d.index<0)return null;
   return d;
  }catch(e){console.warn("Saved quiz draft could not be read.",e);return null;}
 }
-function clearQuizDraft(){
- if(!currentUser)return;
- try{localStorage.removeItem(draftKey());}catch(e){console.warn(e);}
+function clearQuizDraft(){if(currentUser){try{localStorage.removeItem(draftKey());}catch(e){console.warn(e);}}}
+function refreshStartButton(){$("startBtn").textContent=readQuizDraft()?"Resume Saved Quiz ▶":"Start My Quiz 🚀";}
+function mapServerQuestions(questions){
+ return (questions||[]).map(q=>({id:q.id,q:q.question,a:q.options.slice()}));
 }
-function refreshStartButton(){
- const draft=readQuizDraft();$("startBtn").textContent=draft?"Resume Saved Quiz ▶":"Start My Quiz 🚀";
-}
-
-/* START OR RESUME */
-function startOrResumeQuiz(){
- if(!currentUser||gameRunning||saving)return;
- const draft=readQuizDraft();
- if(draft){
-  quizQuestions=draft.questions;questionIndex=draft.index;score=draft.score;
-  quizMode=draft.mode==="tournament"?"tournament":"standard";tournamentDate=draft.tournamentDate||null;
-  $("quizGame").classList.remove("quiz-complete");
-  selectedCategory=draft.category||selectedCategory;disabledAnswers=draft.disabled||[];
-  answered=draft.version===2?Boolean(draft.answered):false;
-  $("gamePoints").textContent=String(score);
-  $("quizSetup").classList.add("hidden");$("quizGame").classList.remove("hidden");
-  gameRunning=true;buildQuizCategories();showQuestion();return;
- }
- quizMode="standard";tournamentDate=null;
- quizQuestions=makeQuiz();if(!quizQuestions.length)return;
+function restoreServerAttempt(data,draft){
+ activeQuizAttemptId=data.attemptId;quizMode=data.mode;tournamentDate=data.date||null;
+ if(data.category)selectedCategory=data.category;
+ quizQuestions=mapServerQuestions(data.questions);
+ if(!quizQuestions.length)throw new Error("The server did not return quiz questions.");
+ serverCorrectQuestionIds=data.correctQuestionIds||[];
+ const tried=data.triedGuesses||{};
+ const completed=new Set(serverCorrectQuestionIds);
+ questionIndex=0;
+ while(questionIndex<quizQuestions.length&&completed.has(quizQuestions[questionIndex].id))questionIndex++;
+ if(questionIndex>=quizQuestions.length){answered=false;disabledAnswers=[];}
+ else{answered=false;disabledAnswers=tried[quizQuestions[questionIndex].id]||[];}
+ score=serverCorrectQuestionIds.length*10;
+ $("gamePoints").textContent=String(score);
  $("quizGame").classList.remove("quiz-complete");
  $("shareQuizResultBtn").classList.add("hidden");$("challengeFriendBtn").classList.add("hidden");
- questionIndex=0;score=0;answered=false;disabledAnswers=[];gameRunning=true;
- trackAnalytics("quiz_start",{category:selectedCategory,difficulty:$("difficulty").value,question_count:quizQuestions.length});
- saveQuizDraft();
  $("quizSetup").classList.add("hidden");$("quizGame").classList.remove("hidden");
- $("gamePoints").textContent="0";showQuestion();
+ gameRunning=true;saveQuizDraft();showQuestion();
+}
+async function startOrResumeQuiz(){
+ if(!currentUser||gameRunning||saving)return;
+ saving=true;
+ try{
+  const draft=readQuizDraft();
+  if(draft){
+   try{
+    const response=await getFullQuizAttemptCall({attemptId:draft.attemptId});
+    $("nextBtn").onclick=advanceQuizQuestion;
+    restoreServerAttempt(response.data,draft);buildQuizCategories();return;
+   }catch(e){
+    if(e?.code!=="deadline-exceeded"&&e?.code!=="not-found")throw e;
+    clearQuizDraft();
+    setMessage("gameMessage","Your saved quiz expired. Starting a fresh quiz.");
+   }
+  }
+  const response=await startFullQuizAttemptCall({
+   mode:"standard",category:selectedCategory,difficulty:$("difficulty").value,
+   questionCount:Number($("questionCount").value)
+  });
+  $("nextBtn").onclick=advanceQuizQuestion;
+  restoreServerAttempt(response.data,null);
+  trackAnalytics("quiz_start",{category:selectedCategory,difficulty:$("difficulty").value,question_count:quizQuestions.length});
+ }catch(e){setMessage("gameMessage","Could not start your quiz: "+friendlyError(e),"error");}
+ finally{saving=false;refreshStartButton();if(gameRunning&&quizQuestions.length&&questionIndex>=quizQuestions.length)finishQuiz();}
 }
 $("startBtn").onclick=startOrResumeQuiz;
 
@@ -3829,29 +3891,41 @@ function showQuestion(){
  setMessage("gameMessage",answered?"Correct answer recorded. Continue to the next question.":disabledAnswers.length?"Try another answer. Incorrect choices do not remove points.":"Choose the correct answer.");
 }
 
-/* CHECK ANSWER */
-function checkAnswer(index,button){
- if(answered||!gameRunning||disabledAnswers.includes(index))return;
+/* SERVER-VALIDATED ANSWER CHECKING */
+async function checkAnswer(index,button){
+ if(answered||!gameRunning||saving||disabledAnswers.includes(index))return;
  const q=quizQuestions[questionIndex];
+ saving=true;
  const buttons=$("answers").querySelectorAll("button");
- if(index===q.correct){
-  answered=true;score+=10;$("gamePoints").textContent=String(score);
-  buttons.forEach((b,i)=>{b.disabled=true;if(i===q.correct)b.classList.add("correct");});
-  setMessage("gameMessage","🎉 Correct! You earned 10 points.","success");
-  $("nextBtn").classList.remove("hidden");
-  $("nextBtn").textContent=questionIndex===quizQuestions.length-1?"Finish Quiz":"Next Question →";
- }else{
-  disabledAnswers.push(index);button.disabled=true;button.classList.add("wrong");
-  setMessage("gameMessage","Not quite. Try another answer. You have not lost any points.","error");
- }
- saveQuizDraft();
+ buttons.forEach(b=>b.disabled=true);
+ try{
+  const response=await recordFullQuizAnswerCall({attemptId:activeQuizAttemptId,questionId:q.id,selectedIndex:index});
+  if(response.data.isCorrect){
+   answered=true;
+   if(!serverCorrectQuestionIds.includes(q.id))serverCorrectQuestionIds.push(q.id);
+   score=serverCorrectQuestionIds.length*10;$("gamePoints").textContent=String(score);
+   buttons.forEach((b,i)=>{b.disabled=true;if(i===index)b.classList.add("correct");});
+   setMessage("gameMessage","🎉 Correct! You earned 10 points.","success");
+   $("nextBtn").classList.remove("hidden");
+   $("nextBtn").textContent=questionIndex===quizQuestions.length-1?"Finish Quiz":"Next Question →";
+  }else{
+   disabledAnswers.push(index);
+   buttons.forEach((b,i)=>{b.disabled=disabledAnswers.includes(i);if(i===index)b.classList.add("wrong");});
+   setMessage("gameMessage","Not quite. Try another answer. You have not lost any points.","error");
+  }
+  saveQuizDraft();
+ }catch(e){
+  buttons.forEach((b,i)=>{b.disabled=disabledAnswers.includes(i)||answered;});
+  setMessage("gameMessage","Your answer could not be checked. Please try again: "+friendlyError(e),"error");
+ }finally{saving=false;}
 }
 
 /* NEXT QUESTION */
-$("nextBtn").onclick=()=>{
+function advanceQuizQuestion(){
  if(!gameRunning||!answered)return;
  questionIndex++;disabledAnswers=[];answered=false;saveQuizDraft();showQuestion();
-};
+}
+$("nextBtn").onclick=advanceQuizQuestion;
 
 /* SAVE AND EXIT */
 $("quitBtn").onclick=()=>{
@@ -3861,9 +3935,10 @@ $("quitBtn").onclick=()=>{
  refreshStartButton();
 };
 
-/* FINISH AND SAVE SCORE */
+/* FINISH — SERVER AWARDS THE AUTHORITATIVE RESULT */
 async function finishQuiz(){
  if(!gameRunning||saving)return;
+ if(!activeQuizAttemptId){setMessage("gameMessage","This quiz session is not connected to the server. Please start again.","error");return;}
  gameRunning=false;saving=true;
  $("shareQuizResultBtn").classList.add("hidden");
  $("quizGame").classList.add("quiz-complete");
@@ -3871,50 +3946,33 @@ async function finishQuiz(){
  $("question").textContent="Quiz Completed! 🎉";
  $("progressFill").style.width="100%";
  $("nextBtn").classList.add("hidden");$("quitBtn").disabled=true;
- setMessage("gameMessage","You scored "+score+" points. Saving your result...");
+ setMessage("gameMessage","Submitting your answers securely...");
  try{
-  const ref=doc(db,"players",currentUser.uid);
-  const earnedCorrect=score/10;
-  await runTransaction(db,async tx=>{
-   const snap=await tx.get(ref);
-   if(!snap.exists())throw new Error("Player profile not found.");
-   const data=snap.data();
-   const alreadyEntered=quizMode==="tournament"&&tournamentDate&&data.dailyTournamentDate===tournamentDate;
-   const update={updatedAt:serverTimestamp()};
-   if(!alreadyEntered){
-    update.points=(Number(data.points)||0)+score;
-    update.gamesPlayed=(Number(data.gamesPlayed)||0)+1;
-    update.correctAnswers=(Number(data.correctAnswers)||0)+earnedCorrect;
-    if(quizMode==="standard"){
-     const stats=data.quizLevelStats&&typeof data.quizLevelStats==="object"?data.quizLevelStats:{attempts:0,correct:0,total:0};
-     update.quizLevelStats={
-      attempts:(Number(stats.attempts)||0)+1,
-      correct:(Number(stats.correct)||0)+earnedCorrect,
-      total:(Number(stats.total)||0)+quizQuestions.length
-     };
-    }
-   }
-   if(quizMode==="tournament"&&tournamentDate&&!alreadyEntered){
-    update.dailyTournamentDate=tournamentDate;
-    update.dailyTournamentScore=score;
-    update.dailyTournamentCorrect=earnedCorrect;
-    update.dailyTournamentUpdatedAt=serverTimestamp();
-   }
-   tx.update(ref,update);
-  });
-  clearQuizDraft();
-  if(quizMode==="tournament"&&tournamentDate){try{localStorage.setItem("quizspark-tournament-entry-v1-"+currentUser.uid+"-"+tournamentDate,"completed");}catch(error){}}
+  const response=await submitFullQuizAttemptCall({attemptId:activeQuizAttemptId});
+  const result=response.data;
+  $("nextBtn").onclick=advanceQuizQuestion;
+  score=Number(result.points)||0;
+  $("gamePoints").textContent=String(score);
+  clearQuizDraft();activeQuizAttemptId=null;
+  if(quizMode==="tournament"&&result.date){
+   tournamentDate=result.date;
+   try{localStorage.setItem("quizspark-tournament-entry-v1-"+currentUser.uid+"-"+result.date,"completed");}catch(error){}
+  }
   await loadProfile(currentUser);
   renderQuizLevelProgress();
   saveRecentQuizHistory();
   trackAnalytics("quiz_complete",{category:selectedCategory,score:score,question_count:quizQuestions.length});
-  setMessage("gameMessage",(quizMode==="tournament"?"🏆 Tournament completed! ":"🏆 Congratulations! ")+(quizMode==="tournament"?"Your tournament score is "+score+" / 50. ":"You earned "+score+" points. ")+"Your new balance is "+savedPoints+".","success");
+  const label=result.alreadyEntered?"Today's tournament entry was already completed. No extra points were awarded. ":
+   quizMode==="tournament"?"🏆 Tournament completed! ":"🏆 Congratulations! ";
+  setMessage("gameMessage",label+(quizMode==="tournament"?"Your tournament result is "+result.correct+" / "+result.total+". ":"You earned "+score+" points. ")+
+   "Your new balance is "+savedPoints+".","success");
   if(quizMode==="tournament")await loadDailyTournamentLeaderboard();
   $("shareQuizResultBtn").classList.remove("hidden");$("challengeFriendBtn").classList.remove("hidden");
   await loadLeaderboard();
  }catch(e){
   gameRunning=true;
-  setMessage("gameMessage","Your score could not be saved: "+friendlyError(e)+" Tap the button below to try saving again.","error");
+  $("quizGame").classList.remove("quiz-complete");
+  setMessage("gameMessage","Your result could not be submitted: "+friendlyError(e)+" Your server-checked answers are saved; tap below to retry.","error");
   $("nextBtn").classList.remove("hidden");$("nextBtn").textContent="Retry Saving Score";
   $("nextBtn").onclick=()=>{if(gameRunning&&questionIndex>=quizQuestions.length)finishQuiz();};
  }finally{
@@ -3943,26 +4001,29 @@ function tournamentQuestionsForDate(date){
   return {q:item[0],a:rotated,correct:rotated.indexOf(item[1]),category};
  });
 }
-function startDailyTournament(){
+async function startDailyTournament(){
  if(!currentUser||gameRunning||saving)return;
- const today=tournamentToday();
- const key="quizspark-tournament-entry-v1-"+currentUser.uid+"-"+today;
- if(localStorage.getItem(key)==="completed"){
-  setMessage("tournamentDate","You have already completed today's tournament. Come back tomorrow.","error");return;
- }
- const draft=readQuizDraft();
- if(draft&&draft.mode==="tournament"&&draft.tournamentDate===today){
-  startOrResumeQuiz();return;
- }
- quizMode="tournament";tournamentDate=today;
- quizQuestions=tournamentQuestionsForDate(today);
- if(quizQuestions.length!==5){setMessage("tournamentDate","Today's tournament questions are not available. Please try again later.","error");return;}
- questionIndex=0;score=0;answered=false;disabledAnswers=[];gameRunning=true;
- $("quizGame").classList.remove("quiz-complete");
- $("shareQuizResultBtn").classList.add("hidden");$("challengeFriendBtn").classList.add("hidden");
- $("quizSetup").classList.add("hidden");$("quizGame").classList.remove("hidden");
- $("gamePoints").textContent="0";saveQuizDraft();showQuestion();
- trackAnalytics("daily_tournament_start",{date:today,question_count:5});
+ saving=true;
+ try{
+  const draft=readQuizDraft();
+  if(draft&&draft.mode==="tournament"){
+   try{
+    const response=await getFullQuizAttemptCall({attemptId:draft.attemptId});
+    $("nextBtn").onclick=advanceQuizQuestion;
+    restoreServerAttempt(response.data,draft);return;
+   }catch(e){
+    if(e?.code!=="deadline-exceeded"&&e?.code!=="not-found")throw e;
+    clearQuizDraft();
+   }
+  }
+  const response=await startFullQuizAttemptCall({mode:"tournament"});
+  $("nextBtn").onclick=advanceQuizQuestion;
+  restoreServerAttempt(response.data,null);
+  trackAnalytics("daily_tournament_start",{date:tournamentDate,question_count:quizQuestions.length});
+ }catch(e){
+  if(e?.code==="already-exists")setMessage("tournamentDate","You have already completed today's tournament. Come back tomorrow.","error");
+  else setMessage("tournamentDate","Could not start today's tournament: "+friendlyError(e),"error");
+ }finally{saving=false;refreshStartButton();}
 }
 async function loadDailyTournamentLeaderboard(){
  const host=$("dailyTournamentLeaderboard");if(!host)return;
@@ -3971,20 +4032,13 @@ async function loadDailyTournamentLeaderboard(){
  const today=tournamentToday();
  $("tournamentDate").textContent="Tournament date: "+today+" · Best score counts";
  try{
-  const snap=await getDocs(collection(db,"players"));
-  const entries=[];
-  snap.forEach(player=>{
-   const data=player.data();
-   if(data.dailyTournamentDate===today){
-    entries.push({name:data.name||"Player",score:Number(data.dailyTournamentScore)||0,correct:Number(data.dailyTournamentCorrect)||0});
-   }
-  });
-  entries.sort((a,b)=>b.score-a.score||b.correct-a.correct||a.name.localeCompare(b.name));
+  const response=await getTournamentStandingsCall({date:today});
+  const entries=response.data?.entries||[];
   if(!entries.length){host.textContent="No scores yet today. Be the first to enter!";return;}
   entries.slice(0,10).forEach((entry,index)=>{
    const row=document.createElement("div");row.className="rank-row";
    const rank=document.createElement("strong");rank.textContent=["🥇","🥈","🥉"][index]||String(index+1)+".";
-   const name=document.createElement("span");name.textContent=entry.name;
+   const name=document.createElement("span");name.textContent=entry.displayName||"Player";
    const points=document.createElement("strong");points.textContent=entry.score+" / 50";
    row.append(rank,name,points);host.appendChild(row);
   });
@@ -4182,20 +4236,18 @@ async function loadLeaderboard(){
  if(!currentUser)return;
  $("leaderboard").textContent="Loading leaderboard...";
  try{
-  const q=query(collection(db,"players"),orderBy("points","desc"),limit(20));
-  const snap=await getDocs(q);
+  const response=await getLeaderboardCall({});
+  const entries=response.data?.entries||[];
   $("leaderboard").replaceChildren();
-  if(snap.empty){$("leaderboard").textContent="No players yet.";return;}
-  let position=1;
-  snap.forEach(player=>{
-   const data=player.data();
+  if(!entries.length){$("leaderboard").textContent="No players yet.";return;}
+  entries.forEach((entry,index)=>{
    const row=document.createElement("div");row.className="rank-row";
    const rank=document.createElement("strong");rank.className="yellow";
-   rank.textContent=position===1?"🥇":position===2?"🥈":position===3?"🥉":position+".";
-   const name=document.createElement("span");name.textContent=data.name||"Player";name.style.flex="1";
+   rank.textContent=index===0?"🥇":index===1?"🥈":index===2?"🥉":(index+1)+".";
+   const name=document.createElement("span");name.textContent=entry.displayName||"Player";name.style.flex="1";
    const points=document.createElement("strong");points.className="yellow";
-   points.textContent=(Number(data.points)||0).toLocaleString()+" ⚡";
-   row.append(rank,name,points);$("leaderboard").appendChild(row);position++;
+   points.textContent=Number(entry.points||0).toLocaleString()+" ⚡";
+   row.append(rank,name,points);$("leaderboard").appendChild(row);
   });
  }catch(e){$("leaderboard").textContent=friendlyError(e);}
 }
@@ -4591,7 +4643,7 @@ const nigeriaRomanceBooks=[
 {chapter:"Chapter 4 · A New Beginning",title:"A Date Without a Checklist",body:"The next morning, Morenike met Tunde at a quiet café. For once, she brought no clipboard and he brought no catering schedule. They talked about what a relationship might look like and agreed to begin with honesty, patience and the same teamwork that had carried them through the wedding. They did not pretend that friendship guaranteed romance would be easy. They simply decided to give it a chance. When Tunde asked what time their next meeting should be, Morenike smiled and said, 'Let's leave this one open.'"}]}
 ];
 quizSparkStories.push(...nigeriaRomanceBooks);
-quizSparkStories.push({"id":"the-boy-in-lagos","title":"Larry & Adesola: A Love That Wasn't Meant to Last","coverImage":"assets/the-boy-in-lagos-cover.svg","country":"Nigeria","genre":"Romance · Heartbreak · Self-Respect","description":"Larry meets Adesola and believes he has found something special. Three months of conversation lead to a relationship, but a painful misunderstanding, silence and different expectations slowly reveal that two people can share affection without wanting the same future.","backCover":"Larry thought he and Adesola were building a love story. After three months of conversations, laughter and late messages, they finally became a couple. But one careless moment during a playful visit involving Adesola's younger sister becomes a wound that neither of them knows how to heal. An apology brings a little peace, but silence, uncertainty and unspoken expectations soon pull them apart. As Larry searches for answers, he must face a difficult truth: love cannot be held together by one person's effort alone. A heartfelt story about first love, accountability, communication, heartbreak and finding the courage to let go. ❤️","coverImage":"assets/the-boy-in-lagos-cover.svg","backCoverImage":"assets/larry-adesola-back-cover.svg","pages":[{"chapter":"Chapter 1 · Three Months of Conversations","title":"A Message That Became Something More","body":"Larry first met Adesola about three months before everything changed. At the beginning, it was simple: a greeting, a reply, then another conversation the next day. Soon they were chatting for hours. They asked about each other's days, shared jokes, talked about family and laughed over little things that might not have mattered to anyone else. 😊\n\nLarry began looking forward to her messages. When his phone lit up, he hoped it was her. Adesola seemed happy to talk too, and their conversations flowed so naturally that Larry started to imagine what it might be like to have her beside him. He did not know where the friendship would lead, but he knew he was beginning to care."},{"chapter":"Chapter 1 · Three Months of Conversations","title":"The Beginning of a Relationship","body":"About a month after they began talking, Larry finally understood that his feelings were no longer just friendly. He wanted to know whether Adesola felt the same way. They spoke honestly, and she agreed that they could become boyfriend and girlfriend. ❤️\n\nLarry was excited. The small conversations now carried a new meaning. They began calling each other partners, checking in and sharing the kind of hopes people share when they believe a relationship is growing. Larry thought they were starting something that could become strong with patience and understanding.\n\nHe knew every relationship had challenges, but he believed that if they cared about each other, they would talk through them. He had no idea how soon that belief would be tested."},{"chapter":"Chapter 2 · The Day Everything Changed","title":"A Playful Moment Goes Wrong","body":"One day, Larry was playing around with Adesola's younger sister. The mood was light, and the two of them were joking. During the play, the younger sister poured water on Larry. He reacted by slapping her on the head, thinking of it as part of the game.\n\nBut what Larry considered a playful reaction did not feel playful to her. She cried and went inside to tell her older sister what had happened. In that moment, Larry began to understand that the joke had gone too far. A person's head and body are not things to hit, even when everyone is playing. What seems harmless to one person can hurt or frighten another.\n\nThe laughter disappeared, and an uncomfortable silence settled over the house."},{"chapter":"Chapter 2 · The Day Everything Changed","title":"An Apology, but a New Distance","body":"When the younger sister came outside again, Larry told her he did not like what she had done by pouring water on him. He also apologised for hitting her. He wanted the misunderstanding to end, and she said she would not do it again. They seemed to have made peace.\n\nLarry hoped that would be the end of it. But Adesola was deeply upset. She cared about her younger sister and did not take what had happened lightly. For several days, she barely spoke to Larry. He tried to understand what she was feeling, but the silence left him anxious and confused. 😔\n\nHe knew he had to take responsibility for his action. At the same time, he wished Adesola would tell him what was happening in her heart instead of leaving him to guess."},{"chapter":"Chapter 3 · The Question","title":"Are We Still Together?","body":"After days of distance, Adesola eventually sent Larry a message. He saw an opportunity to ask the question that had been troubling him. He asked her directly whether they were still dating.\n\nHer answer broke his heart: she said they had already broken up. Larry was shocked. He asked if the decision was because of what had happened with her younger sister. Adesola said that was not the only reason. She explained that she did not like the idea of them living in the same house, and that she did not want a relationship with someone in that situation. She also said she disliked the way he had treated her sister.\n\nLarry listened, even though the explanation was difficult to accept. He realised that the relationship meant something different to each of them, and that the hurt had gone deeper than he had understood."},{"chapter":"Chapter 3 · The Question","title":"Looking for Someone to Explain","body":"Larry wanted to know whether there was a way to repair things. He spoke with members of Adesola's family, including her siblings. Some advised him to apologise to her and try to make peace. He did not want a family argument; he wanted to understand what had happened and whether there was still a chance for them.\n\nThe person who spoke most plainly to him was the younger sister. Larry asked whether she knew if Adesola had another boyfriend. She said that she did know her sister had a boyfriend. He then asked what he meant to Adesola. Her answer was painful: she said Larry was nobody to her sister.\n\nThose words stayed with him. He could not know everything about Adesola's private life from one conversation, but he began to wonder whether he had misunderstood the place he held in her heart."},{"chapter":"Chapter 4 · Different Expectations","title":"The Pictures Online","body":"As time passed, Larry noticed Adesola posting many pictures online with another man. Some posts seemed to show her visiting his home. Larry felt hurt and confused. He wondered whether there had been another relationship all along, or whether things had changed after their breakup. He had questions, but he did not have all the answers.\n\nHe also remembered the disagreements they had about going out. Larry liked to know when his girlfriend was going somewhere, and he wanted her to tell him beforehand. To him, that was a way of keeping each other informed. Adesola felt differently. She told him she could not live by all his rules and regulations.\n\nThey had never found a shared understanding. What Larry saw as consideration could feel like control to someone else if it became a list of demands. What Adesola saw as freedom could leave a partner feeling excluded if there was no communication."},{"chapter":"Chapter 4 · Different Expectations","title":"The Love He Could Not Force","body":"Larry replayed their conversations in his mind. He remembered the laughter, the promises and the excitement of becoming a couple. He wondered whether he had missed signs that they wanted different things. He also had to face his own mistake: he should never have hit her younger sister, even in play. An apology mattered, but it could not erase the hurt or make Adesola stay.\n\nHe wished Adesola had spoken openly sooner. He wished he had listened more carefully to her boundaries. Both wishes could exist together. A relationship needed honesty, respect and room for two people to be themselves. It could not survive on one person's hopes alone.\n\nFor the first time, Larry began to understand that loving someone did not mean he could decide what they should feel."},{"chapter":"Chapter 5 · Learning to Let Go","title":"A Heart Full of Questions","body":"There were nights when Larry still wanted to send one more message. He wanted to ask why the story had ended so suddenly and whether any of the happy moments had meant as much to Adesola as they had meant to him. Sometimes he felt angry. Sometimes he missed her. Sometimes he simply felt foolish for hoping so much. 💔\n\nBut he reminded himself that he could not build a future by chasing explanations from someone who had chosen to leave. He could take responsibility for the harm he caused, learn to handle anger differently and respect the decision that had been made. He could also stop measuring his worth by whether one person chose him."},{"chapter":"Chapter 5 · Learning to Let Go","title":"A New Meaning of Love","body":"In time, Larry began to see the experience differently. He had not received the ending he wanted, but the relationship had taught him lessons he would carry forward. Playfulness needed boundaries. Apologies needed action behind them. Love needed honest conversations, not silent punishment or endless rules. And a healthy relationship had to make room for both people's feelings.\n\nLarry still remembered Adesola, but he no longer wanted to force a place in her life. He hoped she would be happy, and he hoped he would become wiser too. 🌱\n\nSome people enter our lives and stay. Others teach us something before they go. Larry had loved someone who did not choose to love him in the same way. It hurt, but it was not the end of his story. He lifted his head, took a breath and made room for a future where love would be mutual. 😊❤️"}]});
+quizSparkStories.push({"id":"the-boy-in-lagos","title":"Larry & Adesola: The Silence Between Us","coverImage":"assets/the-boy-in-lagos-cover.svg","country":"Nigeria","genre":"Real-life inspired · Relationships · Heartbreak · Self-Respect","description":"A heartfelt story about two people who once talked freely, then became distant. Larry believes that ending a relationship does not have to mean becoming enemies; Adesola chooses distance. With no invented reunion or explanation, Larry learns to accept what is, respect boundaries and choose peace.","backCover":"They once shared conversations, laughter and ordinary moments. Then Adesola stopped talking to Larry, and even when they sometimes saw each other, the warmth between them was gone. Larry could not understand why no longer dating had to mean becoming enemies. He still believed two people could greet each other, chat and share a little gist without being together. But Adesola seemed to want distance. With unanswered questions and memories he cannot erase, Larry faces a quiet choice: keep chasing a connection that is no longer being returned, or accept reality without turning disappointment into hatred. A sincere story about changed relationships, boundaries, heartbreak and choosing peace. ❤️","backCoverImage":"assets/larry-adesola-back-cover.svg","pages":[{"chapter":"Chapter 1 · When We Used to Talk","title":"The Conversations We Looked Forward To","body":"There was a time when Larry and Adesola could talk freely. Sometimes their conversations were serious; other times, they were just ordinary gist about the day. They laughed, shared thoughts and became familiar parts of each other's routine. 😊\n\nLarry came to value those little moments. They did not need to be grand occasions to matter. A simple conversation could make an ordinary day feel lighter. ❤️"},{"chapter":"Chapter 1 · When We Used to Talk","title":"Little Moments, Real Memories","body":"Some memories are made from very small things: a joke, a greeting, a quick chat or seeing a familiar face. Larry remembered those moments because they were part of the connection he and Adesola once shared.\n\nHe did not know that one day those same everyday encounters would feel so different. At the time, he simply enjoyed them. 😂"},{"chapter":"Chapter 2 · Something Changed","title":"The Change He Noticed","body":"Gradually, Larry noticed that Adesola was no longer communicating with him the way she once did. The conversations became fewer, and her attitude towards him seemed different.\n\nHe could not point to one clear explanation. He only knew that the warmth he remembered was no longer there. 😔"},{"chapter":"Chapter 2 · Something Changed","title":"Seeing Each Other, Saying Nothing","body":"They did not move to different countries or disappear from one another's surroundings. Sometimes they still saw each other, as they had before.\n\nBut now, seeing someone did not mean they would speak. The familiar person was there, yet the easy conversation was gone. That silence made the change feel even more real."},{"chapter":"Chapter 2 · Something Changed","title":"The Feeling of Being Unwelcome","body":"Larry began to feel that Adesola did not want him around her. He noticed the distance and the attitude, and he did not want to keep putting himself in a place where his presence seemed unwanted.\n\nIt hurt, especially because he remembered when being around each other had felt natural. 💔"},{"chapter":"Chapter 3 · Two Different Ways of Seeing It","title":"Not Dating Does Not Mean Enemies","body":"Larry thought about something that seemed simple to him: two people could stop dating without becoming enemies.\n\nA relationship might end, feelings might change, and people might choose different paths. But Larry did not believe that all ordinary communication had to end too. They could still greet each other, chat sometimes or exchange a little gist. 🤝"},{"chapter":"Chapter 3 · Two Different Ways of Seeing It","title":"A Different View","body":"Adesola appeared to see the situation differently. She had stopped talking to him and seemed to prefer that he keep his distance.\n\nLarry could not decide what she should feel. He could only recognise that the connection he hoped might remain was not being returned in the same way."},{"chapter":"Chapter 3 · Two Different Ways of Seeing It","title":"He Could Not Speak for Her","body":"Larry did not know every reason behind Adesola's decision, and he would not pretend that he did. He could describe what he experienced, but he could not read her mind.\n\nThat was difficult. Questions remained unanswered, but he began to understand that guessing would not turn those questions into facts. 🤔"},{"chapter":"Chapter 4 · Accepting What Is","title":"The Questions That Stayed","body":"There were times Larry wondered what had changed and why a simple greeting or friendly conversation now seemed impossible.\n\nHe could feel disappointed without accusing Adesola of thoughts he could not know. He could be honest about his hurt and still respect that she had chosen distance."},{"chapter":"Chapter 4 · Accepting What Is","title":"No More Forcing Conversations","body":"Larry decided not to force conversations. If someone did not want to talk, repeatedly trying to get their attention would not create a genuine connection.\n\nHe could leave room for a greeting if it ever happened naturally, but he would not demand one. Respect had to include respecting another person's space. 🕊️"},{"chapter":"Chapter 4 · Accepting What Is","title":"It Still Hurt","body":"Acceptance did not mean that Larry felt nothing. Sometimes the memories returned, and he felt the sadness of how different things had become.\n\nHe allowed himself to admit that it hurt. Pretending not to care would not make him stronger; understanding his feelings would help him move forward. 💔"},{"chapter":"Chapter 5 · No Time for Hatred","title":"Why Carry Anger?","body":"Larry did not want to spend his days hating Adesola. He had no interest in turning the past into a competition about who was right or who had moved on first.\n\nHe wanted to use his time for things that could build his life, not for carrying anger around. 🌱"},{"chapter":"Chapter 5 · No Time for Hatred","title":"Kindness Without Closeness","body":"He began to see that he could wish someone well without being close to them. He could choose not to speak badly about Adesola, while also accepting that they were no longer sharing conversations.\n\nKindness did not require access to another person's life. Sometimes, it simply meant leaving them in peace."},{"chapter":"Chapter 5 · No Time for Hatred","title":"Memories Are Not a Promise","body":"The good memories still belonged to the past. They did not guarantee that the same connection would continue forever.\n\nLarry could remember the laughter without expecting it to return. He could value what once happened without insisting that the present had to look the same. ❤️"},{"chapter":"Chapter 6 · Moving Forward","title":"If They Meet Again","body":"Larry knew they might see each other again. He did not need to prepare a speech, plan a confrontation or imagine a dramatic scene.\n\nIf they greeted each other, he could respond respectfully. If they did not, he could carry on with his day. He wanted ordinary peace, not another source of stress."},{"chapter":"Chapter 6 · Moving Forward","title":"No Need to Prove Anything","body":"Larry stopped measuring his worth by whether Adesola wanted to talk to him. Someone's distance could be painful, but it did not decide his value as a person.\n\nHe did not need to prove that he was happy, angry, successful or unaffected. He only needed to keep living honestly. 💪"},{"chapter":"Chapter 6 · Moving Forward","title":"What the Experience Taught Him","body":"The experience taught Larry that people can understand relationships differently. One person may hope to remain friends, while the other may prefer a complete break.\n\nNeither person can create mutual friendship alone. It takes willingness from both sides, and it is important to accept when that willingness is not there."},{"chapter":"Chapter 7 · A Peaceful Choice","title":"Letting Go Is Not Hatred","body":"Letting go did not mean Larry had to turn Adesola into an enemy. It meant accepting that the relationship had changed and that he could not make it return to what it used to be.\n\nHe could release the expectation without carrying bitterness. 🕊️"},{"chapter":"Chapter 7 · A Peaceful Choice","title":"Making Room for Life","body":"There were still goals to pursue, people to appreciate and new experiences ahead. Larry wanted his attention back for the rest of his life.\n\nHe could learn from the past without allowing it to occupy every thought. The story was one part of his life, not the whole of it. 😊"},{"chapter":"Chapter 7 · A Peaceful Choice","title":"The Silence Is Not the End","body":"The silence between Larry and Adesola did not suddenly disappear. There was no invented reunion and no explanation added just to make the ending neat.\n\nLarry accepted what he could see: they were no longer talking as they once did. He did not have to hate her, chase her or pretend it did not hurt.\n\nHe could remember, respect the distance and move forward. **Not every relationship has to end in hatred. Sometimes, choosing peace is enough.** ❤️"}]});
 
 
 /* quizspark-west-africa-literature: original regional collection */
@@ -4852,19 +4904,19 @@ const interactiveStoryBooks=[
 const INTERACTIVE_STORY_PROGRESS_KEY="quizspark-interactive-story-progress-v1";
 let activeInteractiveStory=null,activeInteractiveNode=null;
 function getInteractiveStoryProgress(){
- try{const value=JSON.parse(localStorage.getItem(INTERACTIVE_STORY_PROGRESS_KEY)||"{}");return value&&typeof value==="object"?value:{};}catch(error){return {};}
+ try{const value=JSON.parse(accountStorage.get(INTERACTIVE_STORY_PROGRESS_KEY)||"{}");return value&&typeof value==="object"?value:{};}catch(error){return {};}
 }
 function saveInteractiveStoryProgress(){
  if(!activeInteractiveStory||!activeInteractiveNode)return;
  const progress=getInteractiveStoryProgress();progress[activeInteractiveStory.id]={node:activeInteractiveNode,updatedAt:new Date().toISOString()};
- try{localStorage.setItem(INTERACTIVE_STORY_PROGRESS_KEY,JSON.stringify(progress));}catch(error){}
+ try{accountStorage.set(INTERACTIVE_STORY_PROGRESS_KEY,JSON.stringify(progress));}catch(error){}
 }
 function renderInteractiveStoryShelf(){
  const shelf=document.getElementById("interactiveStoryShelf");if(!shelf)return;shelf.replaceChildren();
  const progress=getInteractiveStoryProgress();
  interactiveStoryBooks.forEach(book=>{
   const card=document.createElement("article");card.className="story-card";
-  if(book.coverImage){const cover=document.createElement("img");cover.className="story-front-cover";cover.alt=book.title+" cover";cover.loading="lazy";cover.decoding="async";cover.src="/QuizSpark-Game/"+String(book.coverImage).replace(/^\/+/, "");cover.addEventListener("error",()=>{cover.hidden=true;});card.appendChild(cover);}
+  if(book.coverImage){const cover=document.createElement("img");cover.className="story-front-cover";cover.alt=book.title+" cover";cover.loading="lazy";cover.decoding="async";cover.src=new URL(String(book.coverImage).replace(/^\/+/, ""),document.baseURI).href;cover.addEventListener("error",()=>cover.replaceWith(createStoryFallbackCover(book)));card.appendChild(cover);}else{card.appendChild(createStoryFallbackCover(book));}
   const title=document.createElement("h3");title.textContent=book.title;
   const meta=document.createElement("div");meta.className="story-meta";meta.textContent=book.country+" · "+book.genre;
   const desc=document.createElement("p");desc.className="muted";desc.textContent=book.description;
@@ -5034,7 +5086,7 @@ function readStoryAloud(){
 const QUIZSPARK_COMPLETED_STORIES_KEY="quizspark-completed-stories-v1";
 function getCompletedStoryIds(){
  try{
-  const saved=JSON.parse(localStorage.getItem(QUIZSPARK_COMPLETED_STORIES_KEY)||"[]");
+  const saved=JSON.parse(accountStorage.get(QUIZSPARK_COMPLETED_STORIES_KEY)||"[]");
   return Array.isArray(saved)?saved.filter(item=>item&&typeof item.id==="string"&&quizSparkStories.some(story=>story.id===item.id)): [];
  }catch(error){return [];}
 }
@@ -5053,8 +5105,8 @@ function shiftReadingDate(dateString,days){
 }
 function getReadingDays(){
  try{
-  const days=JSON.parse(localStorage.getItem(QUIZSPARK_READING_DAYS_KEY)||"[]");
-  return Array.isArray(days)?[...new Set(days.filter(day=>typeof day==="string"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(day)))].sort():[];
+  const days=JSON.parse(accountStorage.get(QUIZSPARK_READING_DAYS_KEY)||"[]");
+  return Array.isArray(days)?[...new Set(days.filter(day=>typeof day==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(day)))].sort():[];
  }catch(error){return [];}
 }
 function recordReadingDay(){
@@ -5062,7 +5114,7 @@ function recordReadingDay(){
  const today=getLocalReadingDate();
  if(!days.includes(today)){
   days.push(today);
-  try{localStorage.setItem(QUIZSPARK_READING_DAYS_KEY,JSON.stringify(days));}catch(error){}
+  try{accountStorage.set(QUIZSPARK_READING_DAYS_KEY,JSON.stringify(days));}catch(error){}
  }
 }
 function calculateReadingStreaks(){
@@ -5113,7 +5165,7 @@ function renderReadingStatistics(){
  const completedIds=new Set(completed.map(item=>item.id));
  let started=0,pagesReached=0;
  quizSparkStories.forEach(story=>{
-  const saved=localStorage.getItem("quizspark-story-"+story.id);
+  const saved=accountStorage.get("quizspark-story-"+story.id);
   if(saved===null&&!completedIds.has(story.id))return;
   started++;
   const pageCount=story.pages.length;
@@ -5167,17 +5219,18 @@ function renderCompletedStories(){
   const reopen=document.createElement("button");reopen.className="primary";reopen.type="button";reopen.textContent="Read Again →";
   reopen.addEventListener("click",()=>{activeStory=story;activeStoryPage=0;renderQuizSparkStoryPage();showPage("storyReader");window.scrollTo({top:0,behavior:"smooth"});});
   const remove=document.createElement("button");remove.className="secondary";remove.type="button";remove.textContent="Remove from Completed";
-  remove.addEventListener("click",()=>{localStorage.setItem(QUIZSPARK_COMPLETED_STORIES_KEY,JSON.stringify(getCompletedStoryIds().filter(saved=>saved.id!==item.id)));renderCompletedStories();
+  remove.addEventListener("click",()=>{accountStorage.set(QUIZSPARK_COMPLETED_STORIES_KEY,JSON.stringify(getCompletedStoryIds().filter(saved=>saved.id!==item.id)));renderCompletedStories();
 renderReadingStatistics();});
   card.append(title,meta,date,reopen,remove);shelf.appendChild(card);
  });
 }
 function completeActiveStory(){
  if(!activeStory)return;
+ if(quizSparkSpeechActive)stopStoryReadAloud();
  const completed=getCompletedStoryIds();
  if(!completed.some(item=>item.id===activeStory.id)){
   completed.unshift({id:activeStory.id,completedAt:Date.now()});
-  try{localStorage.setItem(QUIZSPARK_COMPLETED_STORIES_KEY,JSON.stringify(completed));}
+  try{accountStorage.set(QUIZSPARK_COMPLETED_STORIES_KEY,JSON.stringify(completed));}
   catch(error){const message=document.getElementById("storySaveMessage");if(message)message.textContent="Could not save completion on this device. Check available storage.";return;}
  }
  renderCompletedStories();
@@ -5190,7 +5243,7 @@ function completeActiveStory(){
 const QUIZSPARK_STORY_BOOKMARKS_KEY="quizspark-story-bookmarks-v1";
 function getStoryBookmarks(){
  try{
-  const saved=JSON.parse(localStorage.getItem(QUIZSPARK_STORY_BOOKMARKS_KEY)||"[]");
+  const saved=JSON.parse(accountStorage.get(QUIZSPARK_STORY_BOOKMARKS_KEY)||"[]");
   return Array.isArray(saved)?saved.filter(item=>item&&typeof item.id==="string"&&Number.isInteger(Number(item.page))&&quizSparkStories.some(story=>story.id===item.id)).slice(0,100):[];
  }catch(error){return [];}
 }
@@ -5212,7 +5265,7 @@ function toggleCurrentStoryBookmark(){
   ?bookmarks.filter(item=>!(item.id===activeStory.id&&Number(item.page)===activeStoryPage))
   :[{id:activeStory.id,page:activeStoryPage,title:activeStory.title,chapter:activeStory.pages[activeStoryPage].chapter,pageTitle:activeStory.pages[activeStoryPage].title,savedAt:Date.now()},...bookmarks].slice(0,100);
  try{
-  localStorage.setItem(QUIZSPARK_STORY_BOOKMARKS_KEY,JSON.stringify(next));
+  accountStorage.set(QUIZSPARK_STORY_BOOKMARKS_KEY,JSON.stringify(next));
   renderStoryBookmarkShelf();
   updateStoryBookmarkButton();
  }catch(error){
@@ -5232,31 +5285,42 @@ function renderStoryBookmarkShelf(){
   const story=quizSparkStories.find(book=>book.id===item.id);if(!story)return;
   const page=Math.min(Math.max(Number(item.page)||0,0),story.pages.length-1);
   const card=document.createElement("article");card.className="story-card";
-  if(story.coverImage){const cover=document.createElement("img");cover.className="story-front-cover";cover.src=story.coverImage;cover.alt="Front cover for "+story.title;cover.loading="lazy";cover.onerror=()=>{const fallback=document.createElement("div");fallback.className="story-cover-placeholder";fallback.innerHTML='<span class="cover-art" aria-hidden="true">📖</span><strong></strong><small>QuizSpark Stories</small>';fallback.querySelector("strong").textContent=story.title;cover.replaceWith(fallback);};card.appendChild(cover);}else{const cover=document.createElement("div");cover.className="story-cover-placeholder";const art=document.createElement("span");art.className="cover-art";art.setAttribute("aria-hidden","true");art.textContent=/romance|love|heartbreak/i.test(story.genre+" "+story.title)?"❤️":/mystery|secret|clue/i.test(story.genre+" "+story.title)?"🔎":/adventure|journey|travel/i.test(story.genre+" "+story.title)?"🌍":/nature|garden|tree|wildlife/i.test(story.genre+" "+story.title)?"🌿":"✨";const coverTitle=document.createElement("strong");coverTitle.textContent=story.title;const imprint=document.createElement("small");imprint.textContent="QuizSpark Stories";cover.append(art,coverTitle,imprint);card.appendChild(cover);}
+  if(story.coverImage){
+   const cover=document.createElement("img");cover.className="story-front-cover";cover.alt="Front cover for "+story.title;cover.loading="lazy";cover.decoding="async";
+   cover.src=new URL(String(story.coverImage).replace(/^\/+/, ""),document.baseURI).href;
+   cover.addEventListener("error",()=>cover.replaceWith(createStoryFallbackCover(story)));card.appendChild(cover);
+  }else{card.appendChild(createStoryFallbackCover(story));}
   const title=document.createElement("h3");title.textContent=story.title;
   const pageTitle=document.createElement("p");pageTitle.textContent=item.pageTitle||story.pages[page].title;
   const meta=document.createElement("div");meta.className="story-meta";meta.textContent=(item.chapter||story.pages[page].chapter)+" · Page "+(page+1)+" of "+story.pages.length;
   const open=document.createElement("button");open.className="primary";open.type="button";open.textContent="Open Bookmarked Page →";
-  open.addEventListener("click",()=>{activeStory=story;activeStoryPage=page;renderQuizSparkStoryPage();showPage("storyReader");window.scrollTo({top:0,behavior:"smooth"});});
+  open.addEventListener("click",()=>{openQuizSparkStory(story.id,page);window.scrollTo({top:0,behavior:"smooth"});});
   const remove=document.createElement("button");remove.className="secondary";remove.type="button";remove.textContent="Remove Bookmark";
-  remove.addEventListener("click",()=>{localStorage.setItem(QUIZSPARK_STORY_BOOKMARKS_KEY,JSON.stringify(getStoryBookmarks().filter(saved=>!(saved.id===item.id&&Number(saved.page)===page))));renderStoryBookmarkShelf();updateStoryBookmarkButton();});
+  remove.addEventListener("click",()=>{accountStorage.set(QUIZSPARK_STORY_BOOKMARKS_KEY,JSON.stringify(getStoryBookmarks().filter(saved=>!(saved.id===item.id&&Number(saved.page)===page))));renderStoryBookmarkShelf();updateStoryBookmarkButton();});
   card.append(title,pageTitle,meta,open,remove);shelf.appendChild(card);
  });
 }
 const QUIZSPARK_READING_HISTORY_KEY="quizspark-reading-history-v1";
 function getReadingHistory(){
  try{
-  const saved=JSON.parse(localStorage.getItem(QUIZSPARK_READING_HISTORY_KEY)||"[]");
+  const saved=JSON.parse(accountStorage.get(QUIZSPARK_READING_HISTORY_KEY)||"[]");
   return Array.isArray(saved)?saved.filter(item=>item&&typeof item.id==="string"&&quizSparkStories.some(story=>story.id===item.id)).slice(0,10):[];
  }catch(error){return [];}
 }
 function saveReadingHistory(id,page){
- recordReadingDay();
  const history=getReadingHistory().filter(item=>item.id!==id);
  history.unshift({id,page:Math.max(0,Number(page)||0),lastReadAt:Date.now()});
- localStorage.setItem(QUIZSPARK_READING_HISTORY_KEY,JSON.stringify(history.slice(0,10)));
+ accountStorage.set(QUIZSPARK_READING_HISTORY_KEY,JSON.stringify(history.slice(0,10)));
  renderRecentStoryShelf();
  renderReadingStatistics();
+}
+function createStoryFallbackCover(story){
+ const cover=document.createElement("div");cover.className="story-cover-placeholder";
+ const art=document.createElement("span");art.className="cover-art";art.setAttribute("aria-hidden","true");
+ art.innerHTML='<svg viewBox="0 0 240 190" role="presentation" aria-hidden="true"><defs><linearGradient id="qsFallbackSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4c95d"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><rect x="5" y="5" width="230" height="180" rx="18" fill="url(#qsFallbackSky)"/><circle cx="190" cy="38" r="20" fill="#fff0b8"/><path d="M5 135 42 92 73 126 112 76 150 128 184 88 235 137V185H5Z" fill="#3b2d65"/><path d="M5 155Q65 128 120 153T235 149V185H5Z" fill="#211b43"/><path d="M48 184Q49 112 91 109Q132 113 135 184" fill="#d94e91"/><circle cx="91" cy="82" r="25" fill="#8a563d"/><path d="M66 82Q62 48 92 49Q121 50 117 82Q105 63 82 66Z" fill="#171326"/><path d="M126 184Q128 119 166 116Q205 119 209 184" fill="#7047eb"/><circle cx="167" cy="89" r="24" fill="#75452f"/><path d="M143 88Q140 56 168 55Q194 57 191 88Q178 70 158 72Z" fill="#171326"/><path d="M15 164H225" stroke="#ffe6a3" stroke-width="2" opacity=".8"/></svg>';
+ const title=document.createElement("strong");title.textContent=story.title;
+ const imprint=document.createElement("small");imprint.textContent="QUIZSPARK STORIES";
+ cover.append(art,title,imprint);return cover;
 }
 function renderRecentStoryShelf(){
  const shelf=document.getElementById("recentStoryShelf");if(!shelf)return;
@@ -5269,14 +5333,12 @@ function renderRecentStoryShelf(){
  history.forEach(item=>{
   const story=quizSparkStories.find(book=>book.id===item.id);if(!story)return;
   const card=document.createElement("article");card.className="story-card";
-  const cover=document.createElement("img");
-  cover.className="story-front-cover";
-  cover.alt=story.title+" front cover";
-  cover.loading="lazy";
-  cover.decoding="async";
-  cover.src=story.coverImage||"";
-  if(!story.coverImage){cover.hidden=true;}
-  cover.addEventListener("error",()=>{cover.hidden=true;});
+  let cover;
+  if(story.coverImage){
+   cover=document.createElement("img");cover.className="story-front-cover";cover.alt=story.title+" front cover";cover.loading="lazy";cover.decoding="async";
+   cover.src=new URL(String(story.coverImage).replace(/^\/+/, ""),document.baseURI).href;
+   cover.addEventListener("error",()=>cover.replaceWith(createStoryFallbackCover(story)));
+  }else{cover=createStoryFallbackCover(story);}
   const title=document.createElement("h3");title.textContent=story.title;
   const meta=document.createElement("div");meta.className="story-meta";meta.textContent=story.country+" · "+story.genre;
   const progress=document.createElement("p");progress.className="story-progress-note";
@@ -5284,20 +5346,20 @@ function renderRecentStoryShelf(){
   progress.textContent="Last opened at page "+(page+1)+" of "+story.pages.length;
   const button=document.createElement("button");button.className="primary";button.type="button";button.textContent="Continue Reading →";
   button.addEventListener("click",()=>openQuizSparkStory(story.id,page));
-  card.append(title,meta,progress,button);shelf.appendChild(card);
+  card.append(cover,title,meta,progress,button);shelf.appendChild(card);
  });
 }
 const QUIZSPARK_FAVOURITES_KEY="quizspark-favourite-stories-v1";
 function getFavouriteStoryIds(){
  try{
-  const saved=JSON.parse(localStorage.getItem(QUIZSPARK_FAVOURITES_KEY)||"[]");
+  const saved=JSON.parse(accountStorage.get(QUIZSPARK_FAVOURITES_KEY)||"[]");
   return Array.isArray(saved)?saved.filter(id=>typeof id==="string"):[];
  }catch(error){return [];}
 }
 function toggleFavouriteStory(id){
  const favourites=getFavouriteStoryIds();
  const next=favourites.includes(id)?favourites.filter(item=>item!==id):[...favourites,id];
- localStorage.setItem(QUIZSPARK_FAVOURITES_KEY,JSON.stringify(next));
+ accountStorage.set(QUIZSPARK_FAVOURITES_KEY,JSON.stringify(next));
  renderStoryShelf();
 }
 function renderStoryShelf(){
@@ -5328,12 +5390,13 @@ function renderStoryShelf(){
   const frontCover=document.createElement("div");frontCover.className="story-cover-placeholder";
   const coverArt=document.createElement("span");coverArt.className="cover-art";
   const genreText=(story.genre||"").toLowerCase();
-  coverArt.textContent="";
+  coverArt.setAttribute("aria-hidden","true");
+  coverArt.innerHTML='<svg viewBox="0 0 240 190" role="presentation" aria-hidden="true"><defs><linearGradient id="qsFallbackSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4c95d"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><rect x="5" y="5" width="230" height="180" rx="18" fill="url(#qsFallbackSky)"/><circle cx="190" cy="38" r="20" fill="#fff0b8"/><path d="M5 135 42 92 73 126 112 76 150 128 184 88 235 137V185H5Z" fill="#3b2d65"/><path d="M5 155Q65 128 120 153T235 149V185H5Z" fill="#211b43"/><path d="M48 184Q49 112 91 109Q132 113 135 184" fill="#d94e91"/><circle cx="91" cy="82" r="25" fill="#8a563d"/><path d="M66 82Q62 48 92 49Q121 50 117 82Q105 63 82 66Z" fill="#171326"/><path d="M126 184Q128 119 166 116Q205 119 209 184" fill="#7047eb"/><circle cx="167" cy="89" r="24" fill="#75452f"/><path d="M143 88Q140 56 168 55Q194 57 191 88Q178 70 158 72Z" fill="#171326"/><path d="M15 164H225" stroke="#ffe6a3" stroke-width="2" opacity=".8"/></svg>';
   const coverTitle=document.createElement("strong");coverTitle.textContent=story.title;
   const coverBrand=document.createElement("small");coverBrand.textContent="QUIZSPARK STORIES";
-  frontCover.append(coverTitle,coverBrand);
+  frontCover.append(coverArt,coverTitle,coverBrand);
   if(story.coverImage){
-   const coverImage=document.createElement("img");coverImage.className="story-front-cover";coverImage.alt=story.title+" front cover";coverImage.loading="lazy";coverImage.decoding="async";coverImage.src="/QuizSpark-Game/"+String(story.coverImage).replace(/^\/+/, "");
+   const coverImage=document.createElement("img");coverImage.className="story-front-cover";coverImage.alt=story.title+" front cover";coverImage.loading="lazy";coverImage.decoding="async";coverImage.src=new URL(String(story.coverImage).replace(/^\/+/, ""),document.baseURI).href;
    coverImage.addEventListener("error",()=>{frontCover.hidden=false;coverImage.replaceWith(frontCover);});
    frontCover.hidden=true;coverImage.addEventListener("load",()=>{frontCover.hidden=true;});
    card.appendChild(coverImage);
@@ -5350,16 +5413,15 @@ function renderStoryShelf(){
   const backArtwork=document.createElement("div");backArtwork.className="story-back-artwork";backArtwork.setAttribute("role","img");backArtwork.setAttribute("aria-label","Illustration of two young friends standing together in a city at sunset");backArtwork.innerHTML='<svg viewBox="0 0 320 150" role="presentation" aria-hidden="true"><defs><linearGradient id="qsSunset" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7cf76"/><stop offset="1" stop-color="#df7a63"/></linearGradient></defs><rect width="320" height="150" rx="12" fill="url(#qsSunset)"/><circle cx="255" cy="35" r="22" fill="#fff0b7"/><path d="M0 116 L35 83 62 111 91 72 125 115 160 84 196 117 228 91 260 115 290 77 320 112 V150 H0Z" fill="#40336f"/><path d="M0 129 Q70 110 140 130 T320 124 V150 H0Z" fill="#241b4c"/><g><path d="M68 148 Q68 95 103 91 Q138 94 139 148" fill="#7138a2"/><circle cx="104" cy="67" r="24" fill="#75452f"/><path d="M80 65 Q79 35 105 37 Q131 38 129 65 Q116 48 96 52Z" fill="#171326"/><path d="M176 148 Q177 96 211 93 Q247 97 250 148" fill="#d94e91"/><circle cx="213" cy="68" r="23" fill="#8a563d"/><path d="M190 65 Q187 36 214 37 Q241 39 236 67 Q225 49 205 51Z" fill="#171326"/><path d="M197 48 Q184 32 192 26 M205 46 Q198 24 207 18 M216 46 Q215 23 225 19 M227 49 Q237 29 244 32" stroke="#171326" stroke-width="6" fill="none" stroke-linecap="round"/></g><path d="M15 132 H305" stroke="#f5d477" stroke-width="2" opacity=".8"/></svg>';
   const barcode=document.createElement("div");barcode.className="story-barcode";barcode.setAttribute("role","img");barcode.setAttribute("aria-label","Decorative sample barcode, not a retail product code");const barcodeLabel=document.createElement("span");barcodeLabel.textContent="QUIZSPARK · STORY EDITION";barcode.appendChild(barcodeLabel);
   backCover.append(backBrand,backArtwork,backTitle,backCoverLabel,backCoverCopy,backFooter,barcode);
-  /* Display the BACK cover in the library, as requested. */
+  /* Keep the FRONT cover visible first; place the back cover after the story details. */
+  let storyBackCoverElement=backCover;
   if(story.backCoverImage){
-   const backImage=document.createElement("img");backImage.className="story-front-cover";backImage.alt=story.title+" back cover";backImage.loading="lazy";backImage.decoding="async";backImage.src="/QuizSpark-Game/"+String(story.backCoverImage).replace(/^\/+/, "");
+   const backImage=document.createElement("img");backImage.className="story-front-cover";backImage.alt=story.title+" back cover";backImage.loading="lazy";backImage.decoding="async";backImage.src=new URL(String(story.backCoverImage).replace(/^\/+/, ""),document.baseURI).href;
    backImage.addEventListener("error",()=>{backImage.replaceWith(backCover);});
-   card.replaceChildren(backImage);
-  }else{
-   card.replaceChildren(backCover);
+   storyBackCoverElement=backImage;
   }
   const tag=document.createElement("span");tag.className="story-tag";tag.textContent="✦ Original fiction";
-  const saved=Math.min(Math.max(Number(localStorage.getItem("quizspark-story-"+story.id)||0),0),story.pages.length-1);
+  const saved=Math.min(Math.max(Number(accountStorage.get("quizspark-story-"+story.id)||0),0),story.pages.length-1);
   const progress=document.createElement("p");progress.className="story-progress-note";
   progress.textContent=saved>0?"📖 Continue from page "+(saved+1)+" of "+story.pages.length:"✨ Ready to begin";
   const btn=document.createElement("button");btn.className="primary";btn.type="button";
@@ -5371,7 +5433,7 @@ function renderStoryShelf(){
   favouriteBtn.textContent=isFavourite?"♥ Saved to Favourites · Remove":"♡ Add to Favourites";
   favouriteBtn.setAttribute("aria-pressed",String(isFavourite));
   favouriteBtn.addEventListener("click",()=>toggleFavouriteStory(story.id));
-  card.append(title,meta,desc,tag,progress,btn,favouriteBtn);
+  card.append(title,meta,desc,tag,progress,btn,favouriteBtn,storyBackCoverElement);
   shelf.appendChild(card);
  });
 }
@@ -5397,7 +5459,7 @@ function setupStoryFilters(){
 function openQuizSparkStory(id,resumePage){
  stopStoryReadAloud();
  activeStory=quizSparkStories.find(story=>story.id===id);if(!activeStory)return;
- const saved=Number(localStorage.getItem("quizspark-story-"+id)||0);
+ const saved=Number(accountStorage.get("quizspark-story-"+id)||0);
  const historyItem=getReadingHistory().find(item=>item.id===id);
  const requestedPage=resumePage!==undefined?Number(resumePage):(historyItem?Number(historyItem.page)||0:saved);
  activeStoryPage=Math.min(Math.max(Number.isFinite(requestedPage)?requestedPage:0,0),activeStory.pages.length-1);
@@ -5405,55 +5467,45 @@ function openQuizSparkStory(id,resumePage){
 }
 
 const QUIZSPARK_STORY_READING_REWARDS_KEY="quizspark-story-reading-rewards-v1";
+let quizSparkReadingRun=0;
+window.addEventListener("quizspark-page-change",event=>{if(event.detail?.page!=="storyReader")quizSparkReadingRun++;});
 async function awardStoryReadingPoints(storyId,pageIndex,isFinalPage){
  if(!currentUser||!activeStory)return;
+ const readingRun=++quizSparkReadingRun;
+ const readingUserId=currentUser.uid;
  const message=document.getElementById("storyPointsMessage");
- const readingDelayMs=20000;
  if(message)message.textContent="📖 Keep this page open and read for 20 seconds to earn its points.";
- setTimeout(async()=>{
-  if(!currentUser||!activeStory||activeStory.id!==storyId||activeStoryPage!==pageIndex)return;
-  await saveStoryReadingRewardAfterReading(storyId,pageIndex,isFinalPage);
- },readingDelayMs);
+ try{
+  await startStoryPageReadCall({storyId,pageIndex});
+  setTimeout(async()=>{
+   if(readingRun!==quizSparkReadingRun||!currentUser||currentUser.uid!==readingUserId||!activeStory||activeStory.id!==storyId||activeStoryPage!==pageIndex)return;
+   await saveStoryReadingRewardAfterReading(storyId,pageIndex,readingUserId);
+  },20000);
+ }catch(error){
+  console.warn("Story reading session could not be started.",error);
+  if(message)message.textContent="Reading points could not be started. Please check your connection and reopen this page.";
+ }
 }
-async function saveStoryReadingRewardAfterReading(storyId,pageIndex,isFinalPage){
- if(!currentUser||!activeStory||activeStory.id!==storyId||activeStoryPage!==pageIndex)return;
- const rewardKey=storyId+":page:"+pageIndex;
- const completionKey=storyId+":completed";
- const ref=doc(db,"players",currentUser.uid);
+async function saveStoryReadingRewardAfterReading(storyId,pageIndex,expectedUserId){
+ if(!currentUser||currentUser.uid!==expectedUserId||!activeStory||activeStory.id!==storyId||activeStoryPage!==pageIndex)return;
  const message=document.getElementById("storyPointsMessage");
  try{
-  let pageAwarded=false,completionAwarded=false;
-  await runTransaction(db,async tx=>{
-   const snap=await tx.get(ref);
-   if(!snap.exists())throw new Error("Player profile not found.");
-   const data=snap.data();
-   const rewards=Array.isArray(data.storyReadingRewards)?data.storyReadingRewards:[];
-   const next=[...rewards];
-   if(!next.includes(rewardKey)){
-    next.push(rewardKey);pageAwarded=true;
-   }
-   if(isFinalPage&&!next.includes(completionKey)){
-    next.push(completionKey);completionAwarded=true;
-   }
-   if(pageAwarded||completionAwarded){
-    tx.update(ref,{points:(Number(data.points)||0)+(pageAwarded?2:0)+(completionAwarded?10:0),storyReadingRewards:next.slice(-5000),updatedAt:serverTimestamp()});
-   }
-  });
-  if(pageAwarded||completionAwarded){
+  const response=await completeStoryPageReadCall({storyId,pageIndex}),result=response.data||{};
+  recordReadingDay();
+  renderReadingStatistics();
+  if(result.pointsAwarded){
    await loadProfile(currentUser);
-   if(message)message.textContent="✨ You earned "+((pageAwarded?2:0)+(completionAwarded?10:0))+" reading points! Your balance is "+savedPoints+" points.";
-  }else if(message){
-   message.textContent=isFinalPage?"You've already collected the points for this page and book. Keep enjoying the story!":"You've already earned points for this page. Continue reading to earn points on new pages.";
-  }
+   if(message)message.textContent="✨ You earned "+result.pointsAwarded+" reading points! Your balance is "+savedPoints+" points.";
+  }else if(message)message.textContent="You've already earned points for this page and book. Keep enjoying the story!";
  }catch(error){
   console.warn("Story reading points could not be saved.",error);
-  if(message)message.textContent="Sign in and stay connected to earn and save reading points.";
+  if(message)message.textContent="Your reading points could not be saved. Please reopen this page and try again.";
  }
 }
 
 const QUIZSPARK_STORY_THOUGHTS_KEY="quizspark-story-thoughts-v1";
 function getStoryThoughts(){
- try{const value=JSON.parse(localStorage.getItem(QUIZSPARK_STORY_THOUGHTS_KEY)||"{}");return value&&typeof value==="object"&&!Array.isArray(value)?value:{};}catch(error){return {};}
+ try{const value=JSON.parse(accountStorage.get(QUIZSPARK_STORY_THOUGHTS_KEY)||"{}");return value&&typeof value==="object"&&!Array.isArray(value)?value:{};}catch(error){return {};}
 }
 function loadCurrentStoryThought(){
  const input=document.getElementById("storyThoughtInput"),message=document.getElementById("storyThoughtMessage"),button=document.getElementById("saveStoryThoughtBtn");
@@ -5470,7 +5522,7 @@ function saveCurrentStoryThought(){
  if(!note){if(message)message.textContent="Write a thought before saving.";return;}
  const thoughts=getStoryThoughts();thoughts[activeStory.id]=note;
  try{
-  localStorage.setItem(QUIZSPARK_STORY_THOUGHTS_KEY,JSON.stringify(thoughts));
+  accountStorage.set(QUIZSPARK_STORY_THOUGHTS_KEY,JSON.stringify(thoughts));
   if(message)message.textContent="✓ Your private story thought has been saved on this device.";
   if(button)button.textContent="Update My Thought";
  }catch(error){if(message)message.textContent="Could not save your thought. Please check available device storage.";}
@@ -5488,12 +5540,12 @@ function renderQuizSparkStoryPage(){
  document.getElementById("storyPrevBtn").disabled=activeStoryPage===0;
  document.getElementById("storyNextBtn").textContent=activeStoryPage===total-1?"Finish Book ✓":"Next Page →";
  updateStoryBookmarkButton();
- localStorage.setItem("quizspark-story-"+activeStory.id,String(activeStoryPage));
+ accountStorage.set("quizspark-story-"+activeStory.id,String(activeStoryPage));
  saveReadingHistory(activeStory.id,activeStoryPage);
  awardStoryReadingPoints(activeStory.id,activeStoryPage,activeStoryPage===total-1);
 }
-document.getElementById("storyPrevBtn").addEventListener("click",()=>{if(activeStory&&activeStoryPage>0){activeStoryPage--;renderQuizSparkStoryPage();window.scrollTo({top:0,behavior:"smooth"});}});
-document.getElementById("storyNextBtn").addEventListener("click",()=>{if(!activeStory)return;if(activeStoryPage<activeStory.pages.length-1){activeStoryPage++;renderQuizSparkStoryPage();window.scrollTo({top:0,behavior:"smooth"});}else{completeActiveStory();}});
+document.getElementById("storyPrevBtn").addEventListener("click",()=>{if(activeStory&&activeStoryPage>0){if(quizSparkSpeechActive)stopStoryReadAloud();activeStoryPage--;renderQuizSparkStoryPage();window.scrollTo({top:0,behavior:"smooth"});}});
+document.getElementById("storyNextBtn").addEventListener("click",()=>{if(!activeStory)return;if(quizSparkSpeechActive)stopStoryReadAloud();if(activeStoryPage<activeStory.pages.length-1){activeStoryPage++;renderQuizSparkStoryPage();window.scrollTo({top:0,behavior:"smooth"});}else{completeActiveStory();}});
 setupStoryFilters();
 setupStoryReadingTools();
 document.getElementById("storyReadAloudBtn")?.addEventListener("click",readStoryAloud);
@@ -5501,7 +5553,7 @@ document.getElementById("storyStopReadingBtn")?.addEventListener("click",stopSto
 document.getElementById("toggleStoryBookmark")?.addEventListener("click",toggleCurrentStoryBookmark);
 document.getElementById("saveStoryThoughtBtn")?.addEventListener("click",saveCurrentStoryThought);
 document.getElementById("clearStoryBookmarks")?.addEventListener("click",()=>{
- try{localStorage.removeItem(QUIZSPARK_STORY_BOOKMARKS_KEY);}catch(error){}
+ try{accountStorage.remove(QUIZSPARK_STORY_BOOKMARKS_KEY);}catch(error){}
  renderStoryBookmarkShelf();updateStoryBookmarkButton();
 });
 renderStoryShelf();
@@ -5511,8 +5563,22 @@ document.getElementById("interactiveStoryBack")?.addEventListener("click",closeI
 renderRecentStoryShelf();
 renderStoryBookmarkShelf();
 renderCompletedStories();
+window.addEventListener("quizspark-account-ready",()=>{
+ renderStoryShelf();
+ renderInteractiveStoryShelf();
+ renderRecentStoryShelf();
+ renderStoryBookmarkShelf();
+ renderCompletedStories();
+ renderReadingStatistics();
+});
+window.addEventListener("quizspark-account-cleared",()=>{
+ quizSparkReadingRun++;
+ ["storyShelf","interactiveStoryShelf","recentStoryShelf","storyBookmarkShelf","completedStoryShelf"].forEach(id=>document.getElementById(id)?.replaceChildren());
+ ["readingBooksStarted","readingBooksCompleted","readingPagesReached","readingLevelName","readingLevelIcon","readingLevelProgress","readingLevelNext","readingCurrentStreak","readingBestStreak","readingStreakMessage"].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent="—";});
+ const bar=document.getElementById("readingLevelProgressFill");if(bar)bar.style.width="0%";
+});
 document.getElementById("clearReadingHistory")?.addEventListener("click",()=>{
- localStorage.removeItem(QUIZSPARK_READING_HISTORY_KEY);renderRecentStoryShelf();
+ accountStorage.remove(QUIZSPARK_READING_HISTORY_KEY);renderRecentStoryShelf();
 });
 
 </script>

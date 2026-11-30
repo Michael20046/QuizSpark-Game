@@ -5,13 +5,22 @@ on:
     branches: [main]
     paths:
       - "functions/**"
+      - "index.html"
+      - "connect-client.mjs"
+      - "connect-live.mjs"
+      - "service-worker.js"
       - "firebase.json"
+      - "firestore.rules"
       - ".firebaserc"
       - ".github/workflows/backend-check.yml"
   push:
     branches: [backend-foundation]
     paths:
       - "functions/**"
+      - "index.html"
+      - "connect-client.mjs"
+      - "connect-live.mjs"
+      - "service-worker.js"
       - "firebase.json"
       - ".firebaserc"
       - ".github/workflows/backend-check.yml"
@@ -40,6 +49,19 @@ jobs:
       - name: Install backend dependencies
         working-directory: functions
         run: npm install --no-audit --no-fund
+
+      - name: Validate QuizSpark browser JavaScript module
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path("index.html").read_text(encoding="utf-8")
+          match = re.search(r'<script type="module">\s*(.*?)</script>', html, re.S)
+          if not match:
+              raise SystemExit("QuizSpark main module was not found.")
+          Path("/tmp/quizspark-main.mjs").write_text(match.group(1), encoding="utf-8")
+          PY
+          node --check /tmp/quizspark-main.mjs
 
       - name: Run backend unit tests and syntax checks
         working-directory: functions

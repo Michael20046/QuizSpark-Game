@@ -1,7 +1,8 @@
-const CACHE_NAME = "quizspark-shell-v58";
+const CACHE_NAME = "quizspark-shell-v59";
 const APP_SHELL = [
   "./",
   "./index.html",
+  "./account-storage.mjs",
   "./about.html",
   "./privacy.html",
   "./terms.html",
@@ -32,6 +33,22 @@ self.addEventListener("fetch", event => {
   if (url.origin !== self.location.origin) return;
   // Let search-engine files load directly from GitHub Pages, never from the app shell cache.
   if (url.pathname.endsWith("/sitemap.xml") || url.pathname.endsWith("/robots.txt")) return;
+
+  // JavaScript modules must not remain stale after an HTML deployment.
+  // Prefer the deployed module, with the versioned cache as an offline fallback.
+  const isScriptAsset = request.destination === "script" || /\.(?:m?js)$/.test(url.pathname);
+  if (isScriptAsset) {
+    event.respondWith(
+      fetch(request).then(response => {
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+        }
+        return response;
+      }).catch(async () => (await caches.match(request)) || Response.error())
+    );
+    return;
+  }
 
   if (request.mode === "navigate") {
     event.respondWith(

@@ -1,0 +1,101 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && request.auth.uid == "NtzGfpCFHFODJuZ5sl8GeyxK4Br2";
+    }
+
+    // Player documents contain private account and activity data.
+    // Cross-player rankings are served through authenticated callable endpoints
+    // that return only displayName and ranking values.
+    match /players/{userId} {
+      allow read: if signedIn() && (request.auth.uid == userId || isAdmin());
+      allow create: if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasAll([
+          "name", "country", "points", "gamesPlayed", "correctAnswers",
+          "lessonsCompleted", "lessonQuizzesCompleted", "createdAt"
+        ])
+        && request.resource.data.keys().hasOnly([
+          "name", "country", "points", "gamesPlayed", "correctAnswers",
+          "lessonsCompleted", "lessonQuizzesCompleted", "createdAt"
+        ])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 40
+        && request.resource.data.country is string
+        && request.resource.data.country.size() > 0
+        && request.resource.data.country.size() <= 80
+        && request.resource.data.points == 0
+        && request.resource.data.gamesPlayed == 0
+        && request.resource.data.correctAnswers == 0
+        && request.resource.data.lessonsCompleted is list
+        && request.resource.data.lessonsCompleted.size() == 0
+        && request.resource.data.lessonQuizzesCompleted is list
+        && request.resource.data.lessonQuizzesCompleted.size() == 0
+        && request.resource.data.createdAt is timestamp;
+      // All profile progress and reward changes must come from trusted Functions.
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    match /reviews/{userId} {
+      allow read: if signedIn();
+      allow create, update: if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5
+        && request.resource.data.comment is string
+        && request.resource.data.comment.size() > 0
+        && request.resource.data.comment.size() <= 500;
+      allow delete: if false;
+    }
+
+    // Connect records are written/read through trusted callable functions.
+    // The Admin SDK bypasses these client rules.
+    match /notifications/{notificationId} {
+      allow read, write: if false;
+    }
+    match /friendRequests/{requestId} {
+      allow read, write: if false;
+    }
+    match /friendships/{friendshipId} {
+      allow read, write: if false;
+    }
+    match /userBlocks/{blockId} {
+      allow read, write: if false;
+    }
+    match /connectReports/{reportId} {
+      allow read, write: if false;
+    }
+    match /directConversations/{conversationId} {
+      allow read, write: if false;
+      match /messages/{messageId} {
+        allow read, write: if false;
+      }
+    }
+    match /connectGroups/{groupId} {
+      allow read, write: if false;
+      match /members/{memberId} {
+        allow read, write: if false;
+      }
+      match /messages/{messageId} {
+        allow read, write: if false;
+      }
+    }
+
+    // Default deny for every collection not explicitly listed above.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
