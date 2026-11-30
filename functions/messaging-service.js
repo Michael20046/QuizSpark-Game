@@ -44,8 +44,12 @@ async function sendDirectMessage({ db, uid, data, now = Date.now, randomUUID = c
     const friendship = await tx.get(friendshipRef);
     const block = await tx.get(blockRef);
     const reverseBlock = await tx.get(reverseBlockRef);
+    const conversation = await tx.get(conversationRef);
     if (!friendship.exists || !friendshipMatchesPair(friendship.data(), uid, toUid)) throw new HttpsError("permission-denied", "Private messages are available only between accepted friends.");
     if (block.exists || reverseBlock.exists) throw new HttpsError("permission-denied", "Messaging is unavailable for this connection.");
+    if (conversation.exists && !friendshipMatchesPair(conversation.data(), uid, toUid)) {
+      throw new HttpsError("permission-denied", "This conversation record does not belong to this friend pair.");
+    }
     const sentAt = now();
     tx.create(messageRef, { senderUid: uid, text, createdAt: sentAt });
     tx.set(conversationRef, {
@@ -97,17 +101,28 @@ async function listDirectMessages({ db, uid, data, HttpsError }) {
     throw new HttpsError("invalid-argument", "Choose a valid friend.");
   }
   const conversationId = directConversationId(uid, otherUid);
-  const [friendship, block, reverseBlock] = await Promise.all([
+  const conversationRef = db.collection("directConversations").doc(conversationId);
+  const [friendship, block, reverseBlock, conversation] = await Promise.all([
     db.collection("friendships").doc(conversationId).get(),
     db.collection("userBlocks").doc(uid + "_" + otherUid).get(),
-    db.collection("userBlocks").doc(otherUid + "_" + uid).get()
+    db.collection("userBlocks").doc(otherUid + "_" + uid).get(),
+    conversationRef.get()
   ]);
   if (!friendship.exists || !friendshipMatchesPair(friendship.data(), uid, otherUid) || block.exists || reverseBlock.exists) {
     throw new HttpsError("permission-denied", "This conversation is unavailable.");
   }
-  const snapshot = await db.collection("directConversations").doc(conversationId)
-    .collection("messages").orderBy("createdAt", "desc").limit(50).get();
-  return { conversationId, messages: snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })).reverse() };
+  if (conversation.exists && !friendshipMatchesPair(conversation.data(), uid, otherUid)) {
+    throw new HttpsError("permission-denied", "This conversation record does not belong to this friend pair.");
+  }
+  const snapshot = await conversationRef.collection("messages").orderBy("createdAt", "desc").limit(50).get();
+  const allowedSenders = new Set([uid, otherUid]);
+  const messages = snapshot.docs.map(doc => {
+    const item = doc.data();
+    if (!allowedSenders.has(item.senderUid) || typeof item.text !== "string"
+        || !item.text.trim() || item.text.length > MAX_MESSAGE_LENGTH) return null;
+    return { id: doc.id, senderUid: item.senderUid, text: item.text, createdAt: item.createdAt || null };
+  }).filter(Boolean).reverse();
+  return { conversationId, messages };
 }
 
 async function listGroupMessages({ db, uid, data, HttpsError }) {
@@ -128,7 +143,14 @@ async function listGroupMessages({ db, uid, data, HttpsError }) {
     throw new HttpsError("permission-denied", "Join this group to view its messages.");
   }
   const snapshot = await groupRef.collection("messages").orderBy("createdAt", "desc").limit(50).get();
-  return { groupId, messages: snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })).reverse() };
+  const messages = snapshot.docs.map(doc => {
+    const item = doc.data();
+    if (typeof item.senderUid !== "string" || !SAFE_ID.test(item.senderUid)
+        || typeof item.text !== "string" || !item.text.trim()
+        || item.text.length > MAX_MESSAGE_LENGTH) return null;
+    return { id: doc.id, senderUid: item.senderUid, text: item.text, createdAt: item.createdAt || null };
+  }).filter(Boolean).reverse();
+  return { groupId, messages };
 }
 
 module.exports = { sendDirectMessage, sendGroupMessage, listDirectMessages, listGroupMessages, directConversationId };
