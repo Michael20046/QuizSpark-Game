@@ -149,3 +149,48 @@ test("message history validates conversation ownership and returns only safe mes
     await deleteApp(app);
   }
 });
+
+
+test("group history preserves valid removed-member messages but rejects invalid sender memberships", async () => {
+  assert.ok(process.env.FIRESTORE_EMULATOR_HOST, "Firestore emulator must be running");
+  const app = initializeApp({ projectId: process.env.GCLOUD_PROJECT || "demo-quizspark" }, "messaging-removed-sender-test");
+  const db = getFirestore(app);
+  const groupId = "62345678-1234-4234-8234-123456789abc";
+  const groupRef = db.collection("connectGroups").doc(groupId);
+  const viewer = "removed-history-viewer";
+  const formerMember = "removed-history-former";
+  const badRole = "removed-history-bad-role";
+  const badStatus = "removed-history-bad-status";
+  const error = code => e => e.code === code;
+  try {
+    await groupRef.set({ status: "active", memberCount: 2 });
+    await Promise.all([
+      groupRef.collection("members").doc(viewer).set({ uid: viewer, role: "owner", status: "active" }),
+      groupRef.collection("members").doc(formerMember).set({ uid: formerMember, role: "member", status: "removed" }),
+      groupRef.collection("members").doc(badRole).set({ uid: badRole, role: "superadmin", status: "removed" }),
+      groupRef.collection("members").doc(badStatus).set({ uid: badStatus, role: "member", status: "banned" })
+    ]);
+    await Promise.all([
+      groupRef.collection("messages").doc("active-message").set({ senderUid: viewer, text: "Current member", createdAt: new Date(1000) }),
+      groupRef.collection("messages").doc("former-message").set({ senderUid: formerMember, text: "Message from before removal", createdAt: new Date(2000) }),
+      groupRef.collection("messages").doc("bad-role-message").set({ senderUid: badRole, text: "Invalid role", createdAt: new Date(3000) }),
+      groupRef.collection("messages").doc("bad-status-message").set({ senderUid: badStatus, text: "Invalid status", createdAt: new Date(4000) }),
+      groupRef.collection("messages").doc("unknown-message").set({ senderUid: "no-membership", text: "Unknown sender", createdAt: new Date(5000) })
+    ]);
+    const result = await listGroupMessages({ db, uid: viewer, data: { groupId }, HttpsError: TestHttpsError });
+    assert.deepEqual(result.messages.map(message => message.id), ["active-message", "former-message"]);
+    assert.equal(result.messages[1].text, "Message from before removal");
+    await groupRef.collection("members").doc(viewer).update({ status: "removed" });
+    await assert.rejects(
+      listGroupMessages({ db, uid: viewer, data: { groupId }, HttpsError: TestHttpsError }),
+      error("permission-denied")
+    );
+  } finally {
+    await Promise.all([
+      ...[viewer, formerMember, badRole, badStatus].map(uid => groupRef.collection("members").doc(uid).delete().catch(() => {})),
+      ...["active-message", "former-message", "bad-role-message", "bad-status-message", "unknown-message"].map(id => groupRef.collection("messages").doc(id).delete().catch(() => {})),
+      groupRef.delete().catch(() => {})
+    ]);
+    await deleteApp(app);
+  }
+});
