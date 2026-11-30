@@ -79,7 +79,9 @@ async function sendGroupMessage({ db, uid, data, now = Date.now, randomUUID = cr
     if (!group.exists || group.data().status !== "active") {
       throw new HttpsError("not-found", "This group is unavailable.");
     }
-    if (!member.exists || member.data().status !== "active") {
+    const memberData = member.exists ? member.data() : null;
+    if (!memberData || memberData.uid !== uid || memberData.status !== "active"
+        || !["owner", "moderator", "member"].includes(memberData.role)) {
       throw new HttpsError("permission-denied", "Join this group before sending messages.");
     }
     const sentAt = now();
@@ -139,7 +141,9 @@ async function listGroupMessages({ db, uid, data, HttpsError }) {
   if (!group.exists || group.data().status !== "active") {
     throw new HttpsError("not-found", "This group is unavailable.");
   }
-  if (!member.exists || member.data().status !== "active") {
+  const viewerMembership = member.exists ? member.data() : null;
+  if (!viewerMembership || viewerMembership.uid !== uid || viewerMembership.status !== "active"
+      || !["owner", "moderator", "member"].includes(viewerMembership.role)) {
     throw new HttpsError("permission-denied", "Join this group to view its messages.");
   }
   const snapshot = await groupRef.collection("messages").orderBy("createdAt", "desc").limit(50).get();
@@ -152,6 +156,10 @@ async function listGroupMessages({ db, uid, data, HttpsError }) {
     // attributed to an account that has no membership record in this group.
     const senderMembership = await groupRef.collection("members").doc(item.senderUid).get();
     if (!senderMembership.exists) return null;
+    const senderMemberData = senderMembership.data();
+    if (senderMemberData.uid !== item.senderUid
+        || !["owner", "moderator", "member"].includes(senderMemberData.role)
+        || !["active", "removed"].includes(senderMemberData.status)) return null;
     return { id: doc.id, senderUid: item.senderUid, text: item.text, createdAt: item.createdAt || null };
   }));
   return { groupId, messages: messages.filter(Boolean).reverse() };
