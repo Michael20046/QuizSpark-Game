@@ -143,14 +143,18 @@ async function listGroupMessages({ db, uid, data, HttpsError }) {
     throw new HttpsError("permission-denied", "Join this group to view its messages.");
   }
   const snapshot = await groupRef.collection("messages").orderBy("createdAt", "desc").limit(50).get();
-  const messages = snapshot.docs.map(doc => {
+  const messages = await Promise.all(snapshot.docs.map(async doc => {
     const item = doc.data();
     if (typeof item.senderUid !== "string" || !SAFE_ID.test(item.senderUid)
         || typeof item.text !== "string" || !item.text.trim()
         || item.text.length > MAX_MESSAGE_LENGTH) return null;
+    // Keep historical messages from removed members, but never expose a message
+    // attributed to an account that has no membership record in this group.
+    const senderMembership = await groupRef.collection("members").doc(item.senderUid).get();
+    if (!senderMembership.exists) return null;
     return { id: doc.id, senderUid: item.senderUid, text: item.text, createdAt: item.createdAt || null };
-  }).filter(Boolean).reverse();
-  return { groupId, messages };
+  }));
+  return { groupId, messages: messages.filter(Boolean).reverse() };
 }
 
 module.exports = { sendDirectMessage, sendGroupMessage, listDirectMessages, listGroupMessages, directConversationId };
