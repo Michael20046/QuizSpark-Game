@@ -262,15 +262,20 @@ async function removeConnectGroupMember({ db, uid, data, now = Date.now, HttpsEr
     const target = await tx.get(targetRef);
     if (!group.exists || group.data().status !== "active") throw new HttpsError("not-found", "This group is unavailable.");
     const groupOwnerUid = group.data().ownerUid;
-    const actorRole = owner.exists ? owner.data().role : null;
-    if (!owner.exists || owner.data().status !== "active"
+    const actorData = owner.exists ? owner.data() : null;
+    const actorRole = actorData ? actorData.role : null;
+    if (!actorData || actorData.uid !== uid || actorData.status !== "active"
         || !["owner", "moderator"].includes(actorRole)
         || (actorRole === "owner" && groupOwnerUid !== uid)
         || (actorRole === "moderator" && groupOwnerUid === uid)) {
       throw new HttpsError("permission-denied", "Only the recorded group owner or an active moderator can remove members.");
     }
     if (!target.exists || target.data().status !== "active") throw new HttpsError("not-found", "That active group member was not found.");
-    if (targetUid === groupOwnerUid || target.data().role === "owner") {
+    const targetData = target.data();
+    if (targetData.uid !== targetUid || !["owner", "moderator", "member"].includes(targetData.role)) {
+      throw new HttpsError("failed-precondition", "This member record is invalid and cannot be moderated.");
+    }
+    if (targetUid === groupOwnerUid || targetData.role === "owner") {
       throw new HttpsError("failed-precondition", "The group owner cannot be removed.");
     }
     if (actorRole === "moderator" && target.data().role === "moderator") {
