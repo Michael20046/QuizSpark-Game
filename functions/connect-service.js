@@ -230,15 +230,21 @@ async function reportConnectMember({ db, uid, data, now = Date.now, randomUUID =
   requireUid(uid, HttpsError);
   const targetUid = data && data.targetUid;
   const category = data && data.category;
-  const details = typeof (data && data.details) === "string" ? data.details.trim() : "";
+  const rawDetails = data && data.details;
+  const details = typeof rawDetails === "string" ? rawDetails.trim() : "";
   const allowed = ["harassment", "spam", "inappropriate-content", "impersonation", "other"];
   if (typeof targetUid !== "string" || !SAFE_ID.test(targetUid) || targetUid === uid
-      || !allowed.includes(category) || details.length > 500) {
+      || !allowed.includes(category)
+      || (rawDetails !== undefined && rawDetails !== null && typeof rawDetails !== "string")
+      || details.length > 500) {
     throw new HttpsError("invalid-argument", "A valid member, report category, and details up to 500 characters are required.");
   }
   const target = await db.collection("players").doc(targetUid).get();
   if (!target.exists) throw new HttpsError("not-found", "That member could not be found.");
   const reportId = randomUUID();
+  if (typeof reportId !== "string" || !/^[A-Za-z0-9_-]{1,128}$/.test(reportId)) {
+    throw new HttpsError("internal", "A report could not be created safely. Please try again.");
+  }
   await db.collection("connectReports").doc(reportId).create({
     reporterUid: uid, targetUid, category, details, status: "open", createdAt: now()
   });
