@@ -166,7 +166,12 @@ async function joinConnectGroup({ db, uid, data, now = Date.now, HttpsError }) {
     }
     const isRecordedOwner = typeof group.data().ownerUid === "string" && group.data().ownerUid === uid;
     if (member.exists && member.data().status === "active") {
-      if (isRecordedOwner && member.data().role !== "owner") {
+      const memberData = member.data();
+      if (memberData.uid !== uid
+          || !["owner", "moderator", "member"].includes(memberData.role)) {
+        throw new HttpsError("failed-precondition", "Your group membership record is invalid and cannot be used.");
+      }
+      if (isRecordedOwner && memberData.role !== "owner") {
         tx.update(memberRef, { role: "owner" });
         return { success: true, status: "owner-restored" };
       }
