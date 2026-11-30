@@ -318,7 +318,10 @@ async function listPublicConnectGroups({ db, uid, data, HttpsError }) {
       description: group.description || "",
       ownerUid: group.ownerUid,
       memberCount: Number(group.memberCount) || 0,
-      isMember: membership.exists && membership.data().status === "active",
+      isMember: membership.exists
+        && membership.data().uid === uid
+        && membership.data().status === "active"
+        && ["owner", "moderator", "member"].includes(membership.data().role),
       createdAt: group.createdAt || null
     };
   }));
