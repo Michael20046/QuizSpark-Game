@@ -36,7 +36,7 @@ self.addEventListener("fetch", event => {
 
   // JavaScript modules must not remain stale after an HTML deployment.
   // Prefer the deployed module, with the versioned cache as an offline fallback.
-  const isScriptAsset = request.destination === "script" || /\\.(?:m?js)$/.test(url.pathname);
+  const isScriptAsset = request.destination === "script" || /\.(?:m?js)$/.test(url.pathname);
   if (isScriptAsset) {
     event.respondWith(
       fetch(request).then(response => {
