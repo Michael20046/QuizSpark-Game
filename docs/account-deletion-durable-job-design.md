@@ -2,21 +2,16 @@
 
 Status: design specification only. This document does not change callable behavior, production data, Firestore rules, billing, or deployed services.
 
-## Current implementation risk
+## Current implementation boundary
 
-The current `deleteMyAccount` callable runs cleanup synchronously in one request. The helper deletes matching documents in pages of 400, removes non-owner group memberships, deletes the player and review documents, and then deletes the Firebase Authentication user.
+The branch contains a synchronous, testable `deleteAccountRecords` helper. It removes account-owned quiz attempts and reward-ledger entries, friend requests, friendships, directional blocks and notifications; removes the account's memberships from groups owned by others; updates those group member counts; deletes the player's profile and review; and finally deletes the Firebase Authentication user. It processes matching query results in batches of up to 400 and has unit/emulator coverage for ownership isolation, group-owner blocking, large result sets and retry after Auth deletion failure.
 
-This is a useful testable foundation, but it is not yet a durable deletion workflow:
-- A callable request can time out or be interrupted during a large account cleanup.
-- A failure after some batches have committed leaves a partially cleaned account.
-- The helper has no persistent job record, cursor/checkpoint, worker lease, or operator-visible failure state.
-- Auth deletion occurs at the end of the current request; a retry depends on the user still being able to authenticate.
-- Message retention, report retention, group ownership, and some external/local data sources remain policy-dependent or unaudited.
+**The exported `deleteMyAccount` callable deliberately fails closed and does not invoke this helper.** The helper is not a complete erasure implementation: it does not process direct conversations or nested messages, group messages or abuse reports. It has no durable job record, worker lease, persisted checkpoint or resumable background worker. Account deletion is therefore not currently available and must not be described as complete.
 
 ## Required design before production
 
 ### 1. Request and reauthentication
-- Require a signed-in user and recent reauthentication (current policy: 300 seconds).
+- Require a signed-in user and recent reauthentication (the current policy module uses a 300-second freshness window; enforce it in the callable before accepting a request).
 - Create one deletion job per UID using a deterministic job key or transactionally enforced uniqueness.
 - Record only the minimum metadata: UID, state, requestedAt, updatedAt, current phase, counters, attempt count, lease expiry, and a sanitized last error code.
 - Do not store passwords, ID tokens, raw report text, message bodies, or unnecessary profile data in the job.
@@ -58,7 +53,7 @@ Do not implement message or report processing until the owner approves:
 ### 6. Local and external data
 A server-side job cannot erase browser localStorage on every device. The product must explain that device-local data may need to be cleared on each device and should clear only account-scoped keys on the current device after a confirmed deletion response. Preserve shared-device data and general reader preferences unless the user explicitly chooses to clear them.
 
-Before claiming complete erasure, separately inventory Firebase Storage, Analytics, crash/error reporting, support systems, exports, backups and any other processors. Define their deletion/retention behavior.
+Before claiming complete erasure, separately inventory Firebase Storage, Analytics, crash/error reporting, support systems, exports, backups and any other processors. The current source audit is not proof of provider-side retention settings or all deployed data stores.
 
 ## Required verification
 
@@ -71,4 +66,4 @@ Before claiming complete erasure, separately inventory Firebase Storage, Analyti
 
 ## Release gate
 
-The current synchronous helper is not sufficient to advertise guaranteed account deletion for arbitrary account sizes. Do not deploy or publish the account-deletion flow until the durable worker, approved retention decisions, complete data inventory, client-facing deletion entry point, security rules, and end-to-end tests are in place. This document is a design checkpoint, not a production readiness approval.
+The synchronous helper is a tested partial-cleanup foundation, not a production deletion workflow. Do not deploy or publish the account-deletion flow until the durable worker, approved retention decisions, complete data inventory, client-facing deletion entry point, security rules, and end-to-end tests are in place. This document is a design checkpoint, not a production readiness approval.
