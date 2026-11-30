@@ -121,6 +121,9 @@ test("message history validates conversation ownership and returns only safe mes
     await groupRef.collection("messages").doc("group-malformed").set({
       senderUid: "", text: "Malformed sender", createdAt: new Date(4000)
     });
+    await groupRef.collection("messages").doc("group-unknown-sender").set({
+      senderUid: mallory, text: "No membership record exists", createdAt: new Date(5000)
+    });
     const groupHistory = await listGroupMessages({ db, uid: alice, data: { groupId }, HttpsError: TestHttpsError });
     assert.equal(groupHistory.messages.length, 1);
     assert.deepEqual(Object.keys(groupHistory.messages[0]).sort(), ["createdAt", "id", "senderUid", "text"]);
@@ -130,7 +133,7 @@ test("message history validates conversation ownership and returns only safe mes
       conversationRef.delete().catch(() => {}),
       friendshipRef.delete().catch(() => {}),
       groupRef.collection("members").doc(alice).delete().catch(() => {}),
-      ...["group-valid", "group-malformed"].map(id => groupRef.collection("messages").doc(id).delete().catch(() => {})),
+      ...["group-valid", "group-malformed", "group-unknown-sender"].map(id => groupRef.collection("messages").doc(id).delete().catch(() => {})),
       groupRef.delete().catch(() => {})
     ]);
     await deleteApp(app);
