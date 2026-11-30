@@ -127,6 +127,12 @@ test("Connect listing callables return only relevant public groups, friends, and
     assert.equal(groups.groups.length, 1);
     assert.equal(groups.groups[0].name, "Study Circle");
     assert.equal(groups.groups[0].isMember, false);
+    await db.collection("connectGroups").doc(groupId).collection("members").doc(alice).set({
+      uid: "forged-alice", role: "member", status: "active"
+    });
+    const malformedMembershipListing = await listPublicConnectGroups({ db, uid: alice, data: { limit: 10 }, HttpsError });
+    assert.equal(malformedMembershipListing.groups[0].isMember, false);
+    await db.collection("connectGroups").doc(groupId).collection("members").doc(alice).delete();
 
     const friends = await listConnectFriends({ db, uid: alice, HttpsError });
     assert.deepEqual(friends.friends.map(friend => friend.uid), [bob]);
