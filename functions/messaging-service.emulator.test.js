@@ -24,8 +24,15 @@ test("Connect messaging requires accepted friendship or active group membership"
     const history = await listDirectMessages({ db, uid: bob, data: { otherUid: alice }, HttpsError: TestHttpsError });
     assert.equal(history.messages.length, 1);
     await assert.rejects(listDirectMessages({ db, uid: stranger, data: { otherUid: alice }, HttpsError: TestHttpsError }), error("permission-denied"));
-    await db.collection("userBlocks").doc(bob + "_" + alice).set({ blockerUid: bob, blockedUid: alice });
+    const blockRef = db.collection("userBlocks").doc(bob + "_" + alice);
+    await blockRef.set({ blockerUid: bob, blockedUid: alice });
     await assert.rejects(sendDirectMessage({ db, uid: alice, data: { toUid: bob, text: "Again" }, HttpsError: TestHttpsError }), error("permission-denied"));
+    await assert.rejects(listDirectMessages({ db, uid: alice, data: { otherUid: bob }, HttpsError: TestHttpsError }), error("permission-denied"));
+    await assert.rejects(listDirectMessages({ db, uid: bob, data: { otherUid: alice }, HttpsError: TestHttpsError }), error("permission-denied"));
+    assert.equal((await db.collection("directConversations").doc(friendshipId).collection("messages").get()).size, 1);
+    await blockRef.delete();
+    const historyAfterUnblock = await listDirectMessages({ db, uid: alice, data: { otherUid: bob }, HttpsError: TestHttpsError });
+    assert.equal(historyAfterUnblock.messages.length, 1);
     const group = db.collection("connectGroups").doc(groupId);
     await group.set({ status: "active", visibility: "public", memberCount: 1 });
     await group.collection("members").doc(alice).set({ uid: alice, role: "owner", status: "active" });
