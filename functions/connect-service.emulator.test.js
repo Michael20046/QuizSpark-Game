@@ -62,6 +62,22 @@ test("Connect friend requests and group membership use authenticated, idempotent
     const report = await reportConnectMember({ db, uid: alice, data: { targetUid: bob, category: "spam", details: "Repeated unwanted links" }, now: () => now, randomUUID: () => "report-emulator-001", HttpsError: TestHttpsError });
     assert.equal(report.status, "open");
     assert.equal((await db.collection("connectReports").doc("report-emulator-001").get()).data().targetUid, bob);
+    await assert.rejects(
+      reportConnectMember({ db, uid: alice, data: { targetUid: alice, category: "spam" }, HttpsError: TestHttpsError }),
+      error("invalid-argument")
+    );
+    await assert.rejects(
+      reportConnectMember({ db, uid: alice, data: { targetUid: bob, category: "spam", details: 42 }, HttpsError: TestHttpsError }),
+      error("invalid-argument")
+    );
+    await assert.rejects(
+      reportConnectMember({ db, uid: alice, data: { targetUid: bob, category: "spam", details: "x".repeat(501) }, HttpsError: TestHttpsError }),
+      error("invalid-argument")
+    );
+    await assert.rejects(
+      reportConnectMember({ db, uid: alice, data: { targetUid: "missing-report-target", category: "spam" }, HttpsError: TestHttpsError }),
+      error("not-found")
+    );
     await assert.deepEqual(await removeConnectGroupMember({ db, uid: alice, data: { groupId, targetUid: bob }, now: () => now, HttpsError: TestHttpsError }), { success: true, status: "removed" });
     assert.equal((await group.collection("members").doc(bob).get()).data().status, "removed");
     assert.equal((await group.get()).data().memberCount, 2);
