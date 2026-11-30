@@ -115,6 +115,7 @@ test("message history validates conversation ownership and returns only safe mes
 
     await groupRef.set({ status: "active", memberCount: 1 });
     await groupRef.collection("members").doc(alice).set({ uid: alice, role: "owner", status: "active" });
+    await groupRef.collection("members").doc(mallory).set({ uid: "someone-else", role: "member", status: "removed" });
     await groupRef.collection("messages").doc("group-valid").set({
       senderUid: alice, text: "Group message", createdAt: new Date(3000), privateExtra: "must not be returned"
     });
@@ -122,18 +123,27 @@ test("message history validates conversation ownership and returns only safe mes
       senderUid: "", text: "Malformed sender", createdAt: new Date(4000)
     });
     await groupRef.collection("messages").doc("group-unknown-sender").set({
-      senderUid: mallory, text: "No membership record exists", createdAt: new Date(5000)
+      senderUid: "unknown-sender", text: "No membership record exists", createdAt: new Date(5000)
+    });
+    await groupRef.collection("messages").doc("group-mismatched-membership").set({
+      senderUid: mallory, text: "Membership UID does not match document ID", createdAt: new Date(6000)
     });
     const groupHistory = await listGroupMessages({ db, uid: alice, data: { groupId }, HttpsError: TestHttpsError });
     assert.equal(groupHistory.messages.length, 1);
     assert.deepEqual(Object.keys(groupHistory.messages[0]).sort(), ["createdAt", "id", "senderUid", "text"]);
+    await groupRef.collection("members").doc(alice).update({ uid: "forged-viewer" });
+    await assert.rejects(
+      listGroupMessages({ db, uid: alice, data: { groupId }, HttpsError: TestHttpsError }),
+      error("permission-denied")
+    );
   } finally {
     await Promise.all([
       ...["valid", "spoofed"].map(id => conversationRef.collection("messages").doc(id).delete().catch(() => {})),
       conversationRef.delete().catch(() => {}),
       friendshipRef.delete().catch(() => {}),
       groupRef.collection("members").doc(alice).delete().catch(() => {}),
-      ...["group-valid", "group-malformed", "group-unknown-sender"].map(id => groupRef.collection("messages").doc(id).delete().catch(() => {})),
+      groupRef.collection("members").doc(mallory).delete().catch(() => {}),
+      ...["group-valid", "group-malformed", "group-unknown-sender", "group-mismatched-membership"].map(id => groupRef.collection("messages").doc(id).delete().catch(() => {})),
       groupRef.delete().catch(() => {})
     ]);
     await deleteApp(app);
