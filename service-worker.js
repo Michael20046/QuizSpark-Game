@@ -32,6 +32,9 @@ self.addEventListener("fetch", event => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  // The Admin app has its own service worker and must bypass the public app shell.
+  const adminPath = new URL("./admin/", self.registration.scope).pathname;
+  if (url.pathname.startsWith(adminPath)) return;
   // Let search-engine files load directly from GitHub Pages, never from the app shell cache.
   if (url.pathname.endsWith("/sitemap.xml") || url.pathname.endsWith("/robots.txt")) return;
 
