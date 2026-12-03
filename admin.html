@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101632">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="QuizSpark Admin">
+<link rel="apple-touch-icon" href="./quizspark-logo.png">
+<link rel="manifest" href="./admin-manifest.webmanifest">
 <title>QuizSpark Admin Dashboard</title>
 <style>
 :root{color-scheme:dark;--bg:#101632;--panel:#192344;--line:#39466e;--gold:#F4C95D;--muted:#B8C2DE;--purple:#7047EB}
@@ -26,7 +31,7 @@ small{color:var(--muted)}@media(max-width:480px){main{padding:10px}header{paddin
 </style>
 </head>
 <body>
-<header><h1>⚡ QuizSpark Admin</h1><div><span id="adminEmail"></span><button id="signOutBtn" class="secondary hidden">Sign out</button></div></header>
+<header><h1>⚡ QuizSpark Admin</h1><div><button id="installAppBtn" class="secondary" type="button">Install Admin App</button><span id="adminEmail"></span><button id="signOutBtn" class="secondary hidden">Sign out</button></div></header>
 <main>
 <section id="login" class="card">
 <h2>Administrator sign in</h2>
@@ -139,6 +144,39 @@ onAuthStateChanged(auth,async user=>{
  if(user.uid!==ADMIN_UID){await signOut(auth);showMessage("loginMessage","This account is not authorized as the QuizSpark administrator.","error");return;}
  $("login").classList.add("hidden");$("dashboard").style.display="block";$("signOutBtn").classList.remove("hidden");$("adminEmail").textContent=user.email||"Admin";await loadDashboard();
 });
+</script>
+<script>
+(() => {
+  const installButton = document.getElementById("installAppBtn");
+  let installPrompt = null;
+  window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    installPrompt = event;
+    installButton.textContent = "Install Admin App";
+  });
+  installButton.addEventListener("click", async () => {
+    if (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone) {
+      alert("QuizSpark Admin is already installed on this device.");
+      return;
+    }
+    if (!installPrompt) {
+      alert("To install: open this page in Chrome, tap the three-dot menu, then choose Install app or Add to Home screen.");
+      return;
+    }
+    installPrompt.prompt();
+    await installPrompt.userChoice;
+    installPrompt = null;
+  });
+  window.addEventListener("appinstalled", () => {
+    installButton.textContent = "Admin App Installed";
+    installButton.disabled = true;
+  });
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./service-worker.js").catch(error => console.warn("Admin app offline setup:", error));
+    });
+  }
+})();
 </script>
 </body>
 </html>
