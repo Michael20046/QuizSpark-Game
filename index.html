@@ -1366,6 +1366,7 @@ let dailyChallengeDates=[]; // quizspark-daily-challenge-v1
 let lessonsDone=[],lessonQuizzesDone=[];
 let selectedCategory="General Knowledge";
 let quizQuestions=[],questionIndex=0,score=0;
+let customQuizBank=[];
 let answered=false,gameRunning=false,saving=false;
 let quizMode="standard",tournamentDate=null;
 let currentLessonId=null,disabledAnswers=[];
@@ -3106,6 +3107,8 @@ onAuthStateChanged(auth,async user=>{
   if(auth.currentUser?.uid!==user.uid)return;
   await loadProfile(user);
   if(auth.currentUser?.uid!==user.uid)return;
+  await loadCustomQuizBank();
+  if(auth.currentUser?.uid!==user.uid)return;
   showPage("home");
   refreshStartButton();
   await loadReviews();
@@ -3760,6 +3763,20 @@ $("difficulty")?.addEventListener("change",()=>{
  }
 });
 
+/* LOAD ADMIN-MANAGED QUESTIONS FROM FIRESTORE */
+async function loadCustomQuizBank(){
+ try{
+  const snapshot=await getDocs(collection(db,"quizQuestions"));
+  customQuizBank=snapshot.docs.map(item=>item.data()).filter(q=>
+   q.active!==false&&typeof q.question==="string"&&typeof q.correctAnswer==="string"&&
+   Array.isArray(q.wrongAnswers)&&q.wrongAnswers.length===3
+  );
+ }catch(error){
+  customQuizBank=[];
+  console.warn("QuizSpark custom questions could not be loaded; using built-in questions.",error);
+ }
+}
+
 /* CREATE QUESTIONS */
 function makeQuiz(){
  let source=[...(bank[selectedCategory]||bank["General Knowledge"])];
@@ -3775,6 +3792,8 @@ function makeQuiz(){
   }
  }
  if(difficulty==="Beginner")source=source.slice(0,Math.min(10,source.length));
+ customQuizBank.filter(q=>q.category===selectedCategory&&(q.difficulty==="All"||q.difficulty===difficulty))
+  .forEach(q=>source.push([q.question,q.correctAnswer,q.wrongAnswers]));
  return shuffle(source).slice(0,Math.min(Number($("questionCount").value),source.length)).map(([q,correct,wrong])=>{
   const options=shuffle([correct,...wrong]);return {q,a:options,correct:options.indexOf(correct)};
  });
