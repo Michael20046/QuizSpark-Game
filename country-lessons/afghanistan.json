@@ -1,0 +1,270 @@
+{
+  "countryCode": "AFG",
+  "countryName": "Afghanistan",
+  "editionNote": "Foundational lessons. Population and political descriptions are date-sensitive; check the linked primary sources before publication or use in decisions.",
+  "chapters": [
+    {
+      "id": "c1",
+      "title": "Country overview",
+      "section": "Country foundations",
+      "readingTimeMinutes": 8,
+      "lesson": [
+        "Afghanistan is a landlocked country in the heart of Asia, at a meeting point between South Asia, Central Asia and the wider region to its west. Its position has connected communities, trade routes, languages and empires for many centuries. The country has no coastline, so international trade depends on land routes and access to ports in neighbouring countries.",
+        "Kabul is the capital and the country's largest urban centre. Afghanistan covers about 652,000 square kilometres. Its landscape is varied: high mountain ranges, deep valleys, broad northern plains and dry areas in the southwest. The Hindu Kush is one of the defining features of the country's physical geography.",
+        "Afghanistan is home to many communities and languages. Dari and Pashto are the two official languages under the 2004 constitution; Uzbeki, Turkmeni, Balochi, Pashai, Nuristani and other languages are also spoken. Language use differs by region and community, and many people are multilingual.",
+        "Afghanistan's modern history includes the formation of a state under Ahmad Shah Durrani in 1747, independence from British influence in 1919, decades of political change and conflict, the establishment of a republic in 2004, and the Taliban's return to power in August 2021. The current authorities' status and policies should be described carefully and dated; international recognition is a separate diplomatic question.",
+        "The economy depends on agriculture, trade, services, mining and household livelihoods. Conflict, drought, earthquakes, poverty, restrictions on women's education and work, and uncertainty over international assistance have all affected development. National averages can hide large differences between provinces, cities and rural communities.",
+        "A good country profile does not reduce Afghanistan to war or headlines. It also studies its poetry, architecture, crafts, food, music, scholarship, family life, landscapes, languages and the experiences of people living in the country and in its global diaspora."
+      ],
+      "keyIdeas": [
+        "Capital: Kabul.",
+        "Region: South-Central Asia; often classified within Southern Asia in international statistics.",
+        "Land area: approximately 652,000 square kilometres.",
+        "Geographic character: landlocked, mountainous, with northern and southwestern plains.",
+        "Languages: Dari and Pashto are official languages under the 2004 constitution; several other languages are widely used in particular communities.",
+        "Currency: Afghani (AFN)."
+      ],
+      "thinkAbout": [
+        "How can a country's location influence its history and trade?",
+        "Why is it important to describe the diversity within a country rather than treating everyone as the same?",
+        "Which facts in a country profile need a date because they can change?"
+      ],
+      "glossary": [
+        {"term":"Landlocked","meaning":"A country that has no direct coastline on an ocean or sea."},
+        {"term":"Diaspora","meaning":"People from a country or community who live in other parts of the world."},
+        {"term":"Multilingual","meaning":"Able to use or communicate in more than one language."}
+      ],
+      "sources": [
+        {"name":"United Nations Statistics Division, World Statistics Pocketbook 2025 — Afghanistan","url":"https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf"},
+        {"name":"World Bank, Afghanistan geography, demographics and economy","url":"https://documents1.worldbank.org/curated/en/099151502022339685/pdf/P1722860cde58709908c5909993c5ecb1f1.pdf"},
+        {"name":"CIA World Factbook archive — Afghanistan (2025 edition)","url":"https://www.thefactbook.org/afghanistan"}
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "National name and identity",
+      "section": "Country foundations",
+      "readingTimeMinutes": 7,
+      "lesson": [
+        "The name Afghanistan is commonly understood as meaning the land of the Afghans. The word Afghan has historically been used in different ways and its meaning has changed across periods and languages. Today, Afghanistan is the country's internationally used English name.",
+        "The 2004 Constitution used the official name Islamic Republic of Afghanistan. Since the Taliban takeover in August 2021, the authorities have used the name Islamic Emirate of Afghanistan. Governments and international organisations may use different formulations depending on diplomatic recognition and the purpose of a document. Educational writing should identify which name is being discussed and the date of the source.",
+        "Afghan national identity includes many ethnic, linguistic, regional and cultural identities. Pashtun, Tajik, Hazara, Uzbek, Turkmen, Aimaq, Baloch, Nuristani and other communities are part of the country's social history. These labels do not describe every person's language, beliefs or personal identity, and estimates of group sizes can be uncertain.",
+        "Dari and Pashto have important roles in public life, literature and communication, while many people also speak local or community languages. Persian-language literary traditions, Pashto poetry, oral storytelling, music, crafts and shared historical places all contribute to cultural life.",
+        "National identity can be expressed through citizenship, shared history, local belonging, language, family memory, sport, art and experiences of migration. Afghans living abroad maintain cultural, business, educational and family connections with communities inside the country."
+      ],
+      "keyIdeas": [
+        "The internationally used English country name is Afghanistan.",
+        "The 2004 constitutional name was Islamic Republic of Afghanistan.",
+        "The Taliban authorities have used Islamic Emirate of Afghanistan since taking power in 2021; this wording should be attributed and dated.",
+        "Afghan society is ethnically and linguistically diverse."
+      ],
+      "thinkAbout": [
+        "Why can a country's official name change over time?",
+        "How can people share a national identity while belonging to different ethnic or language communities?",
+        "Why should writers explain whose terminology they are using?"
+      ],
+      "glossary": [
+        {"term":"Constitution","meaning":"A country's fundamental legal framework describing institutions, powers and rights."},
+        {"term":"National identity","meaning":"A sense of belonging connected to a country and its people, history or civic life."},
+        {"term":"Ethnic identity","meaning":"A form of identity connected to shared ancestry, culture, history or community."}
+      ],
+      "sources": [
+        {"name":"Constitution of Afghanistan (2004), English translation","url":"https://www.constituteproject.org/constitution/Afghanistan_2004"},
+        {"name":"CIA World Factbook archive — Afghanistan (2025 edition)","url":"https://www.thefactbook.org/afghanistan"}
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Flag, emblem and national symbols",
+      "section": "Country foundations",
+      "readingTimeMinutes": 6,
+      "lesson": [
+        "Afghanistan's flag has changed several times as governments and political movements have changed. For that reason, a flag image should always be labelled with the period or authority it represents rather than presented as timeless.",
+        "The black, red and green vertical tricolour was used by the Islamic Republic of Afghanistan from 2004 until the Taliban takeover in August 2021. Its central emblem included a mosque and other national imagery. The Taliban authorities use a white flag bearing a black inscription. The two designs communicate different political histories and claims of authority.",
+        "National emblems, seals, anthems and official ceremonies are forms of state symbolism. They can change after revolutions, constitutional changes or changes of government. A careful lesson distinguishes symbols used by a former constitutional state from those used by the current de facto authorities.",
+        "Afghanistan's cultural identity is also represented through objects and traditions that are not official state symbols: regional clothing, carpets, calligraphy, poetry, architecture, musical traditions, and foods shared across families and communities."
+      ],
+      "keyIdeas": [
+        "The former republic used a black-red-green vertical tricolour with a central emblem.",
+        "The Taliban authorities use a white flag with a black inscription.",
+        "Flag descriptions should always state the relevant time period and political context."
+      ],
+      "thinkAbout": [
+        "Why do flags sometimes change after a change of government?",
+        "What is the difference between a national symbol and a cultural tradition?",
+        "How can a textbook explain contested symbols in a neutral way?"
+      ],
+      "glossary": [
+        {"term":"Emblem","meaning":"A visual design used to represent a country, organisation or institution."},
+        {"term":"De facto","meaning":"Existing in practice, whether or not it has full legal or international recognition."},
+        {"term":"Tricolour","meaning":"A flag made up of three colours, often arranged in bands."}
+      ],
+      "sources": [
+        {"name":"Encyclopaedia Britannica — Afghanistan","url":"https://www.britannica.com/place/Afghanistan"},
+        {"name":"CIA World Factbook archive — Afghanistan (2025 edition)","url":"https://www.thefactbook.org/afghanistan"}
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Capital city and major cities",
+      "section": "Country foundations",
+      "readingTimeMinutes": 7,
+      "lesson": [
+        "Kabul is Afghanistan's capital and its largest city. It lies in a high valley in the east of the country, surrounded by mountains. Its location has made it an important centre for government, education, commerce, transport and cultural life.",
+        "Other important urban centres include Herat in the west, Kandahar in the south, Mazar-i-Sharif in the north, Jalalabad in the east and Kunduz in the northeast. Each has its own regional history, economic connections and cultural character. Their importance is not limited to population size.",
+        "Herat has long been associated with regional trade, scholarship, architecture and Persianate arts. Kandahar has played a major role in southern Afghan history and in the formation of the modern Afghan state. Mazar-i-Sharif is an important northern centre and is known for the Shrine of Hazrat Ali, a major place of religious and cultural significance.",
+        "Cities connect rural producers with markets, schools, hospitals, government offices and transport routes. At the same time, urban residents face challenges such as housing needs, employment pressures, water supply, traffic and access to reliable public services.",
+        "Population estimates differ by source and year, especially where recent census information is limited. When comparing cities, always record the estimate's year and whether it refers to the city proper, municipality or wider metropolitan area."
+      ],
+      "keyIdeas": [
+        "Kabul is the capital and largest urban centre.",
+        "Other major cities include Herat, Kandahar, Mazar-i-Sharif, Jalalabad and Kunduz.",
+        "Urban population figures need a source, date and clear geographic definition."
+      ],
+      "thinkAbout": [
+        "Why do capital cities often become centres of administration and transport?",
+        "How might a city near an international border develop differently from an inland city?",
+        "Why can two population estimates for the same city both appear in published sources?"
+      ],
+      "glossary": [
+        {"term":"Metropolitan area","meaning":"A city and its surrounding connected towns and settlements."},
+        {"term":"Urbanisation","meaning":"The growth in the share of people living in towns and cities."},
+        {"term":"Municipality","meaning":"A local administrative area responsible for services and local governance."}
+      ],
+      "sources": [
+        {"name":"United Nations Statistics Division, World Statistics Pocketbook 2025 — Afghanistan","url":"https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf"},
+        {"name":"World Bank, Afghanistan geography, demographics and economy","url":"https://documents1.worldbank.org/curated/en/099151502022339685/pdf/P1722860cde58709908c5909993c5ecb1f1.pdf"}
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "National anthem and motto",
+      "section": "Country foundations",
+      "readingTimeMinutes": 5,
+      "lesson": [
+        "Afghanistan's national anthem has changed with political systems. The anthem adopted under the 2004 constitution was titled Milli Surood. It was performed in Pashto and included references to Afghanistan's many communities. It belonged to the constitutional order that existed before August 2021.",
+        "After the Taliban takeover, the former republic's anthem ceased to function as the anthem of the authorities in control. The Taliban movement has used its own nasheed, commonly known as the Taliban anthem, rather than the former republic's national anthem. This distinction matters when describing state practice and international sporting or diplomatic contexts.",
+        "A national motto is a short phrase expressing an official ideal or political message. Afghanistan's constitutional and political history does not support treating one motto as a universally accepted, unchanged symbol across all periods. A reliable lesson should identify the source and era whenever a motto is quoted.",
+        "Anthems and mottos are useful topics for studying how governments communicate identity, legitimacy, unity and political values. They should be discussed with historical context and respect for the different experiences of Afghan people."
+      ],
+      "keyIdeas": [
+        "Milli Surood was the anthem of the Islamic Republic period.",
+        "The current de facto authorities use a different movement-associated nasheed.",
+        "Avoid claiming that a single motto has been universally official across every political period."
+      ],
+      "thinkAbout": [
+        "What ideas do national anthems usually communicate?",
+        "Why might a new government replace an anthem?",
+        "How can schools explain political symbols without endorsing a political movement?"
+      ],
+      "glossary": [
+        {"term":"Anthem","meaning":"A song officially associated with a country or organisation."},
+        {"term":"Nasheed","meaning":"A form of vocal devotional or religious song in Islamic cultural traditions."},
+        {"term":"Legitimacy","meaning":"The accepted or claimed right of a government or institution to exercise authority."}
+      ],
+      "sources": [
+        {"name":"Constitution of Afghanistan (2004), English translation","url":"https://www.constituteproject.org/constitution/Afghanistan_2004"},
+        {"name":"Encyclopaedia Britannica — Afghanistan","url":"https://www.britannica.com/place/Afghanistan"}
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Borders and neighbouring countries",
+      "section": "Country foundations",
+      "readingTimeMinutes": 7,
+      "lesson": [
+        "Afghanistan shares land borders with six countries: Pakistan to the east and south, Iran to the west, Turkmenistan, Uzbekistan and Tajikistan to the north, and China at the far northeast. The short border with China lies near the narrow Wakhan region.",
+        "These borders connect Afghanistan with several major regions of Asia. Routes to Pakistan link the country with ports and markets farther south. Western routes connect with Iran. Northern crossings connect with Central Asian states and their road, rail and energy networks.",
+        "The Durand Line is the name commonly used for the boundary between Afghanistan and Pakistan, established in 1893 during British rule in the region. It has been disputed by successive Afghan governments, and border questions have remained politically sensitive. A textbook should explain the historical origin and continuing disagreement rather than presenting the issue as simple or uncontested.",
+        "The Wakhan Corridor is a long, narrow strip of Afghan territory extending east toward China. It separates Tajikistan from Pakistan-administered areas and has historical importance as a buffer zone between imperial powers. Its high mountain environment makes travel and settlement difficult.",
+        "Borders are not only lines on maps. They affect family connections, trade, migration, security, language contact and access to services. Border communities may have close cultural and economic ties across an international boundary."
+      ],
+      "keyIdeas": [
+        "Afghanistan borders Pakistan, Iran, Turkmenistan, Uzbekistan, Tajikistan and China.",
+        "The Durand Line is a historically important and politically disputed boundary with Pakistan.",
+        "The Wakhan Corridor reaches east toward China."
+      ],
+      "thinkAbout": [
+        "How can borders affect people whose families or communities live on both sides?",
+        "Why might a country want reliable access to neighbouring ports and markets?",
+        "What is the difference between a mapped border and a border that is politically disputed?"
+      ],
+      "glossary": [
+        {"term":"Border","meaning":"A boundary separating the territory of one state from another."},
+        {"term":"Corridor","meaning":"A narrow strip of land connecting one area to another."},
+        {"term":"Buffer zone","meaning":"An area that separates or reduces direct contact between larger powers or territories."}
+      ],
+      "sources": [
+        {"name":"World Bank, Afghanistan geography, demographics and economy","url":"https://documents1.worldbank.org/curated/en/099151502022339685/pdf/P1722860cde58709908c5909993c5ecb1f1.pdf"},
+        {"name":"Encyclopaedia Britannica — Durand Line","url":"https://www.britannica.com/event/Durand-Line"}
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "National days and public holidays",
+      "section": "Country foundations",
+      "readingTimeMinutes": 6,
+      "lesson": [
+        "Afghanistan has observed important national and religious commemorations, but the official holiday calendar can change with the authorities in power. A date described as a public holiday in one year may not have the same status in another year.",
+        "Independence Day is traditionally associated with 19 August and commemorates Afghanistan's recovery of control over its foreign affairs in 1919 under King Amanullah Khan. The history is more precise when described as independence from British control over foreign relations rather than as the creation of the country from nothing.",
+        "Religious holidays observed by many Muslims include Eid al-Fitr, which follows Ramadan, and Eid al-Adha, associated with the Hajj season. Their dates follow the Islamic lunar calendar and therefore move through the Gregorian calendar from year to year. Observance can vary by community and local announcement.",
+        "Other dates may be commemorated by particular communities, institutions or political authorities. Students should distinguish a national public holiday, a religious observance, a school holiday and a historical anniversary.",
+        "For travel, examinations or official business, use a current calendar published by a reliable institution. Do not rely on an old list of holidays."
+      ],
+      "keyIdeas": [
+        "19 August is traditionally observed as Afghanistan's Independence Day.",
+        "Eid al-Fitr and Eid al-Adha follow the Islamic lunar calendar.",
+        "Public holiday rules and official calendars can change; always check the year."
+      ],
+      "thinkAbout": [
+        "Why do lunar-calendar holidays move across the seasons?",
+        "How is a national anniversary different from a religious festival?",
+        "Why should a travel guide show the year of its holiday calendar?"
+      ],
+      "glossary": [
+        {"term":"Lunar calendar","meaning":"A calendar based on the cycles of the Moon."},
+        {"term":"Commemoration","meaning":"An event or ceremony that remembers an important person or historical event."},
+        {"term":"Foreign affairs","meaning":"A state's relationships and dealings with other countries."}
+      ],
+      "sources": [
+        {"name":"Encyclopaedia Britannica — Amanullah Khan","url":"https://www.britannica.com/biography/Amanullah-Khan"},
+        {"name":"United Nations Statistics Division, World Statistics Pocketbook 2025 — Afghanistan","url":"https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf"}
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Country profile and key facts",
+      "section": "Country foundations",
+      "readingTimeMinutes": 6,
+      "lesson": [
+        "A country profile is a compact, organised summary of a country's location, people, government, economy, environment and international connections. It helps readers compare countries, but every number needs a source and a date.",
+        "Afghanistan's capital is Kabul, its currency is the afghani (AFN), and its land area is about 652,000 square kilometres. It is landlocked and shares borders with six countries. The Hindu Kush mountain system strongly influences travel, climate, settlement and water resources.",
+        "Population figures vary significantly between international datasets because a recent comprehensive census is not available and estimates use different methods. The United Nations Statistics Division's 2025 Pocketbook gives a 2025 population estimate of about 43.8 million. Other datasets may publish different estimates. A responsible profile should name the source and year rather than presenting one number as exact.",
+        "Economic indicators also depend on the year and measurement method. Agriculture remains important to livelihoods, while trade, services, construction, mining and remittances also matter. Conflict and political change have disrupted economic activity and access to international finance.",
+        "The government and human-rights situation is particularly time-sensitive. The Taliban took control in August 2021 and established de facto authorities. International recognition, constitutional legitimacy and control of territory are separate questions and should not be confused. Reports about women's and girls' access to education, employment and public life should be attributed to current, credible sources.",
+        "When you create a country profile, include a 'last reviewed' date, identify the source for each statistic, explain uncertainty, and update facts that can change. Stable geographic facts and changing political or population estimates should not be treated in the same way."
+      ],
+      "keyIdeas": [
+        "Capital: Kabul; currency: Afghani (AFN); area: approximately 652,000 km².",
+        "The UN Statistics Division's 2025 Pocketbook lists a 2025 population estimate of about 43.8 million; estimates differ by source.",
+        "Afghanistan is landlocked and borders six countries.",
+        "Political and human-rights information must be dated and sourced."
+      ],
+      "thinkAbout": [
+        "Why can two reputable organisations publish different population estimates?",
+        "Which country facts are relatively stable, and which should be updated frequently?",
+        "What information should accompany a statistic so readers can judge its reliability?"
+      ],
+      "glossary": [
+        {"term":"Estimate","meaning":"A calculated approximation used when an exact count is unavailable."},
+        {"term":"Indicator","meaning":"A measure used to describe or track a condition, such as population growth or school enrolment."},
+        {"term":"De facto authorities","meaning":"People or institutions exercising control in practice, regardless of whether their authority is widely recognised."}
+      ],
+      "sources": [
+        {"name":"United Nations Statistics Division, World Statistics Pocketbook 2025 — Afghanistan","url":"https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf"},
+        {"name":"World Bank, Afghanistan geography, demographics and economy","url":"https://documents1.worldbank.org/curated/en/099151502022339685/pdf/P1722860cde58709908c5909993c5ecb1f1.pdf"},
+        {"name":"CIA World Factbook archive — Afghanistan (2025 edition)","url":"https://www.thefactbook.org/afghanistan"}
+      ]
+    }
+  ]
+}
