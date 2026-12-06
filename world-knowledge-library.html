@@ -69,7 +69,206 @@ function saveProgress(){try{localStorage.setItem('qsWorldLibraryProgress',JSON.s
 function allChapters(){let n=0;return SECTIONS.flatMap(([section,items])=>items.map(([title,query])=>({id:'c'+(++n),section,title,query})))}
 const chapters=allChapters();
 function countryList(){const q=$('search').value.trim().toLowerCase(),r=$('region').value;const list=countries.filter(c=>(!r||c.region===r)&&(!q||[c.name.common,c.name.official,c.capital?.join(' '),c.region,c.subregion].join(' ').toLowerCase().includes(q)));$('countries').innerHTML=list.map(c=>'<button class="country-card" data-country="'+esc(c.cca3)+'"><span class="flag">'+esc(c.flag||'🌐')+'</span><strong>'+esc(c.name.common)+'</strong><small>'+esc(c.region||'Region not classified')+' · '+esc(c.capital?.[0]||'No capital listed')+'</small></button>').join('');$('status').textContent=list.length+' countries found.'}
-async function loadCountries(){try{const res=await fetch(REST);if(!res.ok)throw Error('Country directory unavailable');const data=await res.json();countries=data.filter(c=>c.unMember||['VAT','PSE'].includes(c.cca3)).sort((a,b)=>a.name.common.localeCompare(b.name.common));$('countryPicker').innerHTML='<option value="">🌍 Browse ALL '+countries.length+' countries — choose any country</option>'+countries.map(c=>'<option value="'+esc(c.cca3)+'">'+esc(c.name.common)+'</option>').join('');$('status').textContent='Complete country list loaded: '+countries.length+' countries. All are shown below — you do not need to search.';countryList()}catch(e){$('status').textContent='The live country directory could not load. Check your internet connection and refresh. The encyclopedia page itself is separate from QuizSpark quizzes.'}}
+const FALLBACK_COUNTRIES=`
+AFG|Afghanistan|Asia
+ALB|Albania|Europe
+DZA|Algeria|Africa
+AND|Andorra|Europe
+AGO|Angola|Africa
+ATG|Antigua and Barbuda|Americas
+ARG|Argentina|Americas
+ARM|Armenia|Asia
+AUS|Australia|Oceania
+AUT|Austria|Europe
+AZE|Azerbaijan|Asia
+BHS|Bahamas|Americas
+BHR|Bahrain|Asia
+BGD|Bangladesh|Asia
+BRB|Barbados|Americas
+BLR|Belarus|Europe
+BEL|Belgium|Europe
+BLZ|Belize|Americas
+BEN|Benin|Africa
+BTN|Bhutan|Asia
+BOL|Bolivia|Americas
+BIH|Bosnia and Herzegovina|Europe
+BWA|Botswana|Africa
+BRA|Brazil|Americas
+BRN|Brunei|Asia
+BGR|Bulgaria|Europe
+BFA|Burkina Faso|Africa
+BDI|Burundi|Africa
+CPV|Cabo Verde|Africa
+KHM|Cambodia|Asia
+CMR|Cameroon|Africa
+CAN|Canada|Americas
+CAF|Central African Republic|Africa
+TCD|Chad|Africa
+CHL|Chile|Americas
+CHN|China|Asia
+COL|Colombia|Americas
+COM|Comoros|Africa
+COG|Republic of the Congo|Africa
+CRI|Costa Rica|Americas
+CIV|Côte d’Ivoire|Africa
+HRV|Croatia|Europe
+CUB|Cuba|Americas
+CYP|Cyprus|Asia
+CZE|Czechia|Europe
+PRK|North Korea|Asia
+COD|Democratic Republic of the Congo|Africa
+DNK|Denmark|Europe
+DJI|Djibouti|Africa
+DMA|Dominica|Americas
+DOM|Dominican Republic|Americas
+ECU|Ecuador|Americas
+EGY|Egypt|Africa
+SLV|El Salvador|Americas
+GNQ|Equatorial Guinea|Africa
+ERI|Eritrea|Africa
+EST|Estonia|Europe
+SWZ|Eswatini|Africa
+ETH|Ethiopia|Africa
+FJI|Fiji|Oceania
+FIN|Finland|Europe
+FRA|France|Europe
+GAB|Gabon|Africa
+GMB|Gambia|Africa
+GEO|Georgia|Asia
+DEU|Germany|Europe
+GHA|Ghana|Africa
+GRC|Greece|Europe
+GRD|Grenada|Americas
+GTM|Guatemala|Americas
+GIN|Guinea|Africa
+GNB|Guinea-Bissau|Africa
+GUY|Guyana|Americas
+HTI|Haiti|Americas
+HND|Honduras|Americas
+HUN|Hungary|Europe
+ISL|Iceland|Europe
+IND|India|Asia
+IDN|Indonesia|Asia
+IRN|Iran|Asia
+IRQ|Iraq|Asia
+IRL|Ireland|Europe
+ISR|Israel|Asia
+ITA|Italy|Europe
+JAM|Jamaica|Americas
+JPN|Japan|Asia
+JOR|Jordan|Asia
+KAZ|Kazakhstan|Asia
+KEN|Kenya|Africa
+KIR|Kiribati|Oceania
+KWT|Kuwait|Asia
+KGZ|Kyrgyzstan|Asia
+LAO|Laos|Asia
+LVA|Latvia|Europe
+LBN|Lebanon|Asia
+LSO|Lesotho|Africa
+LBR|Liberia|Africa
+LBY|Libya|Africa
+LIE|Liechtenstein|Europe
+LTU|Lithuania|Europe
+LUX|Luxembourg|Europe
+MDG|Madagascar|Africa
+MWI|Malawi|Africa
+MYS|Malaysia|Asia
+MDV|Maldives|Asia
+MLI|Mali|Africa
+MLT|Malta|Europe
+MHL|Marshall Islands|Oceania
+MRT|Mauritania|Africa
+MUS|Mauritius|Africa
+MEX|Mexico|Americas
+FSM|Micronesia|Oceania
+MCO|Monaco|Europe
+MNG|Mongolia|Asia
+MNE|Montenegro|Europe
+MAR|Morocco|Africa
+MOZ|Mozambique|Africa
+MMR|Myanmar|Asia
+NAM|Namibia|Africa
+NRU|Nauru|Oceania
+NPL|Nepal|Asia
+NLD|Netherlands|Europe
+NZL|New Zealand|Oceania
+NIC|Nicaragua|Americas
+NER|Niger|Africa
+NGA|Nigeria|Africa
+MKD|North Macedonia|Europe
+NOR|Norway|Europe
+OMN|Oman|Asia
+PAK|Pakistan|Asia
+PLW|Palau|Oceania
+PSE|Palestine|Asia
+PAN|Panama|Americas
+PNG|Papua New Guinea|Oceania
+PRY|Paraguay|Americas
+PER|Peru|Americas
+PHL|Philippines|Asia
+POL|Poland|Europe
+PRT|Portugal|Europe
+QAT|Qatar|Asia
+KOR|South Korea|Asia
+MDA|Moldova|Europe
+ROU|Romania|Europe
+RUS|Russia|Europe
+RWA|Rwanda|Africa
+KNA|Saint Kitts and Nevis|Americas
+LCA|Saint Lucia|Americas
+VCT|Saint Vincent and the Grenadines|Americas
+WSM|Samoa|Oceania
+SMR|San Marino|Europe
+STP|Sao Tome and Principe|Africa
+SAU|Saudi Arabia|Asia
+SEN|Senegal|Africa
+SRB|Serbia|Europe
+SYC|Seychelles|Africa
+SLE|Sierra Leone|Africa
+SGP|Singapore|Asia
+SVK|Slovakia|Europe
+SVN|Slovenia|Europe
+SLB|Solomon Islands|Oceania
+SOM|Somalia|Africa
+ZAF|South Africa|Africa
+SSD|South Sudan|Africa
+ESP|Spain|Europe
+LKA|Sri Lanka|Asia
+SDN|Sudan|Africa
+SUR|Suriname|Americas
+SWE|Sweden|Europe
+CHE|Switzerland|Europe
+SYR|Syria|Asia
+TJK|Tajikistan|Asia
+THA|Thailand|Asia
+TLS|Timor-Leste|Asia
+TGO|Togo|Africa
+TON|Tonga|Oceania
+TTO|Trinidad and Tobago|Americas
+TUN|Tunisia|Africa
+TUR|Türkiye|Asia
+TKM|Turkmenistan|Asia
+TUV|Tuvalu|Oceania
+UGA|Uganda|Africa
+UKR|Ukraine|Europe
+ARE|United Arab Emirates|Asia
+GBR|United Kingdom|Europe
+TZA|Tanzania|Africa
+USA|United States|Americas
+URY|Uruguay|Americas
+UZB|Uzbekistan|Asia
+VUT|Vanuatu|Oceania
+VAT|Vatican City|Europe
+VEN|Venezuela|Americas
+VNM|Vietnam|Asia
+YEM|Yemen|Asia
+ZMB|Zambia|Africa
+ZWE|Zimbabwe|Africa
+`.trim();
+function makeFallback(){return FALLBACK_COUNTRIES.split(/\\n/).map(line=>{const [cca3,name,region]=line.split('|');return {cca3,name:{common:name,official:name},region,subregion:'',capital:[],flag:'🌐',population:0,area:0,currencies:{},languages:{},unMember:true}}).sort((a,b)=>a.name.common.localeCompare(b.name.common))}
+function renderCountryDirectory(message){$('countryPicker').innerHTML='<option value="">🌍 Browse ALL '+countries.length+' countries — choose any country</option>'+countries.map(c=>'<option value="'+esc(c.cca3)+'">'+esc(c.name.common)+'</option>').join('');$('status').textContent=message;countryList()}
+async function loadCountries(){try{const res=await fetch(REST);if(!res.ok)throw Error('Country directory unavailable');const data=await res.json();countries=data.filter(c=>c.unMember||['VAT','PSE'].includes(c.cca3));if(countries.length<190)throw Error('Incomplete country list');countries.sort((a,b)=>a.name.common.localeCompare(b.name.common));renderCountryDirectory('Complete country list loaded: '+countries.length+' countries. All are shown below — you do not need to search.')}catch(e){countries=makeFallback();renderCountryDirectory('Showing all '+countries.length+' countries from the built-in directory. Live country facts are temporarily unavailable, but you can still open every 85-chapter book.')}}
 function openBook(code){selected=countries.find(c=>c.cca3===code);if(!selected)return;$('reader').classList.add('hidden');$('book').classList.remove('hidden');const done=chapters.filter(c=>completed[selected.cca3+'-'+c.id]).length;const region=selected.region||selected.continents?.[0]||'World';$('book').innerHTML='<div class="book-head"><div class="book-flag">'+esc(selected.flag||'🌐')+'</div><div><span class="pill">COUNTRY ENCYCLOPEDIA</span><h2>'+esc(selected.name.common)+'</h2><p>'+esc(selected.name.official)+' · '+esc(region)+'</p></div></div><div class="grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin-top:14px"><div class="stat"><strong>'+esc(selected.capital?.[0]||'—')+'</strong><span>Capital</span></div><div class="stat"><strong>'+Number(selected.population||0).toLocaleString()+'</strong><span>Population estimate</span></div><div class="stat"><strong>'+Number(selected.area||0).toLocaleString()+'</strong><span>Area (km²)</span></div><div class="stat"><strong>'+esc(Object.values(selected.currencies||{}).map(x=>x.name).join(', ')||'—')+'</strong><span>Currency</span></div></div><p class="muted">Languages listed in the country database: '+esc(Object.values(selected.languages||{}).join(', ')||'not listed')+'.</p><div class="progress"><span style="width:'+(done/85*100)+'%"></span></div><p class="muted">'+done+' of 85 chapters read · Your reading progress is saved on this device.</p><button class="secondary" id="closeBook">← Back to all countries</button><div id="chapterIndex"></div>' ;$('closeBook').addEventListener('click',()=>{$('book').classList.add('hidden');$('reader').classList.add('hidden');selected=null;window.scrollTo({top:0,behavior:'smooth'})});const host=$('chapterIndex');let num=0;SECTIONS.forEach(([section,items])=>{const h=document.createElement('h3');h.className='section-title';h.textContent=section;host.append(h);const grid=document.createElement('div');grid.className='chapter-grid';items.forEach(([title,query])=>{num++;const id='c'+num;const b=document.createElement('button');b.className='chapter'+(completed[code+'-'+id]?' done':'');b.innerHTML='<span class="chapter-num">'+String(num).padStart(2,'0')+'</span><span><strong>'+esc(title)+'</strong><small>'+(completed[code+'-'+id]?'✓ Read · ':'')+'Open learning chapter</small></span>';b.addEventListener('click',()=>readChapter(id));grid.append(b)});host.append(grid)});$('book').scrollIntoView({behavior:'smooth',block:'start'})}
 function findChapter(id){return chapters.find(c=>c.id===id)}
 function paragraphs(text){return String(text||'').split(/\n{2,}/).map(p=>p.trim()).filter(Boolean).map(p=>'<p>'+esc(p).replace(/\n/g,'<br>')+'</p>').join('')}
