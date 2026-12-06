@@ -1,7 +1,8 @@
-const CACHE_NAME = "quizspark-shell-v59";
+const CACHE_NAME = "quizspark-shell-v60";
 const APP_SHELL = [
   "./",
   "./index.html",
+  "./world-knowledge-library.html",
   "./admin.html",
   "./admin-manifest.webmanifest",
   "./about.html",
