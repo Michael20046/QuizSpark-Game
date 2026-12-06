@@ -1,7 +1,7 @@
 {
   "countryCode": "AFG",
   "countryName": "Afghanistan",
-  "editionNote": "Foundational lessons. Population and political descriptions are date-sensitive; check linked sources before publication or use in decisions. Chapters 1–24 are authored; remaining chapters are being developed.",
+  "editionNote": "Chapters 1–32 are authored; remaining chapters are being developed.",
   "chapters": [
     {
       "id": "c1",
@@ -1191,6 +1191,398 @@
         {
           "name": "Encyclopaedia Iranica — Afghanistan: Geography",
           "url": "https://www.iranicaonline.org/articles/afghanistan-i-geography/"
+        }
+      ]
+    },
+    {
+      "id": "c25",
+      "title": "Population and demographics",
+      "section": "People and society",
+      "readingTimeMinutes": 9,
+      "lesson": [
+        "Afghanistan has a large and rapidly changing population. The United Nations Population Fund (UNFPA) estimated the population at 43.8 million in 2025. Population figures are estimates rather than a perfect count: the country has not had a recent comprehensive national census, and insecurity, displacement and difficult access can make data collection challenging. When comparing figures, always record the source and year.",
+        "Afghanistan has a notably young age structure. UNFPA's 2025 estimates indicate that about 43 per cent of the population is aged 0–14, while only around 2 per cent is aged 65 or older. A young population can bring energy, creativity and a large future workforce, but it also means strong demand for schools, healthcare, housing, jobs, clean water and other public services.",
+        "Population is not spread evenly across the country. Kabul is the largest city, while many people live in villages, small towns, valleys and agricultural settlements. Mountain terrain, water availability, roads, employment and access to services influence where communities grow. Urban areas have expanded over time, but rural livelihoods remain important to the national economy and social life.",
+        "Demographic indicators such as fertility, life expectancy, migration and household size help researchers understand social change. These indicators vary between provinces and between households. A national average should never be treated as a description of every family. Changes in conflict, drought, economic opportunity and return migration can quickly affect local population patterns.",
+        "Population growth creates both opportunities and responsibilities. Young people can contribute to farming, business, public service, science, arts and technology when they have access to education and decent work. Planning for a growing population requires reliable statistics, inclusive services and attention to the different needs of children, adults, older people and people with disabilities."
+      ],
+      "keyIdeas": [
+        "UNFPA estimated Afghanistan's population at 43.8 million in 2025.",
+        "About 43% of the population was aged 0–14 in the 2025 UNFPA estimate.",
+        "Population figures are estimates; data collection has important limitations.",
+        "Population is distributed across large cities, small towns and rural settlements.",
+        "A young population increases the importance of education, health and employment."
+      ],
+      "thinkAbout": [
+        "Why should a population estimate always include its source and year?",
+        "What opportunities and pressures can result from a very young population?",
+        "How might mountain geography influence where people settle?"
+      ],
+      "glossary": [
+        {
+          "term": "Demographics",
+          "meaning": "Statistical information about a population, such as age, household size and location."
+        },
+        {
+          "term": "Fertility rate",
+          "meaning": "An estimate of the average number of children born per woman."
+        },
+        {
+          "term": "Census",
+          "meaning": "An official count and description of a country's population."
+        }
+      ],
+      "sources": [
+        {
+          "name": "UNFPA, Afghanistan Population 2025",
+          "url": "https://www.unfpa.org/data/world-population/AF"
+        },
+        {
+          "name": "UK Home Office, Afghanistan country information note: unaccompanied children (May 2026)",
+          "url": "https://www.gov.uk/government/publications/afghanistan-country-policy-and-information-notes/country-policy-and-information-note-unaccompanied-children-afghanistan-may-2026-accessible"
+        }
+      ]
+    },
+    {
+      "id": "c26",
+      "title": "Ethnic communities and identities",
+      "section": "People and society",
+      "readingTimeMinutes": 10,
+      "lesson": [
+        "Afghanistan is a multi-ethnic country whose communities have shaped its languages, regional cultures, food, music, crafts and history. Commonly discussed communities include Pashtuns, Tajiks, Hazaras, Uzbeks, Turkmen, Aimaq, Baloch, Nuristani, Pashai, Qizilbash, Kyrgyz, Arab and others. This list is not exhaustive, and identities can overlap with language, region, family history and religious tradition.",
+        "Pashto and Dari are important languages of public life, literature and communication. Many Afghans speak more than one language, and Uzbeki, Turkmeni, Balochi, Pashai, Nuristani languages and other varieties are used in particular areas. A person's language does not always identify their ethnicity, and people may use different languages at home, in education, in business or when travelling.",
+        "Communities are distributed unevenly across the country, but there is no simple map that captures every person's identity. Migration, intermarriage, trade, urbanisation and displacement have brought people into contact across regional boundaries. Major cities in particular include residents with different linguistic and cultural backgrounds.",
+        "Reliable nationwide statistics on ethnic composition are limited. Afghanistan has not conducted a recent comprehensive census that can provide definitive ethnic percentages. Published estimates differ, and some figures are politically contested. It is more responsible to name communities and explain the uncertainty than to present disputed percentages as settled facts.",
+        "Respectful study of ethnic identity recognises both shared national experiences and distinct community histories. No ethnic group should be treated as having one political opinion, personality or way of life. Individuals differ, and discrimination or collective blame should not be justified by someone's background. Cultural diversity is best understood through history, language, local knowledge and the voices of the communities themselves."
+      ],
+      "keyIdeas": [
+        "Afghanistan includes many ethnic and linguistic communities.",
+        "Pashtun, Tajik, Hazara and Uzbek communities are among the groups frequently discussed.",
+        "Many people are multilingual; language and ethnicity are not identical.",
+        "Reliable national ethnic percentages are unavailable and published estimates differ.",
+        "Avoid stereotypes and recognise diversity within every community."
+      ],
+      "thinkAbout": [
+        "Why can language and ethnicity be related without being exactly the same?",
+        "Why should disputed ethnic percentages be treated cautiously?",
+        "How can a society protect cultural diversity while building shared civic life?"
+      ],
+      "glossary": [
+        {
+          "term": "Ethnicity",
+          "meaning": "A form of identity connected to shared culture, ancestry, language or history."
+        },
+        {
+          "term": "Multilingualism",
+          "meaning": "The use of more than one language by a person or community."
+        },
+        {
+          "term": "Minority community",
+          "meaning": "A community that is smaller in number or has less power within a particular society."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Austrian Centre for Country of Origin and Asylum Research, Afghanistan country report (2025)",
+          "url": "https://www.ecoi.net/en/document/2147445.html"
+        },
+        {
+          "name": "USAID Data Services, Afghanistan Country Profile (October 2024)",
+          "url": "https://s3.amazonaws.com/files.devdata.devtechlab.com/FactSheets/afghanistan.pdf"
+        }
+      ]
+    },
+    {
+      "id": "c27",
+      "title": "Indigenous peoples and heritage",
+      "section": "People and society",
+      "readingTimeMinutes": 9,
+      "lesson": [
+        "The phrase 'indigenous peoples' needs careful use in Afghanistan. The country is home to long-established communities with distinctive languages, local histories and relationships to particular landscapes. However, there is no single universally accepted legal classification that labels every such community as indigenous. A careful lesson therefore explores local and minority heritage without imposing one label on all groups.",
+        "Among Afghanistan's smaller and regionally concentrated communities are Nuristani, Pashai, Pamiri-speaking groups, Kyrgyz communities in the Wakhan region, and others. Their histories are connected to mountain environments, pastoralism, farming, trade routes and local systems of knowledge. Communities are internally diverse, and names or classifications may vary between sources and across generations.",
+        "Language is a central part of cultural heritage. Smaller languages can carry oral histories, songs, place names, ecological knowledge, poetry and ways of describing the natural world. When a language is no longer passed to children, knowledge may be lost with it. Documentation, education that respects local languages, community-led archives and intergenerational learning can help preserve this heritage.",
+        "Traditional livelihoods and environmental knowledge are also important. Mountain and valley communities may have detailed knowledge of seasonal movement, pasture management, irrigation, medicinal plants, animal care and weather patterns. Such knowledge is not frozen in the past: people adapt it to changing markets, climate pressures, schooling, technology and migration.",
+        "Heritage protection should be led with the participation and consent of the communities concerned. Researchers and visitors should avoid treating people as museum exhibits or assuming that every member follows the same customs. Respect includes using community-preferred names, acknowledging uncertainty in historical records and recognising the right of people to decide how their stories and cultural practices are shared."
+      ],
+      "keyIdeas": [
+        "Afghanistan contains long-established communities with distinct local heritages.",
+        "The term 'indigenous' should be used carefully rather than applied indiscriminately.",
+        "Smaller languages preserve oral history and environmental knowledge.",
+        "Local ecological knowledge changes and adapts over time.",
+        "Community participation and consent are essential to respectful heritage work."
+      ],
+      "thinkAbout": [
+        "What kinds of knowledge can be carried by a language?",
+        "Why should researchers ask communities how they wish to be represented?",
+        "How can cultural traditions adapt while retaining their meaning?"
+      ],
+      "glossary": [
+        {
+          "term": "Oral history",
+          "meaning": "Accounts of the past passed on through spoken testimony and storytelling."
+        },
+        {
+          "term": "Pastoralism",
+          "meaning": "A livelihood based substantially on raising and moving livestock."
+        },
+        {
+          "term": "Intergenerational",
+          "meaning": "Involving or passed between different generations."
+        }
+      ],
+      "sources": [
+        {
+          "name": "USAID Data Services, Afghanistan Country Profile (October 2024)",
+          "url": "https://s3.amazonaws.com/files.devdata.devtechlab.com/FactSheets/afghanistan.pdf"
+        },
+        {
+          "name": "UN Afghanistan, Common Country Analysis (2021)",
+          "url": "https://afghanistan.un.org/sites/default/files/2021-11/CCA%20Report%20Final.pdf"
+        }
+      ]
+    },
+    {
+      "id": "c28",
+      "title": "Family life and households",
+      "section": "People and society",
+      "readingTimeMinutes": 9,
+      "lesson": [
+        "Family and kinship are important in many Afghan communities. A household may include parents and children, grandparents, married relatives or other family members, although arrangements differ widely. Some families live in extended households, while others live as smaller units, especially when work, education, housing costs or migration take relatives to different places.",
+        "Family networks can provide practical and emotional support. Relatives may help with childcare, caring for older people, finding work, responding to illness, arranging celebrations and coping with financial hardship. Neighbours and trusted community members can also play important roles. These networks are not identical everywhere and may be shaped by income, location, family history and personal choice.",
+        "Age, gender and family responsibilities influence household life, but it is important not to assume that every family follows one fixed pattern. In some households, elders have a strong role in decisions; in others, responsibilities are shared differently. Women, men, young people and older relatives all contribute in varied ways, including paid work, unpaid care, household management, education and community support.",
+        "Conflict, displacement, poverty and migration have changed family arrangements for many people. Some households have been separated across borders; others have lost relatives or have had to adapt to the absence of family members who seek work elsewhere. Women may head households, and children or older relatives may take on new responsibilities when family circumstances change.",
+        "Family life also changes with urbanisation, education, technology and economic conditions. Mobile phones help relatives maintain contact across long distances, while schooling and employment can shape where younger generations live. Studying families respectfully means recognising their strengths and challenges without assuming that one household pattern represents all of Afghanistan."
+      ],
+      "keyIdeas": [
+        "Extended and smaller households both exist in Afghanistan.",
+        "Kinship networks can support childcare, elder care and livelihoods.",
+        "Household roles vary by region, income, generation and individual circumstances.",
+        "Displacement and migration can separate families and change responsibilities.",
+        "Family life is dynamic and should not be reduced to a single stereotype."
+      ],
+      "thinkAbout": [
+        "What kinds of support can extended family networks provide?",
+        "How might migration change the responsibilities of people who remain at home?",
+        "Why is it inaccurate to assume every household follows the same structure?"
+      ],
+      "glossary": [
+        {
+          "term": "Kinship",
+          "meaning": "Relationships formed through family ties, marriage or recognised social connections."
+        },
+        {
+          "term": "Household",
+          "meaning": "A person or group of people living together and sharing some daily arrangements."
+        },
+        {
+          "term": "Care work",
+          "meaning": "Paid or unpaid work that supports children, older people or others who need assistance."
+        }
+      ],
+      "sources": [
+        {
+          "name": "UK Home Office, Afghanistan country information note: unaccompanied children (May 2026)",
+          "url": "https://www.gov.uk/government/publications/afghanistan-country-policy-and-information-notes/country-policy-and-information-note-unaccompanied-children-afghanistan-may-2026-accessible"
+        },
+        {
+          "name": "UN Afghanistan, Common Country Analysis (2021)",
+          "url": "https://afghanistan.un.org/sites/default/files/2021-11/CCA%20Report%20Final.pdf"
+        }
+      ]
+    },
+    {
+      "id": "c29",
+      "title": "Cities, towns and rural communities",
+      "section": "People and society",
+      "readingTimeMinutes": 9,
+      "lesson": [
+        "Afghanistan's settlement pattern ranges from large cities to market towns, villages, farming settlements and mobile or seasonally moving communities. Kabul is the capital and largest urban centre. Other important cities include Herat, Kandahar, Mazar-i-Sharif, Jalalabad, Kunduz, Bamiyan and Ghazni. Each has its own history, economic role and relationship with surrounding districts.",
+        "Cities concentrate government offices, universities, hospitals, markets, transport links, workshops and services. They attract people seeking education, employment, trade and safety. Urban growth can create opportunities, but rapid expansion can also strain housing, roads, water supplies, sanitation, electricity and public transport. Neighbourhoods within the same city may have very different access to services.",
+        "Rural communities are central to Afghanistan's agricultural and cultural life. Many households depend on farming, livestock, horticulture, local trade or combinations of livelihoods. Access to irrigation, roads, schools, clinics and markets can be difficult in remote valleys or areas affected by harsh winters, drought, floods or insecurity. Rural communities are not isolated from modern life: phones, migration, trade and media connect many villages to wider networks.",
+        "Town and countryside are connected through food markets, transport, family relationships and seasonal work. Farmers supply urban markets, while towns provide tools, education, health services and buyers for rural products. People may move between village and city for study, work, medical care or family reasons, maintaining strong links with their places of origin.",
+        "Planning for settlements requires attention to geography and local priorities. Mountain slopes, river valleys, water availability and earthquake risk influence where and how buildings are constructed. Good development balances housing and infrastructure with environmental protection, affordable services and the needs of people who are poor, displaced or living with disabilities."
+      ],
+      "keyIdeas": [
+        "Kabul is the capital and largest city; other regional cities serve important roles.",
+        "Urban centres concentrate services, markets, education and transport.",
+        "Rural livelihoods include farming, livestock and local trade.",
+        "Cities and rural areas are connected through markets, family and migration.",
+        "Geography and hazards must be considered in settlement planning."
+      ],
+      "thinkAbout": [
+        "How do rural communities and cities depend on one another?",
+        "What problems can arise when a city grows faster than its infrastructure?",
+        "How can public services reach remote mountain communities?"
+      ],
+      "glossary": [
+        {
+          "term": "Urbanisation",
+          "meaning": "The growth of towns and cities and the share of people living in them."
+        },
+        {
+          "term": "Infrastructure",
+          "meaning": "Basic systems such as roads, water, electricity and sanitation."
+        },
+        {
+          "term": "Horticulture",
+          "meaning": "The cultivation of fruits, vegetables, flowers and other garden crops."
+        }
+      ],
+      "sources": [
+        {
+          "name": "USAID Data Services, Afghanistan Country Profile (October 2024)",
+          "url": "https://s3.amazonaws.com/files.devdata.devtechlab.com/FactSheets/afghanistan.pdf"
+        },
+        {
+          "name": "UN Afghanistan, Common Country Analysis (2021)",
+          "url": "https://afghanistan.un.org/sites/default/files/2021-11/CCA%20Report%20Final.pdf"
+        }
+      ]
+    },
+    {
+      "id": "c30",
+      "title": "Migration and diaspora",
+      "section": "People and society",
+      "readingTimeMinutes": 10,
+      "lesson": [
+        "Migration has shaped Afghan society for generations. People have moved for trade, education, work, marriage, seasonal livelihoods, safety and family reasons. Afghanistan's position between regions has long connected it to neighbouring countries and wider migration routes. Modern conflict, political change, economic hardship and natural disasters have also forced many people to leave their homes.",
+        "Afghan communities live in neighbouring countries and across the wider world. Large refugee and migrant populations have been hosted in countries such as Pakistan and Iran, while other communities have settled in Europe, North America, Australia, Central Asia and the Gulf. The word diaspora describes people living outside their ancestral or home country while maintaining social, cultural or family connections.",
+        "Migration is not only a story of departure. People may return voluntarily, be deported, move internally from one province to another or become displaced within their own district. Returnees can bring skills, languages, education and business experience, but returning to a place with limited housing, jobs and services can be difficult. Families may experience repeated movement rather than one permanent journey.",
+        "Remittances and family networks can help households pay for food, education, housing and healthcare. Diaspora communities may also support businesses, cultural projects, charities and knowledge exchange. These contributions vary according to income, legal status, employment and the ability to transfer money safely. Migration can also involve separation, uncertainty, discrimination and the loss of professional or educational opportunities.",
+        "Migration statistics change quickly and must be dated. UNHCR reports on displacement, refugees and returns, while IOM tracks migration and mobility. Their figures may cover different periods and categories, so they should not be added together without checking definitions. A respectful account of migration places people's safety, choices, dignity and family circumstances at the centre."
+      ],
+      "keyIdeas": [
+        "Migration in Afghanistan has economic, educational, family and protection dimensions.",
+        "Afghan diaspora communities live in neighbouring countries and around the world.",
+        "Internal displacement, refugee movement and return migration are distinct categories.",
+        "Remittances and diaspora networks can support households and communities.",
+        "Migration data must be dated and interpreted using each agency's definitions."
+      ],
+      "thinkAbout": [
+        "What is the difference between a refugee, an internally displaced person and a migrant?",
+        "How can diaspora communities contribute to their places of origin?",
+        "What challenges might a family face when returning after many years abroad?"
+      ],
+      "glossary": [
+        {
+          "term": "Diaspora",
+          "meaning": "People from a country or community living in other parts of the world."
+        },
+        {
+          "term": "Internally displaced person",
+          "meaning": "Someone forced to leave home but who remains within their own country."
+        },
+        {
+          "term": "Remittance",
+          "meaning": "Money sent by a person working or living elsewhere to family or others."
+        }
+      ],
+      "sources": [
+        {
+          "name": "UNHCR, Afghanistan operational and displacement information",
+          "url": "https://www.unhcr.org/pages/49e486eb6.html"
+        },
+        {
+          "name": "UNFPA, Afghanistan country context and migration background",
+          "url": "https://afghanistan.unfpa.org/sites/default/files/submissions/unfpa-afg-erfp-2023-01.pdf"
+        }
+      ]
+    },
+    {
+      "id": "c31",
+      "title": "Social customs and etiquette",
+      "section": "People and society",
+      "readingTimeMinutes": 9,
+      "lesson": [
+        "Social etiquette in Afghanistan is shaped by family, locality, religion, language, age and personal preference. There is no single rulebook followed by every Afghan. Customs may differ between cities and villages, between communities and generations, and between households. Visitors should observe respectfully, ask when unsure and avoid assuming that one experience represents the whole country.",
+        "Greetings are an important part of social interaction. People may greet with verbal expressions of peace and goodwill, ask about one another's health or family, and take time for conversation before discussing business. The exact greeting depends on language and relationship. A calm, respectful manner and attention to the other person's preferences are more important than memorising a single phrase.",
+        "Hospitality is widely valued in many Afghan settings. Guests may be offered tea, food or a place to sit, and refusing an offer abruptly can sometimes seem discourteous. At the same time, hosts and guests have different circumstances, and visitors should be considerate about time, resources and household boundaries. Asking permission before photographing people or private spaces is a basic sign of respect.",
+        "Clothing and behaviour in public are influenced by local expectations, religious practice and setting. Expectations can vary considerably, so travellers and researchers should seek current local guidance rather than rely on stereotypes. Respectful etiquette includes speaking politely, avoiding intrusive questions, being mindful of gender and privacy norms, and following the host's lead where appropriate.",
+        "Good cross-cultural communication is based on curiosity without judgement. If a custom is unfamiliar, ask a trusted person to explain it rather than making assumptions. Customs are not static: they change with education, migration, media, urban life and individual choice. Respect means recognising both shared traditions and people's right to differ."
+      ],
+      "keyIdeas": [
+        "Customs vary across regions, communities, generations and households.",
+        "Greetings often include respectful conversation and expressions of goodwill.",
+        "Hospitality is valued in many settings, but circumstances differ.",
+        "Ask permission before photographing people or private spaces.",
+        "Observe local guidance and avoid treating one custom as universal."
+      ],
+      "thinkAbout": [
+        "Why is it better to ask about an unfamiliar custom than to assume?",
+        "How can a visitor show respect for a host's privacy and circumstances?",
+        "What causes social customs to change over time?"
+      ],
+      "glossary": [
+        {
+          "term": "Etiquette",
+          "meaning": "Socially accepted ways of behaving politely in a particular setting."
+        },
+        {
+          "term": "Hospitality",
+          "meaning": "The friendly and generous reception of guests."
+        },
+        {
+          "term": "Cultural sensitivity",
+          "meaning": "Awareness and respect for differences in customs, values and experiences."
+        }
+      ],
+      "sources": [
+        {
+          "name": "UK Home Office, Afghanistan country information note: unaccompanied children (May 2026)",
+          "url": "https://www.gov.uk/government/publications/afghanistan-country-policy-and-information-notes/country-policy-and-information-note-unaccompanied-children-afghanistan-may-2026-accessible"
+        },
+        {
+          "name": "USAID Data Services, Afghanistan Country Profile (October 2024)",
+          "url": "https://s3.amazonaws.com/files.devdata.devtechlab.com/FactSheets/afghanistan.pdf"
+        }
+      ]
+    },
+    {
+      "id": "c32",
+      "title": "Community life and volunteering",
+      "section": "People and society",
+      "readingTimeMinutes": 9,
+      "lesson": [
+        "Community life in Afghanistan takes place through neighbourhoods, village networks, mosques, schools, markets, professional groups, sports clubs, cultural associations and family connections. The institutions available differ by location and circumstances. In many places, trusted local relationships help people share information, organise practical support and respond to everyday needs.",
+        "Community cooperation can be especially important when formal services are distant or under pressure. Neighbours may help families after illness, bereavement, displacement, floods or earthquakes. Local groups can support education, public health, water management, livelihood activities and care for vulnerable people. Such efforts are diverse and should not be assumed to operate in the same way everywhere.",
+        "Volunteering means giving time or skills to help others without expecting ordinary wages in return. It can include tutoring, assisting at a community event, supporting a local clean-up, translating information, helping older neighbours or contributing professional skills. Safe and effective volunteering listens to local priorities, protects privacy and avoids creating risks for the people being assisted.",
+        "Humanitarian organisations and local civil-society groups have also played roles in health, education, emergency relief, livelihoods and protection. Their ability to operate can change with funding, access, regulations and security. It is important to distinguish community-led initiatives from the work of international agencies, and to verify current information before describing a group as active.",
+        "Strong community action is inclusive and accountable. Good projects explain their goals, involve the people affected, use resources transparently and provide ways to raise concerns. Women, young people, people with disabilities, minority communities and displaced households should not be overlooked. Community resilience is not a substitute for public responsibility, but local cooperation can help people solve problems together."
+      ],
+      "keyIdeas": [
+        "Community life includes neighbourhood, family, religious, educational and professional networks.",
+        "Local cooperation can support people during emergencies and everyday hardship.",
+        "Volunteering contributes time or skills for public benefit.",
+        "Humanitarian access and civil-society activity can change with circumstances.",
+        "Inclusive, transparent and locally accountable projects are stronger."
+      ],
+      "thinkAbout": [
+        "What makes a volunteering project safe and useful to the community?",
+        "Why should local people help set the priorities of a community project?",
+        "How can community groups make sure vulnerable people are included?"
+      ],
+      "glossary": [
+        {
+          "term": "Volunteering",
+          "meaning": "Giving time or skills to support others or a cause without ordinary wages."
+        },
+        {
+          "term": "Civil society",
+          "meaning": "Organisations and groups formed by people outside government and private business."
+        },
+        {
+          "term": "Accountability",
+          "meaning": "The responsibility to explain decisions, use resources properly and respond to concerns."
+        }
+      ],
+      "sources": [
+        {
+          "name": "UNHCR, Afghanistan operational and displacement information",
+          "url": "https://www.unhcr.org/pages/49e486eb6.html"
+        },
+        {
+          "name": "International Federation of Red Cross and Red Crescent Societies, Afghanistan country plan 2024",
+          "url": "https://prddsgofilestorage.blob.core.windows.net/api/country-plan-pdf/2023-12-06-00-01-12/public-plan-Afghanistan_INP_2024.pdf"
         }
       ]
     }
