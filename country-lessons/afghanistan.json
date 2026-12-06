@@ -1,7 +1,7 @@
 {
   "countryCode": "AFG",
   "countryName": "Afghanistan",
-  "editionNote": "Chapters 1–40 are authored; remaining chapters are being developed.",
+  "editionNote": "Chapters 1–48 are authored; remaining chapters are being developed.",
   "chapters": [
     {
       "id": "c1",
@@ -2003,6 +2003,418 @@
         {
           "name": "UN Women, Afghanistan country resources",
           "url": "https://asiapacific.unwomen.org/en/countries/afghanistan"
+        }
+      ]
+    },
+    {
+      "id": "c41",
+      "title": "Education and the school system",
+      "section": "Education and knowledge",
+      "readingTimeMinutes": 10,
+      "lesson": [
+        "Education in Afghanistan has been shaped by decades of political change, conflict, displacement and reform. The country has a network of public and private schools, religious education institutions, community learning initiatives and higher-education institutions. Access and quality differ considerably between provinces, urban and rural areas, and households with different incomes.",
+        "Primary and secondary education are important for literacy, numeracy, science, civic knowledge and preparation for work. Schools also provide social spaces where children can develop friendships and learn cooperation. Distance, poverty, shortages of classrooms and materials, teacher availability, disability access and insecurity have all affected whether children can attend regularly.",
+        "Since the Taliban returned to power in August 2021, girls' access to education beyond the primary grades has been severely restricted, and women have been barred from universities. These restrictions have had profound effects on students, families, teachers and the country's future skills base. Policies and implementation can change, so current details should be checked against recent UN and education-sector reporting.",
+        "Education is not limited to a school building. Families, libraries, community learning centres, vocational programmes, online resources and informal study can all contribute to learning. However, alternative provision cannot fully replace an inclusive, well-resourced formal education system, especially for students who lack electricity, devices, internet access or a safe place to study.",
+        "Long-term educational development requires trained and supported teachers, safe classrooms, relevant learning materials, inclusive policies and reliable funding. It also requires equal opportunity for girls and boys, children with disabilities, displaced learners and students in remote communities. Education is both a basic right and a foundation for health, livelihoods, public institutions and cultural life."
+      ],
+      "keyIdeas": [
+        "Afghanistan has public and private schools, religious institutions and community learning initiatives.",
+        "Access and quality vary by geography, household income and local conditions.",
+        "Girls' secondary education and women's university access have faced severe restrictions since 2021.",
+        "Informal and online learning can help but cannot replace an inclusive education system.",
+        "Teachers, safe schools, materials and equal access are essential to education."
+      ],
+      "thinkAbout": [
+        "What barriers can prevent a child from attending school even when a school exists?",
+        "Why can informal learning help without fully replacing formal education?",
+        "How does equal access to education affect a country's future?"
+      ],
+      "glossary": [
+        {
+          "term": "Primary education",
+          "meaning": "The first stage of formal schooling, focused on foundational learning."
+        },
+        {
+          "term": "Secondary education",
+          "meaning": "Schooling after primary education, usually including more specialised subjects."
+        },
+        {
+          "term": "Inclusive education",
+          "meaning": "Education designed so learners with different needs and backgrounds can participate fairly."
+        }
+      ],
+      "sources": [
+        {
+          "name": "UNICEF Afghanistan, Education",
+          "url": "https://www.unicef.org/afghanistan/education"
+        },
+        {
+          "name": "UNESCO, Afghanistan education profile",
+          "url": "https://www.unesco.org/en/countries/afghanistan"
+        },
+        {
+          "name": "UNAMA, education and rights reporting",
+          "url": "https://unama.unmissions.org/"
+        }
+      ]
+    },
+    {
+      "id": "c42",
+      "title": "Schools, teachers and learning environments",
+      "section": "Education and knowledge",
+      "readingTimeMinutes": 9,
+      "lesson": [
+        "A school is more than a building: it is a learning environment created by students, teachers, families, school leaders and the wider community. In Afghanistan, schools operate in settings ranging from large urban neighbourhoods to remote mountain districts. The distance a child must travel, seasonal weather, road conditions and household responsibilities can affect attendance.",
+        "Teachers play a central role in learning. They explain ideas, assess progress, support students and help create safe classrooms. Teachers need appropriate training, fair compensation, teaching materials and opportunities to develop their skills. When salaries are delayed or resources are scarce, the quality and continuity of learning can suffer.",
+        "Classroom resources may include textbooks, exercise books, blackboards, science equipment, libraries, clean water and sanitation. Schools also need safe buildings, heating or cooling appropriate to local climate, and facilities that students with disabilities can use. A shortage in any of these areas can make learning more difficult, particularly for children already facing poverty or displacement.",
+        "Families and communities can support education by encouraging attendance, communicating with teachers, helping children study and protecting time for learning. Local participation is most effective when it includes the voices of parents, students, teachers and marginalised groups. It should complement rather than replace the public responsibility to provide quality education.",
+        "Afghanistan's current education environment is affected by restrictions on girls and women, funding pressures and humanitarian needs. Reports from UNICEF, UNESCO and other organisations describe the effects on learning and the education workforce. A responsible account distinguishes long-standing challenges from policies introduced since 2021 and uses dated sources for current conditions."
+      ],
+      "keyIdeas": [
+        "Learning environments include teachers, students, facilities and community support.",
+        "Teacher training, fair pay and teaching materials affect learning quality.",
+        "Safe buildings, sanitation and disability access are important school requirements.",
+        "Families and communities can support attendance and learning.",
+        "Current restrictions and funding pressures have affected Afghanistan's education system."
+      ],
+      "thinkAbout": [
+        "What makes a classroom safe and effective?",
+        "How does a teacher's working environment affect students?",
+        "How can families support learning without replacing trained teachers?"
+      ],
+      "glossary": [
+        {
+          "term": "Pedagogy",
+          "meaning": "The methods and practice of teaching."
+        },
+        {
+          "term": "Learning environment",
+          "meaning": "The physical, social and organisational conditions in which learning takes place."
+        },
+        {
+          "term": "School attendance",
+          "meaning": "The regular presence of a learner at school."
+        }
+      ],
+      "sources": [
+        {
+          "name": "UNICEF Afghanistan, Education",
+          "url": "https://www.unicef.org/afghanistan/education"
+        },
+        {
+          "name": "UNESCO, Afghanistan education profile",
+          "url": "https://www.unesco.org/en/countries/afghanistan"
+        }
+      ]
+    },
+    {
+      "id": "c43",
+      "title": "Universities and higher education",
+      "section": "Education and knowledge",
+      "readingTimeMinutes": 10,
+      "lesson": [
+        "Afghanistan's higher-education sector includes public and private universities, institutes and specialised colleges. Institutions in cities such as Kabul, Herat, Kandahar, Balkh and Nangarhar have historically taught subjects including medicine, engineering, agriculture, law, education, languages and the humanities. The location and range of programmes vary, and institutions have experienced repeated disruption.",
+        "Universities can train professionals, conduct research, preserve knowledge and support public debate. They connect students with laboratories, libraries, lecturers and professional networks. Strong higher education also supports hospitals, schools, businesses, public administration and technical services by preparing people with specialist skills.",
+        "Since 2021, women have been prohibited from attending universities under Taliban authorities. This has excluded women from formal higher education and reduced the pool of trained professionals in fields where women are important, including health and education. The restriction has been widely criticised by the United Nations and international education organisations.",
+        "Students and academics have also faced financial hardship, migration, uncertainty about qualifications and limited access to research materials or international collaboration. Some scholars have continued teaching and research outside Afghanistan, while others remain in the country under difficult conditions. Online study and scholarships abroad can offer opportunities to some learners, but they are not accessible to everyone.",
+        "Building a strong higher-education system requires academic freedom, qualified staff, transparent standards, research funding, accessible libraries and fair admission. Equal access for women and men is essential for a society that needs doctors, teachers, engineers, scientists and other professionals. Universities contribute most when they can educate all capable students and serve the public interest."
+      ],
+      "keyIdeas": [
+        "Afghanistan has public and private higher-education institutions.",
+        "Universities train professionals and support research and public services.",
+        "Women have been barred from university attendance under Taliban authorities since 2021.",
+        "Financial pressures and migration have affected students and academics.",
+        "Equal access and academic freedom are important foundations of higher education."
+      ],
+      "thinkAbout": [
+        "How do universities contribute beyond awarding degrees?",
+        "What are the long-term effects when a large group is excluded from higher education?",
+        "Why are research funding and academic freedom important?"
+      ],
+      "glossary": [
+        {
+          "term": "Higher education",
+          "meaning": "Education beyond secondary school, including universities and professional institutes."
+        },
+        {
+          "term": "Academic freedom",
+          "meaning": "The ability of scholars and students to teach, study and research within scholarly standards without improper interference."
+        },
+        {
+          "term": "Research",
+          "meaning": "Systematic investigation to develop or test knowledge."
+        }
+      ],
+      "sources": [
+        {
+          "name": "UNESCO, Afghanistan education profile",
+          "url": "https://www.unesco.org/en/countries/afghanistan"
+        },
+        {
+          "name": "UN Women, Afghanistan country resources",
+          "url": "https://asiapacific.unwomen.org/en/countries/afghanistan"
+        },
+        {
+          "name": "UNAMA, human rights reporting",
+          "url": "https://unama.unmissions.org/"
+        }
+      ]
+    },
+    {
+      "id": "c44",
+      "title": "Literacy and lifelong learning",
+      "section": "Education and knowledge",
+      "readingTimeMinutes": 9,
+      "lesson": [
+        "Literacy is the ability to read and write with understanding. It supports everyday tasks such as reading instructions, using public information, managing money, communicating, learning new skills and participating in community life. Numeracy—the ability to work with numbers—is closely connected and helps people interpret prices, measurements, time and basic data.",
+        "Literacy levels in Afghanistan have been affected by poverty, conflict, unequal access to schools, displacement and differences in opportunity between regions and genders. Estimates vary by source, year and definition. A single national percentage can conceal large differences between women and men, younger and older people, and urban and rural communities.",
+        "Adult literacy programmes can help people who missed formal schooling. Community classes, mobile learning, radio, accessible print materials and carefully designed digital courses can provide additional routes into learning. Programmes are more effective when they use familiar languages, fit learners' schedules and respond to practical needs such as reading health information or managing a small business.",
+        "Lifelong learning continues after school and university. People learn through apprenticeships, workplace training, agriculture extension, community activities, reading, online courses and family knowledge. In a changing economy, ongoing learning helps people adapt to new technologies, improve livelihoods and participate in society.",
+        "Digital access can widen learning opportunities but also create a new divide. Learners need electricity, affordable devices, connectivity, accessible content and basic digital skills. For people with disabilities, content should be designed to work with assistive technology. Literacy policy should therefore include foundational reading and numeracy as well as the skills needed to evaluate information and use digital tools safely."
+      ],
+      "keyIdeas": [
+        "Literacy and numeracy support daily life, employment and participation.",
+        "Literacy estimates vary by source, year and population group.",
+        "Adult and community learning can provide second chances.",
+        "Lifelong learning includes formal, workplace and informal study.",
+        "Digital learning requires devices, electricity, connectivity and accessible content."
+      ],
+      "thinkAbout": [
+        "How does literacy help someone make informed decisions?",
+        "Why should literacy statistics be broken down by age, gender and location?",
+        "What barriers can prevent people from using online learning?"
+      ],
+      "glossary": [
+        {
+          "term": "Literacy",
+          "meaning": "The ability to read and write with understanding."
+        },
+        {
+          "term": "Numeracy",
+          "meaning": "The ability to understand and use numbers in practical situations."
+        },
+        {
+          "term": "Lifelong learning",
+          "meaning": "Learning that continues throughout a person's life."
+        }
+      ],
+      "sources": [
+        {
+          "name": "UNESCO Institute for Statistics, Data Browser",
+          "url": "https://databrowser.uis.unesco.org/"
+        },
+        {
+          "name": "UNICEF Afghanistan, Education",
+          "url": "https://www.unicef.org/afghanistan/education"
+        }
+      ]
+    },
+    {
+      "id": "c45",
+      "title": "Languages and multilingual life",
+      "section": "Education and knowledge",
+      "readingTimeMinutes": 10,
+      "lesson": [
+        "Afghanistan is linguistically diverse. Dari and Pashto are the two official languages named in the 2004 constitution, while Uzbeki, Turkmeni, Balochi, Pashai, Nuristani languages and other languages are used by communities in different parts of the country. The language people use may change according to home, school, work, region and the person they are speaking with.",
+        "Dari is a variety of Persian and serves as a major language of communication, literature and education in many settings. Pashto is an Iranian language with a rich oral and written tradition. Uzbeki and Turkmeni belong to the Turkic language family, while other languages of Afghanistan belong to different branches. This variety reflects the country's position at a crossroads of historical exchange.",
+        "Many Afghans are multilingual. A person may speak one language with relatives, another in a market or workplace and a further language when travelling or studying. Multilingualism can help people communicate across communities and maintain relationships with neighbouring countries and diaspora networks. It can also create challenges when public services or educational materials are available in only a limited number of languages.",
+        "Language carries more than vocabulary. It preserves place names, oral histories, poetry, humour, ecological knowledge and ways of expressing relationships. Smaller languages may be vulnerable when children stop learning them or when speakers move away from their home communities. Documentation, community teaching, books, audio archives and media can support language transmission.",
+        "Respect for linguistic diversity includes using people's preferred names for their languages and avoiding assumptions about ethnicity based on speech. Language policy affects access to education, justice, healthcare and public information. Multilingual services and teaching materials can help people participate more fully in public life."
+      ],
+      "keyIdeas": [
+        "Dari and Pashto are official languages under the 2004 constitution.",
+        "Afghanistan also has many other languages, including Turkic and smaller regional languages.",
+        "Multilingualism is common and language use changes with context.",
+        "Languages preserve oral history, literature and local knowledge.",
+        "Language access can influence education and public services."
+      ],
+      "thinkAbout": [
+        "Why might a person use different languages at home, school and work?",
+        "What kinds of cultural knowledge can be lost when a language disappears?",
+        "How can public services better include people who speak minority languages?"
+      ],
+      "glossary": [
+        {
+          "term": "Dari",
+          "meaning": "A variety of Persian and one of Afghanistan's two official languages."
+        },
+        {
+          "term": "Pashto",
+          "meaning": "An Iranian language and one of Afghanistan's two official languages."
+        },
+        {
+          "term": "Language transmission",
+          "meaning": "The process of passing a language from one generation to the next."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Constitution of Afghanistan (2004), Article 16",
+          "url": "https://www.constituteproject.org/constitution/Afghanistan_2004"
+        },
+        {
+          "name": "Ethnologue, Languages of Afghanistan",
+          "url": "https://www.ethnologue.com/country/AF/"
+        },
+        {
+          "name": "UNESCO, Languages and multilingual education",
+          "url": "https://www.unesco.org/en/languages-education"
+        }
+      ]
+    },
+    {
+      "id": "c46",
+      "title": "Literature, storytelling and written culture",
+      "section": "Education and knowledge",
+      "readingTimeMinutes": 9,
+      "lesson": [
+        "Afghanistan's literary heritage includes poetry, chronicles, religious writing, folk tales, memoirs and modern fiction. Persian-language and Pashto-language traditions are especially prominent, alongside writing in other languages. Literature has travelled across borders and centuries, connecting Afghan writers with wider intellectual and artistic worlds.",
+        "Poetry has a particularly respected place in many Afghan communities. Classical Persian poets such as Rumi and Jami are part of a wider Persianate literary heritage, while Pashto poetry has its own long and varied history. Modern writers have explored love, migration, conflict, memory, identity, family and social change. Their works may be written inside Afghanistan or in diaspora.",
+        "Oral storytelling remains important alongside books. Stories, proverbs, songs and family recollections can communicate moral lessons, humour, local history and community values. Oral forms change as they are retold, and different tellers may remember or interpret events differently. Recording oral history can preserve voices, but it should be done with consent and careful attention to context.",
+        "Writing and publishing depend on education, printing, libraries, bookshops, translation and freedom of expression. Conflict and displacement have damaged cultural institutions and separated writers from audiences. Restrictions on expression can limit which subjects are published or performed. Afghan writers abroad have helped keep literary conversations alive, but distance can make access to readers and local experience more difficult.",
+        "Literature can deepen understanding of a country because it presents individual lives rather than only statistics or political events. Reading works from different languages, generations, genders and regions helps avoid treating one author as the voice of an entire nation. Translation can widen access, although it may not capture every rhythm, wordplay or cultural reference in the original."
+      ],
+      "keyIdeas": [
+        "Afghanistan has rich Persian-language, Pashto-language and other literary traditions.",
+        "Poetry is an important form of artistic and intellectual expression.",
+        "Oral stories and proverbs preserve community memory.",
+        "Conflict and restrictions have affected writers, publishers and cultural institutions.",
+        "Reading diverse authors gives a fuller picture than relying on one voice."
+      ],
+      "thinkAbout": [
+        "What can a poem or story reveal that a statistical report cannot?",
+        "Why is consent important when recording oral histories?",
+        "What might be lost or changed when literature is translated?"
+      ],
+      "glossary": [
+        {
+          "term": "Persianate",
+          "meaning": "Relating to cultural and literary traditions influenced by Persian language and expression."
+        },
+        {
+          "term": "Chronicle",
+          "meaning": "A written account of events arranged in historical order."
+        },
+        {
+          "term": "Oral history",
+          "meaning": "Recorded or remembered accounts of the past shared through spoken testimony."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Encyclopaedia Iranica, Afghanistan: Literature",
+          "url": "https://www.iranicaonline.org/articles/afghanistan-ii-literature/"
+        },
+        {
+          "name": "UNESCO, Afghanistan intangible cultural heritage",
+          "url": "https://ich.unesco.org/en-state/afghanistan-AF"
+        }
+      ]
+    },
+    {
+      "id": "c47",
+      "title": "Poetry and the poetic tradition",
+      "section": "Education and knowledge",
+      "readingTimeMinutes": 9,
+      "lesson": [
+        "Poetry is one of the most visible strands of Afghanistan's literary culture. Poems are read, memorised, recited, sung and shared at gatherings. They can express affection, grief, spiritual reflection, political thought, humour and longing. Poetry in Dari, Pashto and other languages reflects both local experience and connections to broader regional traditions.",
+        "Classical Persian poetry has influenced readers across a wide area, including the lands that now form Afghanistan. Jami, who was born in the region of Herat in the fifteenth century, became a major poet and scholar in the Persian literary world. The city of Balkh is associated with the early life of Jalal al-Din Rumi, whose poetry later travelled far beyond the region.",
+        "Pashto poetry includes many forms and voices, from classical poets to modern writers. Khushal Khan Khattak is remembered as a major seventeenth-century Pashto poet and leader. His work includes themes of ethics, courage, identity and political life. The tradition is not limited to famous historical figures: contemporary poets continue to write about changing society and personal experience.",
+        "Poetry may be performed with music or recited without instruments. Oral forms allow poems to move between generations and communities, while printed books and digital media make them accessible to new audiences. The same poem can be interpreted differently depending on the listener's language, experience and historical moment.",
+        "Studying poetry requires attention to language and context. A translated poem may communicate its central idea while losing rhyme, rhythm, wordplay or cultural associations. Readers should compare translations where possible and learn about the poet's time and audience. Poetry offers insight into a society, but no single poem represents every Afghan person's beliefs or experiences."
+      ],
+      "keyIdeas": [
+        "Poetry is widely valued in Afghan literary and social life.",
+        "Herat is associated with Jami and a major Persian literary tradition.",
+        "Balkh is linked to the early life of Rumi.",
+        "Pashto poetry includes historic and contemporary voices.",
+        "Translation can change rhythm, sound and cultural meaning."
+      ],
+      "thinkAbout": [
+        "Why can poetry communicate emotion in a different way from prose?",
+        "How might the historical context change how a poem is understood?",
+        "What can be lost when a poem is translated?"
+      ],
+      "glossary": [
+        {
+          "term": "Recitation",
+          "meaning": "The act of reading or performing a text aloud from memory or a written source."
+        },
+        {
+          "term": "Rhyme",
+          "meaning": "A similarity of sound, often at the ends of poetic lines."
+        },
+        {
+          "term": "Poetic tradition",
+          "meaning": "A continuing body of poetic forms, themes and practices passed between generations."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Encyclopaedia Iranica, Afghanistan: Literature",
+          "url": "https://www.iranicaonline.org/articles/afghanistan-ii-literature/"
+        },
+        {
+          "name": "Encyclopaedia Britannica, Jami",
+          "url": "https://www.britannica.com/biography/Jami"
+        },
+        {
+          "name": "Encyclopaedia Britannica, Rumi",
+          "url": "https://www.britannica.com/biography/Rumi"
+        }
+      ]
+    },
+    {
+      "id": "c48",
+      "title": "Science, technology and innovation",
+      "section": "Education and knowledge",
+      "readingTimeMinutes": 10,
+      "lesson": [
+        "Science and innovation in Afghanistan include practical problem-solving in agriculture, water management, public health, engineering, communications, education and business. Innovation does not only happen in large laboratories: farmers adapting irrigation, technicians repairing equipment, health workers improving services and entrepreneurs using digital tools all contribute to applied knowledge.",
+        "Universities and technical institutes have historically trained people in medicine, engineering, agriculture, computer science and other fields. Research capacity depends on stable institutions, qualified teachers, laboratories, libraries, funding and opportunities to collaborate. Conflict and migration have disrupted these systems, while restrictions on education have reduced opportunities for many potential researchers and professionals.",
+        "Digital technology has expanded access to information and communication for some Afghans. Mobile phones and online platforms can support business, distance learning, family contact and access to services. However, connectivity is uneven and depends on electricity, affordability, infrastructure, digital literacy and safe access. Rural and low-income households may face barriers that urban users do not.",
+        "Afghanistan faces scientific and technical challenges with direct effects on daily life. These include water scarcity, drought, earthquakes, public health needs, food production, transport and energy access. Local knowledge and modern research can complement each other: effective solutions should be tested, adapted to local conditions and developed with the participation of the people who will use them.",
+        "Innovation requires an environment where people can learn, experiment, exchange ideas and apply their skills. Supporting girls' and women's education, academic freedom, vocational training, research partnerships and fair access to technology is important for the whole country's future. Afghan scientists, engineers and entrepreneurs in the diaspora can also contribute through collaboration, mentoring and knowledge exchange."
+      ],
+      "keyIdeas": [
+        "Innovation includes practical solutions in farming, water, health, engineering and business.",
+        "Research needs institutions, funding, qualified staff and collaboration.",
+        "Digital access depends on electricity, affordability and digital skills.",
+        "Local knowledge and scientific research can strengthen one another.",
+        "Inclusive education and open exchange of ideas support innovation."
+      ],
+      "thinkAbout": [
+        "What is an example of innovation that does not require a high-tech laboratory?",
+        "Why must a technical solution be adapted to local conditions?",
+        "How can diaspora professionals support research and skills development?"
+      ],
+      "glossary": [
+        {
+          "term": "Innovation",
+          "meaning": "A new or improved idea, method or product that provides practical value."
+        },
+        {
+          "term": "Digital literacy",
+          "meaning": "The ability to use digital devices and information safely and effectively."
+        },
+        {
+          "term": "Applied research",
+          "meaning": "Research designed to solve a practical problem."
+        }
+      ],
+      "sources": [
+        {
+          "name": "World Bank, Afghanistan development and economic research",
+          "url": "https://www.worldbank.org/en/country/afghanistan"
+        },
+        {
+          "name": "UNESCO, Science, technology and innovation",
+          "url": "https://www.unesco.org/en/natural-sciences/science-technology-innovation"
+        },
+        {
+          "name": "UNICEF Afghanistan, Education",
+          "url": "https://www.unicef.org/afghanistan/education"
         }
       ]
     }
