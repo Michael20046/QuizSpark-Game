@@ -1,7 +1,7 @@
 {
   "countryCode": "AFG",
   "countryName": "Afghanistan",
-  "editionNote": "Chapters 1–32 are authored; remaining chapters are being developed.",
+  "editionNote": "Chapters 1–40 are authored; remaining chapters are being developed.",
   "chapters": [
     {
       "id": "c1",
@@ -1583,6 +1583,426 @@
         {
           "name": "International Federation of Red Cross and Red Crescent Societies, Afghanistan country plan 2024",
           "url": "https://prddsgofilestorage.blob.core.windows.net/api/country-plan-pdf/2023-12-06-00-01-12/public-plan-Afghanistan_INP_2024.pdf"
+        }
+      ]
+    },
+    {
+      "id": "c33",
+      "title": "Cultural traditions and everyday heritage",
+      "section": "Culture and traditions",
+      "readingTimeMinutes": 9,
+      "lesson": [
+        "Afghanistan's cultural traditions reflect its position at the meeting point of Central Asia, South Asia and the Iranian cultural world. Centuries of movement, trade, scholarship, faith and migration have shaped local practices. Traditions are not identical across the country: language, region, family, community and personal choice all influence how people celebrate, dress, cook, create art and mark important events.",
+        "Some traditions are passed on through family and community life rather than through written books. Storytelling, poetry, proverbs, hospitality, craft skills, music, food preparation and seasonal customs can carry memories from one generation to another. These practices are examples of intangible cultural heritage: living knowledge and expression that communities recognise as part of their heritage.",
+        "UNESCO's listings connected with Afghanistan include Nawrouz, Yaldā/Chella, the art of crafting and playing the rubab, traditional silk production and Behzad's style of miniature art. These recognitions show that heritage can be shared across borders and communities. A UNESCO listing does not mean every Afghan practises a tradition in the same way, or that a practice is free from change.",
+        "Afghanistan's built heritage is also significant. Historic mosques, shrines, gardens, bazaars, houses, archaeological places and monuments tell stories about architecture, belief, trade and artistic exchange. The Bamiyan Valley and the Minaret of Jam are among the country's internationally recognised World Heritage properties. Protecting heritage involves both conserving physical places and supporting the people who keep living traditions meaningful.",
+        "Culture is not only a record of the past. Artists, craftspeople, cooks, writers, musicians and families continue to adapt traditions to new circumstances, including migration and life in the diaspora. Conflict, restrictions, poverty and loss of access to cultural spaces can threaten this work. Respectful cultural preservation supports community leadership, accurate documentation and the right of people to decide how their heritage is represented."
+      ],
+      "keyIdeas": [
+        "Afghan culture reflects long contact among neighbouring regions and many local communities.",
+        "Living heritage includes oral traditions, skills, customs, food, music and craft.",
+        "UNESCO recognises several Afghan and shared multinational heritage practices.",
+        "Built heritage and living traditions both need protection.",
+        "Traditions evolve and should not be presented as identical across all communities."
+      ],
+      "thinkAbout": [
+        "What is the difference between a historic monument and intangible cultural heritage?",
+        "Why can a cultural tradition be shared by several countries?",
+        "How can communities protect heritage while allowing it to change?"
+      ],
+      "glossary": [
+        {
+          "term": "Intangible cultural heritage",
+          "meaning": "Living traditions, knowledge, skills and expressions passed between generations."
+        },
+        {
+          "term": "Safeguarding",
+          "meaning": "Actions that help keep cultural heritage alive and respected."
+        },
+        {
+          "term": "Diaspora",
+          "meaning": "People from a country or community who live elsewhere while maintaining connections."
+        }
+      ],
+      "sources": [
+        {
+          "name": "UNESCO, Afghanistan — Intangible Cultural Heritage",
+          "url": "https://ich.unesco.org/en-state/afghanistan-AF"
+        },
+        {
+          "name": "UNESCO, Afghanistan's Cultural Heritage Safeguarding Campaign",
+          "url": "https://whc.unesco.org/en/activities/2"
+        },
+        {
+          "name": "UNESCO World Heritage Centre, Afghanistan properties",
+          "url": "https://whc.unesco.org/en/statesparties/af/"
+        }
+      ]
+    },
+    {
+      "id": "c34",
+      "title": "Traditional clothing and textiles",
+      "section": "Culture and traditions",
+      "readingTimeMinutes": 9,
+      "lesson": [
+        "Traditional clothing in Afghanistan varies by region, climate, community, occasion and personal preference. Common forms include loose trousers, long tunics, dresses, waistcoats, coats, shawls, scarves and head coverings. Garments may be made for daily work, travel, ceremonies or special celebrations. It is inaccurate to describe one outfit as the clothing of every Afghan.",
+        "Textiles are an important part of the country's craft heritage. Weaving, embroidery, decorative stitching, dyeing and tailoring create fabrics and garments that can carry local patterns and techniques. Materials and designs vary: wool is useful in colder areas, while cotton and lighter fabrics are suited to warmer conditions. Silk production and weaving have a long regional history.",
+        "Carpet and rug making is especially well known. Afghan carpets are produced in different styles and by different communities, with designs and techniques influenced by local histories and neighbouring regions. Rugs can be used in homes and prayer spaces, sold in markets or exported. Their patterns should not be treated as a single national code: designs differ between workshops, families and places.",
+        "Textile skills can provide income and creative expression, including for home-based producers and small workshops. However, craftspeople may face limited access to markets, materials, finance, safe workplaces and fair prices. When buying handmade goods, consumers can ask about the maker, materials, production methods and whether the price fairly rewards the people doing the work.",
+        "Clothing is also connected to identity and changing social conditions. People may combine traditional garments with contemporary styles, and Afghan designers and makers in the country and abroad reinterpret familiar forms. A respectful study of clothing avoids judging people by what they wear and recognises that dress is shaped by individual choice as well as social expectations."
+      ],
+      "keyIdeas": [
+        "Clothing differs across Afghanistan's regions, communities and occasions.",
+        "Textile heritage includes weaving, embroidery, dyeing and tailoring.",
+        "Carpets and rugs are important craft products with varied regional styles.",
+        "Craft livelihoods depend on fair markets and access to materials.",
+        "Traditional and contemporary clothing often influence one another."
+      ],
+      "thinkAbout": [
+        "How can climate influence the materials used in clothing?",
+        "Why should carpet designs not be treated as one uniform national style?",
+        "What questions can help a buyer support craftspeople fairly?"
+      ],
+      "glossary": [
+        {
+          "term": "Textile",
+          "meaning": "A flexible material made by weaving, knitting, felting or other processes."
+        },
+        {
+          "term": "Embroidery",
+          "meaning": "Decorative designs stitched onto fabric."
+        },
+        {
+          "term": "Sericulture",
+          "meaning": "The raising of silkworms to produce silk."
+        }
+      ],
+      "sources": [
+        {
+          "name": "UNESCO, Afghanistan — Intangible Cultural Heritage",
+          "url": "https://ich.unesco.org/en-state/afghanistan-AF"
+        },
+        {
+          "name": "ICOMOS, Keeping History Alive: Safeguarding Cultural Heritage in Post-Conflict Afghanistan (2015)",
+          "url": "https://publ.icomos.org/publicomos/jlbSai?base=technica&file=1452.pdf&html=Bur&path=232932e.pdf"
+        },
+        {
+          "name": "UNESCO, Sericulture and traditional production of silk for weaving",
+          "url": "https://ich.unesco.org/en/RL/sericulture-and-traditional-production-of-silk-for-weaving-01806"
+        }
+      ]
+    },
+    {
+      "id": "c35",
+      "title": "Afghan cuisine and food traditions",
+      "section": "Culture and traditions",
+      "readingTimeMinutes": 9,
+      "lesson": [
+        "Afghan cuisine reflects the country's geography and its links with neighbouring food cultures. Rice, wheat, bread, vegetables, fruit, yoghurt, legumes, herbs and meat are used in many regional dishes. What people eat depends on season, household income, local agriculture, religious practice and availability. There is no single menu shared by every family.",
+        "Kabuli pulao is one of the best-known dishes associated with Afghanistan. It commonly combines rice with meat, carrots and raisins, though recipes differ. Other well-known foods include mantu, steamed dumplings often filled with seasoned meat; ashak, dumplings commonly served with a sauce; and a range of soups, breads and rice dishes. Names and recipes can vary by region and household.",
+        "Bread is important in daily meals and may be baked in different shapes and styles. Naan and other flatbreads can accompany stews, vegetables and yoghurt. Fresh and dried fruits, nuts and seeds are also valued, reflecting the importance of orchards and trade in products such as grapes, apricots, almonds and pomegranates in suitable growing areas.",
+        "Tea and hospitality are closely associated in many social settings. Guests may be offered green or black tea, sometimes with sweets, dried fruit or nuts. Shared meals can strengthen family and community relationships, but practices differ and household resources vary. Food traditions are also carried abroad by Afghan diaspora communities, where cooks adapt recipes to ingredients available in their new homes.",
+        "Food security is a serious issue for many households and should be distinguished from culinary heritage. Drought, economic hardship, displacement and disruptions to livelihoods can make it difficult to obtain enough nutritious food. Studying cuisine should therefore include both the pleasure and skill of cooking and the importance of reliable access to safe, affordable food."
+      ],
+      "keyIdeas": [
+        "Afghan cooking uses grains, rice, vegetables, fruit, dairy, herbs and varied proteins.",
+        "Kabuli pulao, mantu and ashak are widely recognised dishes, with regional variations.",
+        "Bread, tea, nuts and dried fruit are common parts of food culture.",
+        "Recipes adapt as families migrate and ingredients change.",
+        "Food heritage and food security are different but connected subjects."
+      ],
+      "thinkAbout": [
+        "How do geography and agriculture influence what people cook?",
+        "Why do recipes change when families move to another country?",
+        "What is the difference between celebrating cuisine and addressing food insecurity?"
+      ],
+      "glossary": [
+        {
+          "term": "Cuisine",
+          "meaning": "The characteristic style of cooking and food of a place or community."
+        },
+        {
+          "term": "Pulao",
+          "meaning": "A rice dish cooked with seasonings and often other ingredients."
+        },
+        {
+          "term": "Food security",
+          "meaning": "Reliable access to enough safe and nutritious food for an active, healthy life."
+        }
+      ],
+      "sources": [
+        {
+          "name": "ICOMOS, Keeping History Alive: Safeguarding Cultural Heritage in Post-Conflict Afghanistan (2015)",
+          "url": "https://publ.icomos.org/publicomos/jlbSai?base=technica&file=1452.pdf&html=Bur&path=232932e.pdf"
+        },
+        {
+          "name": "World Food Programme, Afghanistan country page",
+          "url": "https://www.wfp.org/countries/afghanistan"
+        },
+        {
+          "name": "FAO, Afghanistan country profile",
+          "url": "https://www.fao.org/countryprofiles/index/en/?iso3=AFG"
+        }
+      ]
+    },
+    {
+      "id": "c36",
+      "title": "Music, instruments and dance",
+      "section": "Culture and traditions",
+      "readingTimeMinutes": 10,
+      "lesson": [
+        "Afghanistan has diverse musical traditions connected to different languages, regions, communities and historical influences. Music may accompany poetry, storytelling, family gatherings, celebrations and artistic performance. Styles range from local folk forms to classical and contemporary music. Afghan musicians have also created work in diaspora communities and in collaboration with artists from other countries.",
+        "The rubab, a short-necked string instrument, is strongly associated with Afghan musical heritage. Other instruments used in different traditions include the dambura, tabla, dutar and various drums and flutes. Instruments and performance styles differ across regions. In 2024 UNESCO inscribed the art of crafting and playing the rubab as shared heritage of Afghanistan, Iran, Tajikistan and Uzbekistan.",
+        "Poetry and song are closely connected in many musical traditions. Performers may sing in Dari, Pashto and other languages, using forms that express love, longing, memory, humour, spiritual reflection or social experience. Music can preserve local histories and help people maintain cultural connections when they live far from their birthplace.",
+        "Attan is a well-known group dance associated especially with Pashtun communities and performed in a range of social and celebratory settings. It often involves dancers moving in a circle or coordinated formation, with rhythm and tempo building during the performance. Other communities have their own dance forms, and not all Afghans dance or celebrate in the same way.",
+        "Music and dance have faced serious restrictions under Taliban authorities since 2021, affecting performers, teachers, instruments and public cultural life. Conditions and enforcement can vary, and many artists have continued or relocated their work abroad. Any description of current performance opportunities should be dated and should distinguish the country's rich musical heritage from present-day limits on its public expression."
+      ],
+      "keyIdeas": [
+        "Afghan music includes regional, classical, folk and contemporary traditions.",
+        "The rubab is a prominent instrument and its craft tradition was inscribed by UNESCO in 2024.",
+        "Poetry and song preserve language, memory and emotional expression.",
+        "Attan is a recognised group dance, especially associated with Pashtun communities.",
+        "Restrictions since 2021 have affected music-making and cultural expression."
+      ],
+      "thinkAbout": [
+        "How can an instrument become a symbol of cultural identity?",
+        "What kinds of stories can songs and poetry preserve?",
+        "Why should a lesson distinguish cultural heritage from current restrictions?"
+      ],
+      "glossary": [
+        {
+          "term": "Rubab",
+          "meaning": "A traditional short-necked string instrument associated with Afghan and regional music."
+        },
+        {
+          "term": "Attan",
+          "meaning": "A group dance associated especially with Pashtun communities."
+        },
+        {
+          "term": "Oral tradition",
+          "meaning": "Knowledge and expression passed on through speech, song and performance."
+        }
+      ],
+      "sources": [
+        {
+          "name": "UNESCO, Afghanistan — Intangible Cultural Heritage",
+          "url": "https://ich.unesco.org/en-state/afghanistan-AF"
+        },
+        {
+          "name": "United Nations document A/79/330 (2024), section on cultural rights in Afghanistan",
+          "url": "https://documents.un.org/api/symbol/access?l=en&s=A%2F79%2F330&t=pdf"
+        },
+        {
+          "name": "UNESCO, Art of crafting and playing rubab/rabab",
+          "url": "https://ich.unesco.org/en/RL/art-of-crafting-and-playing-rubabrabab-02085"
+        }
+      ]
+    },
+    {
+      "id": "c37",
+      "title": "Visual arts and traditional crafts",
+      "section": "Culture and traditions",
+      "readingTimeMinutes": 9,
+      "lesson": [
+        "Afghan visual arts include miniature painting, calligraphy, ceramics, metalwork, woodwork, stone carving, jewellery, architectural decoration and textile design. These forms have developed through local creativity and centuries of exchange across Central and South Asia and the Iranian cultural region. Different cities and communities became known for particular skills and artistic traditions.",
+        "Herat has an important place in the history of Persianate miniature painting and book arts. The name Behzad is associated with a celebrated artistic tradition, and UNESCO inscribed Behzad's style of miniature art in 2025. Miniature painting uses fine detail, careful composition and colour to illustrate stories, historical scenes and literary works.",
+        "Craft traditions are often learned through practice and apprenticeship. A maker may learn to prepare materials, use specialist tools, repeat a pattern and judge quality through years of observation and guided work. Skills may be transmitted within families, workshops or community networks. The knowledge includes not only how to make an object but also where materials come from and what designs mean to their makers.",
+        "Crafts support livelihoods as well as cultural expression. Carpets, embroidery, ceramics, jewellery, carved objects and painted works may be sold locally or internationally. Producers can face challenges such as unstable demand, limited access to finance, counterfeit claims, poor working conditions and intermediaries who capture much of the final sale price. Ethical trade should recognise makers and reward their skills fairly.",
+        "Artistic heritage is vulnerable to conflict, looting, neglect, restrictions and loss of training opportunities. Museums, archives, schools, families and community organisations all have roles in preservation. Digital documentation can help record works and techniques, but it should be done with permission and should not replace the physical protection of objects or the support of living artists."
+      ],
+      "keyIdeas": [
+        "Afghan arts include miniature painting, calligraphy, ceramics, metalwork, textiles and architecture.",
+        "Herat is associated with important miniature-painting traditions.",
+        "UNESCO inscribed Behzad's style of miniature art in 2025.",
+        "Craft skills are often passed on through apprenticeship and practice.",
+        "Preservation should support both historic objects and living craftspeople."
+      ],
+      "thinkAbout": [
+        "Why is apprenticeship useful for preserving complex craft skills?",
+        "How can a buyer distinguish fair craft trade from exploitation?",
+        "What can digital archives preserve, and what can they not replace?"
+      ],
+      "glossary": [
+        {
+          "term": "Miniature painting",
+          "meaning": "A highly detailed small-scale painting, often used to illustrate manuscripts."
+        },
+        {
+          "term": "Calligraphy",
+          "meaning": "The art of producing decorative and expressive handwriting."
+        },
+        {
+          "term": "Apprenticeship",
+          "meaning": "Learning a skill through practical training with an experienced craftsperson."
+        }
+      ],
+      "sources": [
+        {
+          "name": "UNESCO, Afghanistan — Intangible Cultural Heritage",
+          "url": "https://ich.unesco.org/en-state/afghanistan-AF"
+        },
+        {
+          "name": "UNESCO, Afghanistan's Cultural Heritage Safeguarding Campaign",
+          "url": "https://whc.unesco.org/en/activities/2"
+        },
+        {
+          "name": "ICOMOS, Keeping History Alive: Safeguarding Cultural Heritage in Post-Conflict Afghanistan (2015)",
+          "url": "https://publ.icomos.org/publicomos/jlbSai?base=technica&file=1452.pdf&html=Bur&path=232932e.pdf"
+        }
+      ]
+    },
+    {
+      "id": "c38",
+      "title": "Festivals and seasonal celebrations",
+      "section": "Culture and traditions",
+      "readingTimeMinutes": 10,
+      "lesson": [
+        "Afghanistan's calendar of celebrations includes religious observances, family gatherings and seasonal traditions. Practices differ across communities and households, and the way an event is marked can change with local circumstances. A careful account distinguishes the meaning of a festival from whether public celebrations are currently permitted or practical.",
+        "Eid al-Fitr marks the end of Ramadan, the month of fasting in the Islamic calendar. Eid al-Adha is another major Islamic festival associated with the Hajj and the story of Abraham's devotion. Families may attend prayers, visit relatives, share meals and give to people in need. The details of celebration vary, and not every household has the same resources or customs.",
+        "Nowruz marks the beginning of the solar new year around the spring equinox and is celebrated across several countries and communities in the region. Yaldā or Chella marks the longest night of the year and is associated with family gatherings, poetry and seasonal foods. UNESCO inscribed Nowruz in 2024 as a multinational element and Yaldā/Chella in 2022 as shared intangible cultural heritage.",
+        "Festivals can strengthen relationships across generations. Children may learn songs, stories, recipes and family histories while preparing for a celebration. Markets and craft producers may also experience seasonal demand. However, economic hardship, displacement, insecurity and restrictions can change how people gather, and some families may observe privately or not celebrate at all.",
+        "Current conditions matter. United Nations reporting in 2024 described restrictions on public observance of Nowruz and Yaldā under Taliban rule. Rules and enforcement may change, so readers should check recent, reliable reporting before describing what public celebration is allowed today. Cultural recognition by UNESCO documents heritage; it does not guarantee that communities can freely practise it in every place or period."
+      ],
+      "keyIdeas": [
+        "Eid al-Fitr and Eid al-Adha are major Islamic festivals.",
+        "Nowruz is associated with the spring equinox and a new year.",
+        "Yaldā/Chella is associated with the winter solstice and the longest night.",
+        "UNESCO recognises Nowruz and Yaldā/Chella as shared intangible heritage.",
+        "Current restrictions can affect public celebrations and should be described with dates."
+      ],
+      "thinkAbout": [
+        "How do seasonal festivals connect people to the natural calendar?",
+        "Why can a festival be culturally important even when public celebrations are restricted?",
+        "How can families pass festival traditions to younger generations?"
+      ],
+      "glossary": [
+        {
+          "term": "Equinox",
+          "meaning": "A time when day and night are approximately equal in length."
+        },
+        {
+          "term": "Solstice",
+          "meaning": "The point in the year when daylight or darkness reaches its greatest duration."
+        },
+        {
+          "term": "Intangible heritage",
+          "meaning": "Living practices and knowledge that communities pass between generations."
+        }
+      ],
+      "sources": [
+        {
+          "name": "UNESCO, Afghanistan — Intangible Cultural Heritage",
+          "url": "https://ich.unesco.org/en-state/afghanistan-AF"
+        },
+        {
+          "name": "United Nations document A/79/330 (2024), section on cultural rights in Afghanistan",
+          "url": "https://documents.un.org/api/symbol/access?l=en&s=A%2F79%2F330&t=pdf"
+        }
+      ]
+    },
+    {
+      "id": "c39",
+      "title": "Marriage ceremonies and family celebrations",
+      "section": "Culture and traditions",
+      "readingTimeMinutes": 9,
+      "lesson": [
+        "Marriage in Afghanistan is shaped by religion, family relationships, local customs, personal circumstances and the law. Ceremonies vary among communities and households. Some weddings are large public events, while others are modest family gatherings. It is misleading to describe one ceremony as universal or to assume that every couple has the same experience.",
+        "Muslim marriage commonly includes a nikah, a contract that establishes the marriage and records the agreement and responsibilities recognised within the religious tradition. Practices around the ceremony, witnesses, gifts and family participation vary. Civil law, religious interpretation and customary practice may interact, and the legal situation should be checked using current, authoritative sources.",
+        "Wedding celebrations may include special clothing, music where permitted, shared meals, poetry, dancing in some communities and visits between families. In some settings, celebrations for women and men may be arranged separately; in others, arrangements differ. Food, clothing and ceremonial details often reflect local resources and family preferences.",
+        "Marriage customs can include negotiations about mahr, the gift or financial entitlement associated with the marriage contract, and other exchanges between families. These practices are not all the same and should not be confused with a single fixed price for marriage. Financial pressure and expensive celebrations can create hardship, which is why some families choose simpler ceremonies.",
+        "Consent, safety and legal protections are essential. Child marriage and forced marriage are serious human-rights concerns, not harmless cultural traditions. International organisations have documented risks affecting girls in Afghanistan, especially during economic and humanitarian crises. A respectful account recognises cultural diversity while making clear that every person has a right to free and informed consent and protection from coercion."
+      ],
+      "keyIdeas": [
+        "Marriage customs differ by community, region, household and personal choice.",
+        "A nikah is a religious marriage contract in Muslim tradition.",
+        "Mahr is associated with the marriage contract and should not be confused with a universal bride price.",
+        "Wedding celebrations vary in size, format, food and clothing.",
+        "Consent and protection from forced or child marriage are fundamental."
+      ],
+      "thinkAbout": [
+        "Why is it important not to describe one wedding custom as universal?",
+        "What is the purpose of consent in a marriage?",
+        "How can families celebrate while avoiding harmful financial pressure?"
+      ],
+      "glossary": [
+        {
+          "term": "Nikah",
+          "meaning": "An Islamic marriage contract and ceremony."
+        },
+        {
+          "term": "Mahr",
+          "meaning": "A gift or financial entitlement agreed for the bride in an Islamic marriage contract."
+        },
+        {
+          "term": "Consent",
+          "meaning": "A free and informed agreement made without force, threats or coercion."
+        }
+      ],
+      "sources": [
+        {
+          "name": "UNICEF Afghanistan, child protection and child marriage resources",
+          "url": "https://www.unicef.org/afghanistan/child-protection"
+        },
+        {
+          "name": "UNFPA Afghanistan, child marriage and reproductive health resources",
+          "url": "https://afghanistan.unfpa.org/"
+        },
+        {
+          "name": "UN Women, Afghanistan country resources",
+          "url": "https://asiapacific.unwomen.org/en/countries/afghanistan"
+        }
+      ]
+    },
+    {
+      "id": "c40",
+      "title": "Sports, traditional games and recreation",
+      "section": "Culture and traditions",
+      "readingTimeMinutes": 9,
+      "lesson": [
+        "Sport and recreation in Afghanistan include traditional games, equestrian events, football, cricket, martial arts, volleyball and other activities. What is available depends on location, facilities, resources and social conditions. Sport can provide exercise, teamwork, enjoyment and a sense of connection across communities.",
+        "Buzkashi is one of the best-known traditional equestrian sports associated with Afghanistan and parts of Central Asia. Riders on horseback compete in a demanding game involving carrying an object toward a scoring area. Rules and formats vary by setting and tournament. The sport requires skilled riding, trained horses, organisation and substantial resources.",
+        "Cricket has become especially popular in Afghanistan over recent decades, with national and international teams giving many people a shared sporting interest. Football is also widely followed and played. Athletes from Afghanistan and the diaspora have competed in international events, while local clubs and informal games create opportunities for young people to develop skills.",
+        "Traditional recreation can include kite flying, wrestling, local contests, horseback activities and children's games. These activities may be connected to particular seasons, neighbourhoods or community gatherings. They should be described as examples rather than as activities practised by every Afghan. Access to safe play spaces and equipment can be limited, particularly for children affected by poverty or displacement.",
+        "Participation in sport is not equally available to everyone. Women and girls have faced severe restrictions on sport and public participation under Taliban authorities since 2021, while athletes have also experienced displacement and uncertainty. A fair account of Afghan sport recognises the achievements of athletes and the value of inclusive recreation, while acknowledging barriers to equal participation."
+      ],
+      "keyIdeas": [
+        "Afghanistan has traditional and modern sporting interests.",
+        "Buzkashi is a prominent equestrian sport shared in the wider Central Asian region.",
+        "Cricket and football are widely followed and played.",
+        "Traditional games and recreation vary by community and location.",
+        "Restrictions have severely affected opportunities for women and girls in sport since 2021."
+      ],
+      "thinkAbout": [
+        "What skills and resources are needed for an equestrian sport such as buzkashi?",
+        "How can sport build community across language and regional differences?",
+        "Why should access to sport be considered an issue of inclusion and opportunity?"
+      ],
+      "glossary": [
+        {
+          "term": "Equestrian",
+          "meaning": "Related to horse riding or horse sports."
+        },
+        {
+          "term": "Recreation",
+          "meaning": "Activities people do for enjoyment, relaxation or exercise."
+        },
+        {
+          "term": "Inclusion",
+          "meaning": "Ensuring people have fair opportunities to participate and belong."
+        }
+      ],
+      "sources": [
+        {
+          "name": "ICOMOS, Keeping History Alive: Safeguarding Cultural Heritage in Post-Conflict Afghanistan (2015)",
+          "url": "https://publ.icomos.org/publicomos/jlbSai?base=technica&file=1452.pdf&html=Bur&path=232932e.pdf"
+        },
+        {
+          "name": "International Olympic Committee, Afghanistan National Olympic Committee",
+          "url": "https://olympics.com/ioc/afghanistan"
+        },
+        {
+          "name": "UN Women, Afghanistan country resources",
+          "url": "https://asiapacific.unwomen.org/en/countries/afghanistan"
         }
       ]
     }
