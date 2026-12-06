@@ -1,7 +1,7 @@
 {
   "countryCode": "AFG",
   "countryName": "Afghanistan",
-  "editionNote": "Foundational lessons. Population and political descriptions are date-sensitive; check the linked primary sources before publication or use in decisions.",
+  "editionNote": "Foundational lessons. Population and political descriptions are date-sensitive; check linked sources before publication or use in decisions. Chapters 1–16 are authored; remaining chapters are being developed.",
   "chapters": [
     {
       "id": "c1",
@@ -30,14 +30,32 @@
         "Which facts in a country profile need a date because they can change?"
       ],
       "glossary": [
-        {"term":"Landlocked","meaning":"A country that has no direct coastline on an ocean or sea."},
-        {"term":"Diaspora","meaning":"People from a country or community who live in other parts of the world."},
-        {"term":"Multilingual","meaning":"Able to use or communicate in more than one language."}
+        {
+          "term": "Landlocked",
+          "meaning": "A country that has no direct coastline on an ocean or sea."
+        },
+        {
+          "term": "Diaspora",
+          "meaning": "People from a country or community who live in other parts of the world."
+        },
+        {
+          "term": "Multilingual",
+          "meaning": "Able to use or communicate in more than one language."
+        }
       ],
       "sources": [
-        {"name":"United Nations Statistics Division, World Statistics Pocketbook 2025 — Afghanistan","url":"https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf"},
-        {"name":"World Bank, Afghanistan geography, demographics and economy","url":"https://documents1.worldbank.org/curated/en/099151502022339685/pdf/P1722860cde58709908c5909993c5ecb1f1.pdf"},
-        {"name":"CIA World Factbook archive — Afghanistan (2025 edition)","url":"https://www.thefactbook.org/afghanistan"}
+        {
+          "name": "United Nations Statistics Division, World Statistics Pocketbook 2025 — Afghanistan",
+          "url": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf"
+        },
+        {
+          "name": "World Bank, Afghanistan geography, demographics and economy",
+          "url": "https://documents1.worldbank.org/curated/en/099151502022339685/pdf/P1722860cde58709908c5909993c5ecb1f1.pdf"
+        },
+        {
+          "name": "CIA World Factbook archive — Afghanistan (2025 edition)",
+          "url": "https://www.thefactbook.org/afghanistan"
+        }
       ]
     },
     {
@@ -64,13 +82,28 @@
         "Why should writers explain whose terminology they are using?"
       ],
       "glossary": [
-        {"term":"Constitution","meaning":"A country's fundamental legal framework describing institutions, powers and rights."},
-        {"term":"National identity","meaning":"A sense of belonging connected to a country and its people, history or civic life."},
-        {"term":"Ethnic identity","meaning":"A form of identity connected to shared ancestry, culture, history or community."}
+        {
+          "term": "Constitution",
+          "meaning": "A country's fundamental legal framework describing institutions, powers and rights."
+        },
+        {
+          "term": "National identity",
+          "meaning": "A sense of belonging connected to a country and its people, history or civic life."
+        },
+        {
+          "term": "Ethnic identity",
+          "meaning": "A form of identity connected to shared ancestry, culture, history or community."
+        }
       ],
       "sources": [
-        {"name":"Constitution of Afghanistan (2004), English translation","url":"https://www.constituteproject.org/constitution/Afghanistan_2004"},
-        {"name":"CIA World Factbook archive — Afghanistan (2025 edition)","url":"https://www.thefactbook.org/afghanistan"}
+        {
+          "name": "Constitution of Afghanistan (2004), English translation",
+          "url": "https://www.constituteproject.org/constitution/Afghanistan_2004"
+        },
+        {
+          "name": "CIA World Factbook archive — Afghanistan (2025 edition)",
+          "url": "https://www.thefactbook.org/afghanistan"
+        }
       ]
     },
     {
@@ -95,13 +128,28 @@
         "How can a textbook explain contested symbols in a neutral way?"
       ],
       "glossary": [
-        {"term":"Emblem","meaning":"A visual design used to represent a country, organisation or institution."},
-        {"term":"De facto","meaning":"Existing in practice, whether or not it has full legal or international recognition."},
-        {"term":"Tricolour","meaning":"A flag made up of three colours, often arranged in bands."}
+        {
+          "term": "Emblem",
+          "meaning": "A visual design used to represent a country, organisation or institution."
+        },
+        {
+          "term": "De facto",
+          "meaning": "Existing in practice, whether or not it has full legal or international recognition."
+        },
+        {
+          "term": "Tricolour",
+          "meaning": "A flag made up of three colours, often arranged in bands."
+        }
       ],
       "sources": [
-        {"name":"Encyclopaedia Britannica — Afghanistan","url":"https://www.britannica.com/place/Afghanistan"},
-        {"name":"CIA World Factbook archive — Afghanistan (2025 edition)","url":"https://www.thefactbook.org/afghanistan"}
+        {
+          "name": "Encyclopaedia Britannica — Afghanistan",
+          "url": "https://www.britannica.com/place/Afghanistan"
+        },
+        {
+          "name": "CIA World Factbook archive — Afghanistan (2025 edition)",
+          "url": "https://www.thefactbook.org/afghanistan"
+        }
       ]
     },
     {
@@ -127,13 +175,28 @@
         "Why can two population estimates for the same city both appear in published sources?"
       ],
       "glossary": [
-        {"term":"Metropolitan area","meaning":"A city and its surrounding connected towns and settlements."},
-        {"term":"Urbanisation","meaning":"The growth in the share of people living in towns and cities."},
-        {"term":"Municipality","meaning":"A local administrative area responsible for services and local governance."}
+        {
+          "term": "Metropolitan area",
+          "meaning": "A city and its surrounding connected towns and settlements."
+        },
+        {
+          "term": "Urbanisation",
+          "meaning": "The growth in the share of people living in towns and cities."
+        },
+        {
+          "term": "Municipality",
+          "meaning": "A local administrative area responsible for services and local governance."
+        }
       ],
       "sources": [
-        {"name":"United Nations Statistics Division, World Statistics Pocketbook 2025 — Afghanistan","url":"https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf"},
-        {"name":"World Bank, Afghanistan geography, demographics and economy","url":"https://documents1.worldbank.org/curated/en/099151502022339685/pdf/P1722860cde58709908c5909993c5ecb1f1.pdf"}
+        {
+          "name": "United Nations Statistics Division, World Statistics Pocketbook 2025 — Afghanistan",
+          "url": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf"
+        },
+        {
+          "name": "World Bank, Afghanistan geography, demographics and economy",
+          "url": "https://documents1.worldbank.org/curated/en/099151502022339685/pdf/P1722860cde58709908c5909993c5ecb1f1.pdf"
+        }
       ]
     },
     {
@@ -158,13 +221,28 @@
         "How can schools explain political symbols without endorsing a political movement?"
       ],
       "glossary": [
-        {"term":"Anthem","meaning":"A song officially associated with a country or organisation."},
-        {"term":"Nasheed","meaning":"A form of vocal devotional or religious song in Islamic cultural traditions."},
-        {"term":"Legitimacy","meaning":"The accepted or claimed right of a government or institution to exercise authority."}
+        {
+          "term": "Anthem",
+          "meaning": "A song officially associated with a country or organisation."
+        },
+        {
+          "term": "Nasheed",
+          "meaning": "A form of vocal devotional or religious song in Islamic cultural traditions."
+        },
+        {
+          "term": "Legitimacy",
+          "meaning": "The accepted or claimed right of a government or institution to exercise authority."
+        }
       ],
       "sources": [
-        {"name":"Constitution of Afghanistan (2004), English translation","url":"https://www.constituteproject.org/constitution/Afghanistan_2004"},
-        {"name":"Encyclopaedia Britannica — Afghanistan","url":"https://www.britannica.com/place/Afghanistan"}
+        {
+          "name": "Constitution of Afghanistan (2004), English translation",
+          "url": "https://www.constituteproject.org/constitution/Afghanistan_2004"
+        },
+        {
+          "name": "Encyclopaedia Britannica — Afghanistan",
+          "url": "https://www.britannica.com/place/Afghanistan"
+        }
       ]
     },
     {
@@ -190,13 +268,28 @@
         "What is the difference between a mapped border and a border that is politically disputed?"
       ],
       "glossary": [
-        {"term":"Border","meaning":"A boundary separating the territory of one state from another."},
-        {"term":"Corridor","meaning":"A narrow strip of land connecting one area to another."},
-        {"term":"Buffer zone","meaning":"An area that separates or reduces direct contact between larger powers or territories."}
+        {
+          "term": "Border",
+          "meaning": "A boundary separating the territory of one state from another."
+        },
+        {
+          "term": "Corridor",
+          "meaning": "A narrow strip of land connecting one area to another."
+        },
+        {
+          "term": "Buffer zone",
+          "meaning": "An area that separates or reduces direct contact between larger powers or territories."
+        }
       ],
       "sources": [
-        {"name":"World Bank, Afghanistan geography, demographics and economy","url":"https://documents1.worldbank.org/curated/en/099151502022339685/pdf/P1722860cde58709908c5909993c5ecb1f1.pdf"},
-        {"name":"Encyclopaedia Britannica — Durand Line","url":"https://www.britannica.com/event/Durand-Line"}
+        {
+          "name": "World Bank, Afghanistan geography, demographics and economy",
+          "url": "https://documents1.worldbank.org/curated/en/099151502022339685/pdf/P1722860cde58709908c5909993c5ecb1f1.pdf"
+        },
+        {
+          "name": "Encyclopaedia Britannica — Durand Line",
+          "url": "https://www.britannica.com/event/Durand-Line"
+        }
       ]
     },
     {
@@ -222,13 +315,28 @@
         "Why should a travel guide show the year of its holiday calendar?"
       ],
       "glossary": [
-        {"term":"Lunar calendar","meaning":"A calendar based on the cycles of the Moon."},
-        {"term":"Commemoration","meaning":"An event or ceremony that remembers an important person or historical event."},
-        {"term":"Foreign affairs","meaning":"A state's relationships and dealings with other countries."}
+        {
+          "term": "Lunar calendar",
+          "meaning": "A calendar based on the cycles of the Moon."
+        },
+        {
+          "term": "Commemoration",
+          "meaning": "An event or ceremony that remembers an important person or historical event."
+        },
+        {
+          "term": "Foreign affairs",
+          "meaning": "A state's relationships and dealings with other countries."
+        }
       ],
       "sources": [
-        {"name":"Encyclopaedia Britannica — Amanullah Khan","url":"https://www.britannica.com/biography/Amanullah-Khan"},
-        {"name":"United Nations Statistics Division, World Statistics Pocketbook 2025 — Afghanistan","url":"https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf"}
+        {
+          "name": "Encyclopaedia Britannica — Amanullah Khan",
+          "url": "https://www.britannica.com/biography/Amanullah-Khan"
+        },
+        {
+          "name": "United Nations Statistics Division, World Statistics Pocketbook 2025 — Afghanistan",
+          "url": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf"
+        }
       ]
     },
     {
@@ -256,14 +364,435 @@
         "What information should accompany a statistic so readers can judge its reliability?"
       ],
       "glossary": [
-        {"term":"Estimate","meaning":"A calculated approximation used when an exact count is unavailable."},
-        {"term":"Indicator","meaning":"A measure used to describe or track a condition, such as population growth or school enrolment."},
-        {"term":"De facto authorities","meaning":"People or institutions exercising control in practice, regardless of whether their authority is widely recognised."}
+        {
+          "term": "Estimate",
+          "meaning": "A calculated approximation used when an exact count is unavailable."
+        },
+        {
+          "term": "Indicator",
+          "meaning": "A measure used to describe or track a condition, such as population growth or school enrolment."
+        },
+        {
+          "term": "De facto authorities",
+          "meaning": "People or institutions exercising control in practice, regardless of whether their authority is widely recognised."
+        }
       ],
       "sources": [
-        {"name":"United Nations Statistics Division, World Statistics Pocketbook 2025 — Afghanistan","url":"https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf"},
-        {"name":"World Bank, Afghanistan geography, demographics and economy","url":"https://documents1.worldbank.org/curated/en/099151502022339685/pdf/P1722860cde58709908c5909993c5ecb1f1.pdf"},
-        {"name":"CIA World Factbook archive — Afghanistan (2025 edition)","url":"https://www.thefactbook.org/afghanistan"}
+        {
+          "name": "United Nations Statistics Division, World Statistics Pocketbook 2025 — Afghanistan",
+          "url": "https://unstats.un.org/UNSDWebsite/publications/pocketbook/world-stats-pocketbook-2025.pdf"
+        },
+        {
+          "name": "World Bank, Afghanistan geography, demographics and economy",
+          "url": "https://documents1.worldbank.org/curated/en/099151502022339685/pdf/P1722860cde58709908c5909993c5ecb1f1.pdf"
+        },
+        {
+          "name": "CIA World Factbook archive — Afghanistan (2025 edition)",
+          "url": "https://www.thefactbook.org/afghanistan"
+        }
+      ]
+    },
+    {
+      "id": "c9",
+      "title": "Early history and first communities",
+      "section": "History and heritage",
+      "readingTimeMinutes": 9,
+      "lesson": [
+        "Afghanistan's human history reaches far beyond written records. Archaeologists study stone tools, settlement remains, burial places, pottery, and other evidence to understand how people lived in the region thousands of years ago. Because the country sits between Central Asia, South Asia and the Iranian plateau, communities in different valleys and plains participated in wider patterns of movement and exchange.",
+        "Water shaped early settlement. The Amu Darya river system in the north and the Helmand river system in the south provided water for farming, animals and travel. In a dry environment, communities developed ways to manage seasonal rivers, springs, irrigation channels and underground water. Fertile valleys could support villages and farming while nearby mountains supplied routes, pasture and other resources.",
+        "Over time, people cultivated crops, raised livestock, made tools and pottery, and traded materials across long distances. Archaeological sites in northern Afghanistan are connected to the wider Bronze Age world of Central Asia. These finds show that ancient communities were not isolated: they exchanged goods, technologies and ideas with neighbours.",
+        "Prehistoric evidence is incomplete. Some sites have not been excavated, some objects have been displaced by looting or conflict, and modern borders did not exist in the same form in ancient times. Historians therefore use cautious language and compare several kinds of evidence rather than assuming that one discovery explains an entire population.",
+        "Studying early communities helps explain why Afghanistan is often described as a crossroads. Its mountains could separate neighbouring valleys, but passes and river corridors also connected people. The same geography that made travel difficult in some seasons created important routes linking distant regions."
+      ],
+      "keyIdeas": [
+        "The region's human history predates written records by many millennia.",
+        "River systems and irrigation helped communities settle and farm.",
+        "Archaeology connects Afghanistan's ancient communities with wider Central Asian networks.",
+        "Evidence is incomplete and should be interpreted carefully."
+      ],
+      "thinkAbout": [
+        "What kinds of evidence can archaeologists use when no written records survive?",
+        "How do rivers and mountain passes influence where communities settle?",
+        "Why should ancient cultural regions not be confused with modern national borders?"
+      ],
+      "glossary": [
+        {
+          "term": "Prehistory",
+          "meaning": "The period before written records are available for a society."
+        },
+        {
+          "term": "Archaeology",
+          "meaning": "The study of past human life through material remains."
+        },
+        {
+          "term": "Irrigation",
+          "meaning": "The planned supply of water to land or crops."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Oxford Research Encyclopedia of Asian History — Reframing Ancient Afghanistan (2024)",
+          "url": "https://doi.org/10.1093/acrefore/9780190277727.013.697"
+        },
+        {
+          "name": "UNESCO World Heritage Centre — Cultural Landscape and Archaeological Remains of the Bamiyan Valley",
+          "url": "https://whc.unesco.org/en/list/208"
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "title": "Ancient kingdoms and empires",
+      "section": "History and heritage",
+      "readingTimeMinutes": 10,
+      "lesson": [
+        "The territory now called Afghanistan was part of several ancient political and cultural worlds. In the north, Bactria developed around fertile lands near the Amu Darya. To the south and east, regions connected with Arachosia, the Kabul valley and Gandhara linked the Iranian plateau with the Indian subcontinent. These names referred to historical regions whose borders shifted over time.",
+        "Parts of the region came under the Achaemenid Persian Empire, which governed a vast territory through provincial administrations and networks of roads, taxation and communication. In the late fourth century BCE, Alexander of Macedon campaigned through the area. After his death, Hellenistic successor kingdoms controlled parts of the region and combined Greek political traditions with local cultures.",
+        "Later, the Mauryan Empire of northern India extended influence into parts of the region. The spread of Buddhism was associated with wider networks of rulers, monks, merchants and travellers. Political control changed repeatedly, and no single empire ruled every part of modern Afghanistan continuously.",
+        "The Kushan Empire became especially influential in the early centuries CE. Its position across Central and South Asia helped connect trade routes, cities and religious communities. Kushan-era art and coinage reveal a mixture of cultural influences, including Iranian, Greek, Indian and Central Asian elements.",
+        "Ancient empires did not simply replace one population with another. Local communities, languages, religious practices and trading traditions continued while rulers changed. The history of the region is best understood as overlapping layers of local life, imperial administration and cross-border exchange."
+      ],
+      "keyIdeas": [
+        "Ancient Bactria was a major historical region in the north.",
+        "Achaemenid, Hellenistic, Mauryan and Kushan powers influenced different parts of the region.",
+        "The Kushan period connected Central and South Asian trade and religious networks.",
+        "Political control varied by place and period."
+      ],
+      "thinkAbout": [
+        "How can a region be influenced by several empires without being culturally uniform?",
+        "What can coins and artworks reveal about ancient trade and government?",
+        "Why is it misleading to draw modern borders on every ancient map?"
+      ],
+      "glossary": [
+        {
+          "term": "Empire",
+          "meaning": "A political system in which one authority controls multiple peoples or territories."
+        },
+        {
+          "term": "Hellenistic",
+          "meaning": "Relating to the spread and blending of Greek culture after Alexander's campaigns."
+        },
+        {
+          "term": "Bactria",
+          "meaning": "An ancient region centred broadly in parts of northern Afghanistan and neighbouring areas."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Oxford Research Encyclopedia of Asian History — Reframing Ancient Afghanistan (2024)",
+          "url": "https://doi.org/10.1093/acrefore/9780190277727.013.697"
+        },
+        {
+          "name": "UNESCO World Heritage Centre — Cultural Landscape and Archaeological Remains of the Bamiyan Valley",
+          "url": "https://whc.unesco.org/en/list/208"
+        },
+        {
+          "name": "Encyclopaedia Britannica — Afghanistan",
+          "url": "https://www.britannica.com/place/Afghanistan"
+        }
+      ]
+    },
+    {
+      "id": "c11",
+      "title": "Archaeology and historic discoveries",
+      "section": "History and heritage",
+      "readingTimeMinutes": 9,
+      "lesson": [
+        "Afghanistan contains archaeological remains from many periods, including ancient settlements, fortresses, Buddhist monasteries, Islamic monuments and historic urban centres. These remains provide evidence about architecture, religion, trade, craftsmanship, political authority and everyday life. They are part of the country's heritage and also contribute to the history of neighbouring regions.",
+        "The Bamiyan Valley is one of the best-known heritage landscapes. UNESCO describes a group of sites that includes caves, monasteries, sanctuaries, fortifications and the niches where two monumental Buddha statues once stood. The valley's remains reflect artistic and religious developments from the first to the thirteenth centuries and show the meeting of several artistic traditions.",
+        "The two large standing Buddha statues at Bamiyan were deliberately destroyed by the Taliban in March 2001. The event caused international condemnation and highlighted the vulnerability of cultural heritage during conflict. The empty niches, surviving fragments, cave paintings and surrounding archaeological landscape remain important evidence of the site's history.",
+        "Another major monument is the Minaret of Jam in Ghor Province, a remarkable medieval structure associated with the Ghurid period. UNESCO lists it as a World Heritage property. Its remote location and the condition of the surrounding landscape make conservation and careful documentation especially important.",
+        "Archaeological heritage faces threats including earthquakes, weathering, looting, illicit trafficking, armed conflict and poorly planned construction. Protecting a site requires more than repairing a building: it can involve recording objects, supporting local communities, training specialists, preventing illegal excavation and sharing knowledge responsibly."
+      ],
+      "keyIdeas": [
+        "Bamiyan preserves evidence of Buddhist and Islamic periods and artistic exchange.",
+        "The Bamiyan Buddha statues were destroyed in March 2001.",
+        "The Minaret of Jam is an important medieval heritage monument.",
+        "Conservation includes documentation, protection and community involvement."
+      ],
+      "thinkAbout": [
+        "Why can a damaged monument still be historically valuable?",
+        "What responsibilities do governments and communities have toward cultural heritage?",
+        "How can museums and researchers reduce the illegal trade in antiquities?"
+      ],
+      "glossary": [
+        {
+          "term": "World Heritage",
+          "meaning": "A cultural or natural place recognised internationally for outstanding universal value."
+        },
+        {
+          "term": "Conservation",
+          "meaning": "The care and protection of heritage so that it survives for the future."
+        },
+        {
+          "term": "Illicit trafficking",
+          "meaning": "The illegal movement or sale of protected objects."
+        }
+      ],
+      "sources": [
+        {
+          "name": "UNESCO World Heritage Centre — Cultural Landscape and Archaeological Remains of the Bamiyan Valley",
+          "url": "https://whc.unesco.org/en/list/208"
+        },
+        {
+          "name": "UNESCO World Heritage Centre — Minaret and Archaeological Remains of Jam",
+          "url": "https://whc.unesco.org/en/list/211/"
+        },
+        {
+          "name": "Encyclopaedia Britannica — Afghanistan",
+          "url": "https://www.britannica.com/place/Afghanistan"
+        }
+      ]
+    },
+    {
+      "id": "c12",
+      "title": "Medieval and pre-modern history",
+      "section": "History and heritage",
+      "readingTimeMinutes": 10,
+      "lesson": [
+        "From the early medieval period onward, the lands of Afghanistan were shaped by changing dynasties, trade routes and religious institutions. Muslim rule expanded across much of the region from the seventh and eighth centuries, but the process varied by locality and took place over generations. Older communities and cultural traditions continued to influence the societies that developed.",
+        "Several powerful dynasties made parts of the region important centres of government and learning. The Samanids influenced the wider Persian-speaking world from Central Asia. The Ghaznavids, whose political centre was Ghazni, built a powerful state that extended into parts of the Iranian plateau and northern India. Their court supported Persian literature and scholarship as well as military campaigns.",
+        "The Ghurids rose from the central highlands and became influential across areas stretching toward northern India. Their buildings, fortifications and political legacy are visible in the archaeological record, including the Minaret of Jam. The rise and fall of these dynasties demonstrate that Afghanistan's historical regions were connected to events far beyond the boundaries of the present state.",
+        "Later centuries brought Mongol invasions, the movement of armies and populations, and the influence of larger regional powers. Cities and agricultural areas could suffer destruction, while other places recovered as centres of commerce and learning. The Timurid period, with Herat as a major cultural centre, is remembered for architecture, manuscript production, poetry and the arts.",
+        "Medieval history was not only the story of rulers. Merchants, farmers, craftspeople, scholars, religious communities and travellers sustained daily life. Caravan routes carried textiles, horses, metals, books and ideas. The exchange of Persian, Turkic, Arabic and other languages helped shape the region's rich literary and cultural history."
+      ],
+      "keyIdeas": [
+        "Ghazni and the Ghurid territories were important medieval centres.",
+        "Herat flourished as a cultural centre during the Timurid period.",
+        "Persian literature, architecture and scholarship developed through regional networks.",
+        "Ordinary people and trade routes were central to medieval society."
+      ],
+      "thinkAbout": [
+        "How can a city become influential through scholarship and art as well as military power?",
+        "What evidence might show that a medieval city was connected to distant markets?",
+        "Why should medieval history include farmers, craftspeople and traders?"
+      ],
+      "glossary": [
+        {
+          "term": "Dynasty",
+          "meaning": "A sequence of rulers from the same family or lineage."
+        },
+        {
+          "term": "Caravan",
+          "meaning": "A group of people and animals travelling together, often for trade."
+        },
+        {
+          "term": "Manuscript",
+          "meaning": "A text written by hand before or alongside the spread of printing."
+        }
+      ],
+      "sources": [
+        {
+          "name": "UNESCO World Heritage Centre — Cultural Landscape and Archaeological Remains of the Bamiyan Valley",
+          "url": "https://whc.unesco.org/en/list/208"
+        },
+        {
+          "name": "Encyclopaedia Britannica — Afghanistan",
+          "url": "https://www.britannica.com/place/Afghanistan"
+        }
+      ]
+    },
+    {
+      "id": "c13",
+      "title": "Colonial history and outside influence",
+      "section": "History and heritage",
+      "readingTimeMinutes": 9,
+      "lesson": [
+        "Afghanistan's modern history was strongly affected by the expansion of the British and Russian empires across Central and South Asia during the nineteenth century. This strategic rivalry is often called the Great Game. Afghan rulers sought to preserve independence while managing pressure from powerful neighbours and outside powers.",
+        "Britain fought three major wars in Afghanistan in the nineteenth and early twentieth centuries. The First Anglo-Afghan War (1839–1842) ended in disaster for the invading British-led force and became a defining episode in imperial history. The Second Anglo-Afghan War (1878–1880) increased British influence over Afghanistan's foreign relations, while Afghan rulers retained authority over internal government.",
+        "The Durand Agreement of 1893 established the line that became known as the Durand Line between Afghanistan and British India. The boundary later became the frontier between Afghanistan and Pakistan after Pakistan's creation in 1947. Afghan governments have disputed aspects of the boundary, making it a lasting diplomatic and political issue.",
+        "Afghanistan was not simply a passive object of imperial competition. Afghan leaders made strategic choices, negotiated treaties, organised resistance and tried to maintain state autonomy. The country's geography and political structure made outside control difficult, but conflict also brought heavy costs to communities and local economies.",
+        "Understanding this period requires distinguishing direct colonial rule from indirect influence. Afghanistan was not incorporated into the British Empire in the same way as British India, but British power significantly constrained its foreign policy for decades. This distinction helps explain the path toward the restoration of full control over foreign affairs in 1919."
+      ],
+      "keyIdeas": [
+        "The Great Game describes nineteenth-century British-Russian strategic rivalry in the region.",
+        "Britain fought three Anglo-Afghan wars.",
+        "The 1893 Durand Agreement remains politically significant.",
+        "Afghanistan experienced strong foreign influence without becoming a British colony in the same manner as India."
+      ],
+      "thinkAbout": [
+        "What is the difference between direct colonial rule and control over foreign policy?",
+        "How can geography affect the outcome of imperial expansion?",
+        "Why do agreements made under unequal power conditions sometimes remain disputed?"
+      ],
+      "glossary": [
+        {
+          "term": "Imperialism",
+          "meaning": "A policy of extending a state's power or influence over other territories."
+        },
+        {
+          "term": "Sovereignty",
+          "meaning": "The authority of a state to govern itself."
+        },
+        {
+          "term": "Treaty",
+          "meaning": "A formal agreement between states or other political actors."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Encyclopaedia Britannica — Afghanistan",
+          "url": "https://www.britannica.com/place/Afghanistan"
+        },
+        {
+          "name": "Encyclopaedia Britannica — Durand Line",
+          "url": "https://www.britannica.com/event/Durand-Line"
+        }
+      ]
+    },
+    {
+      "id": "c14",
+      "title": "Independence and nation-building",
+      "section": "History and heritage",
+      "readingTimeMinutes": 9,
+      "lesson": [
+        "Afghanistan's Independence Day is associated with 19 August 1919. Under King Amanullah Khan, Afghanistan asserted control over its foreign affairs after the Third Anglo-Afghan War. The settlement that followed recognised Afghanistan's ability to conduct independent foreign relations, a major milestone in the country's modern state history.",
+        "Amanullah Khan pursued reforms intended to strengthen the state and modernise society. His government introduced changes in education, administration, law and public life, and sought diplomatic relations with countries beyond the region. These reforms encountered support as well as resistance because communities differed in their priorities, resources and views about the pace of change.",
+        "Nation-building involved more than declaring independence. Governments needed to develop institutions, collect revenue, build roads, educate officials, maintain security and connect distant provinces with the capital. Mountainous terrain, limited infrastructure and regional diversity made these tasks difficult.",
+        "Afghanistan experienced changes of rulers and political systems after Amanullah's reign. The monarchy continued for decades, while debates about reform, tradition, central authority and political participation remained important. In 1973, the monarchy was ended and a republic was declared, beginning another period of political change.",
+        "Independence is best understood as an ongoing process as well as a historic date. A state must maintain the capacity to make decisions, provide public services and manage relations with other countries. The experiences of Afghanistan show how external pressure, internal politics and social change can shape that process."
+      ],
+      "keyIdeas": [
+        "19 August 1919 is celebrated as Afghanistan's Independence Day.",
+        "Amanullah Khan was central to the 1919 independence settlement and reform programme.",
+        "Nation-building required institutions, infrastructure and links between regions.",
+        "Afghanistan's political system changed several times after 1919."
+      ],
+      "thinkAbout": [
+        "Why is control over foreign affairs an important part of independence?",
+        "Why might reform programmes receive different responses from different communities?",
+        "What institutions help a country turn independence into effective self-government?"
+      ],
+      "glossary": [
+        {
+          "term": "Independence",
+          "meaning": "The condition of a country governing itself without being ruled by another state."
+        },
+        {
+          "term": "Nation-building",
+          "meaning": "The development of shared institutions, public services and political belonging within a state."
+        },
+        {
+          "term": "Reform",
+          "meaning": "A planned change intended to improve or reorganise a system."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Encyclopaedia Britannica — Afghanistan",
+          "url": "https://www.britannica.com/place/Afghanistan"
+        },
+        {
+          "name": "Constitution of Afghanistan (2004), English translation",
+          "url": "https://www.constituteproject.org/constitution/Afghanistan_2004"
+        }
+      ]
+    },
+    {
+      "id": "c15",
+      "title": "Modern history",
+      "section": "History and heritage",
+      "readingTimeMinutes": 11,
+      "lesson": [
+        "Afghanistan's modern history since the mid-twentieth century has involved competing political visions, international intervention, armed conflict, migration and efforts to rebuild institutions. These events affected families and communities in different ways, and their consequences continue to shape public life.",
+        "In 1973, Mohammed Daoud Khan ended the monarchy and proclaimed a republic. In April 1978, a coup known as the Saur Revolution brought the People's Democratic Party of Afghanistan to power. The new government introduced radical reforms and faced resistance, contributing to a widening conflict.",
+        "The Soviet Union sent military forces into Afghanistan in December 1979. A long war followed between the Soviet-backed government and a range of Afghan resistance groups, many of which received support from foreign states. The conflict caused extensive displacement and destruction. Soviet forces withdrew in 1989, but fighting inside Afghanistan continued.",
+        "The communist government fell in 1992. Rival factions fought for control, and Kabul and other areas experienced severe violence. The Taliban movement emerged in the mid-1990s and took Kabul in 1996. Its first period in power ended in 2001 after a US-led military intervention following the September 11 attacks in the United States and the Taliban's refusal to hand over al-Qaeda leader Osama bin Laden.",
+        "From 2001, a new political order was established, including the 2004 constitution and presidential elections. International forces remained in the country for many years while Afghan institutions, security forces and civil society developed under difficult conditions. The Taliban returned to power in August 2021 as the internationally supported government collapsed and foreign forces withdrew.",
+        "Since 2021, Afghanistan has been governed in practice by Taliban authorities, who call the state the Islamic Emirate of Afghanistan. International recognition remains limited and varies by government and institution. Restrictions on girls' and women's education, employment and public participation have been major concerns raised by the United Nations and many governments. Any account of the current period should be dated because policies and diplomatic positions can change.",
+        "Modern history should include the experiences of civilians: people who remained, people who became internally displaced, refugees and diaspora communities. It should also recognise the work of teachers, health workers, journalists, aid organisations, artists and families trying to sustain education, livelihoods and cultural life."
+      ],
+      "keyIdeas": [
+        "1973 ended the monarchy; the 1978 Saur Revolution changed the government.",
+        "Soviet military intervention began in December 1979; Soviet forces withdrew in 1989.",
+        "The Taliban first took Kabul in 1996 and returned to power in August 2021.",
+        "Political status, recognition and restrictions under current authorities should be described with dates and reliable sources."
+      ],
+      "thinkAbout": [
+        "How can foreign intervention affect a country's internal political development?",
+        "Why is it important to include civilian experiences in accounts of war?",
+        "What is the difference between control of territory and international diplomatic recognition?"
+      ],
+      "glossary": [
+        {
+          "term": "Coup",
+          "meaning": "The sudden seizure of government power, usually by a group within the state."
+        },
+        {
+          "term": "Internally displaced person",
+          "meaning": "Someone forced to leave home but who remains within their own country."
+        },
+        {
+          "term": "International recognition",
+          "meaning": "A state's or government's acceptance by other states as having a particular legal or diplomatic status."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Encyclopaedia Britannica — Afghanistan",
+          "url": "https://www.britannica.com/place/Afghanistan"
+        },
+        {
+          "name": "Constitution of Afghanistan (2004), English translation",
+          "url": "https://www.constituteproject.org/constitution/Afghanistan_2004"
+        },
+        {
+          "name": "United Nations Assistance Mission in Afghanistan",
+          "url": "https://unama.unmissions.org/"
+        }
+      ]
+    },
+    {
+      "id": "c16",
+      "title": "Important historical events",
+      "section": "History and heritage",
+      "readingTimeMinutes": 9,
+      "lesson": [
+        "Afghanistan's history is made up of many turning points rather than one continuous story. A useful timeline places major events in context and explains why historians consider them significant. Dates can be approximate for ancient periods because evidence and scholarly interpretations may differ.",
+        "Ancient and early historic milestones include the growth of Bactrian settlements, the incorporation of parts of the region into the Achaemenid Empire, Alexander's campaigns in the fourth century BCE, the spread of Buddhism through regional networks, and the rise of the Kushan Empire. These developments connected the region to Central Asia, Iran and South Asia.",
+        "Medieval milestones include the rise of Ghaznavid and Ghurid power, the Mongol invasions of the thirteenth century, and the cultural flourishing of Herat under the Timurids. These periods shaped architecture, literature, trade and the religious landscape. Their influence can still be studied through monuments, manuscripts and place names.",
+        "Modern turning points include the Anglo-Afghan wars, the 1893 Durand Agreement, the 1919 independence settlement, the end of the monarchy in 1973, the Saur Revolution in 1978, the Soviet intervention in 1979, the Soviet withdrawal in 1989, the fall of the communist government in 1992, the Taliban's capture of Kabul in 1996, the intervention of 2001, the adoption of a new constitution in 2004, and the Taliban's return to power in 2021.",
+        "Historical timelines can create a misleading impression that events happen in isolation. In reality, political changes interact with economic pressures, regional diplomacy, local leadership, environmental conditions and the choices of ordinary people. A strong timeline therefore includes explanations and acknowledges uncertainty where evidence is incomplete.",
+        "Students can use a timeline to compare periods, identify patterns and ask how one event influenced another. They should also ask whose experiences are visible in the historical record and whose voices may have been left out."
+      ],
+      "keyIdeas": [
+        "Afghanistan's history includes ancient, medieval and modern turning points.",
+        "The 1919 independence settlement, 1978 revolution, 1979 Soviet intervention and 2021 change of power are major modern milestones.",
+        "A timeline should explain connections, not merely list dates.",
+        "Ancient dates and contested interpretations should be labelled carefully."
+      ],
+      "thinkAbout": [
+        "Which events changed Afghanistan's relationship with neighbouring or distant powers?",
+        "How might the same historical event be remembered differently by different communities?",
+        "What kinds of evidence help historians check a timeline?"
+      ],
+      "glossary": [
+        {
+          "term": "Chronology",
+          "meaning": "The arrangement of events in the order in which they happened."
+        },
+        {
+          "term": "Turning point",
+          "meaning": "An event or period that significantly changes the direction of later developments."
+        },
+        {
+          "term": "Historical interpretation",
+          "meaning": "An explanation of the past based on evidence and scholarly reasoning."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Encyclopaedia Britannica — Afghanistan",
+          "url": "https://www.britannica.com/place/Afghanistan"
+        },
+        {
+          "name": "UNESCO World Heritage Centre — Cultural Landscape and Archaeological Remains of the Bamiyan Valley",
+          "url": "https://whc.unesco.org/en/list/208"
+        },
+        {
+          "name": "Oxford Research Encyclopedia of Asian History — Reframing Ancient Afghanistan (2024)",
+          "url": "https://doi.org/10.1093/acrefore/9780190277727.013.697"
+        }
       ]
     }
   ]
