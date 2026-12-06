@@ -1,7 +1,7 @@
 {
   "countryCode": "AFG",
   "countryName": "Afghanistan",
-  "editionNote": "Chapters 1–48 are authored; remaining chapters are being developed.",
+  "editionNote": "Chapters 1–56 are authored; remaining chapters are being developed.",
   "chapters": [
     {
       "id": "c1",
@@ -2415,6 +2415,406 @@
         {
           "name": "UNICEF Afghanistan, Education",
           "url": "https://www.unicef.org/afghanistan/education"
+        }
+      ]
+    },
+    {
+      "id": "c49",
+      "title": "Religion and beliefs",
+      "section": "Religion, health and wellbeing",
+      "readingTimeMinutes": 8,
+      "lesson": [
+        "Religion has a major place in Afghanistan's public history, community life and personal experience. Islam is the faith of the great majority of the population, and Muslim communities include both Sunni and Shia traditions. Religious identity is not identical for every person: beliefs, levels of observance, local customs and personal experiences vary.",
+        "Sunni Islam is followed by many Afghans, while Shia communities include Twelver and Ismaili traditions. Hazaras are often associated with Shia Islam, but not every Hazara is Shia and not every Shia Afghan is Hazara. Smaller religious communities have also been part of the country's history, including Sikh, Hindu, Christian, Baha'i and other communities, although their numbers and circumstances have changed substantially.",
+        "Islamic practice can shape the rhythm of daily life through prayer, Ramadan fasting, Eid celebrations, charity and religious learning. The importance attached to each practice differs among individuals and families. In many communities, mosques and religious teachers are important sources of worship, education, advice and social connection.",
+        "Afghanistan's religious history has been influenced by the movement of scholars, merchants, Sufi networks and ideas across Central, South and West Asia. Earlier periods also included Buddhist, Zoroastrian and other religious traditions, visible in archaeological sites and historical records. This layered past helps explain why religious history is also part of the country's wider cultural and artistic history.",
+        "Religious freedom and the treatment of minority communities have been matters of serious concern. Policies and conditions have changed across political periods, and current restrictions and risks should be described with dates and reliable reporting. Learning about religion in Afghanistan means recognising both the centrality of Islam for most people and the dignity and rights of people belonging to every belief community."
+      ],
+      "keyIdeas": [
+        "Islam is the faith of the great majority, with Sunni and Shia communities.",
+        "Shia traditions include Twelver and Ismaili communities.",
+        "Religious identity does not map perfectly onto ethnicity.",
+        "Afghanistan's earlier history also includes Buddhist and other religious traditions.",
+        "Religious freedom and minority protection require careful, current attention."
+      ],
+      "thinkAbout": [
+        "Why should a lesson distinguish religious identity from ethnic identity?",
+        "How can religious buildings and traditions preserve history?",
+        "Why should reports about religious freedom include dates and sources?"
+      ],
+      "glossary": [
+        {
+          "term": "Sunni",
+          "meaning": "The largest branch of Islam, with its own traditions of religious authority and jurisprudence."
+        },
+        {
+          "term": "Shia",
+          "meaning": "A major branch of Islam with distinct traditions concerning leadership and religious authority."
+        },
+        {
+          "term": "Ismaili",
+          "meaning": "A branch within Shia Islam with its own living traditions and institutions."
+        }
+      ],
+      "sources": [
+        {
+          "name": "U.S. Department of State, 2023 Report on International Religious Freedom: Afghanistan",
+          "url": "https://2021-2025.state.gov/reports/2023-report-on-international-religious-freedom/afghanistan/"
+        },
+        {
+          "name": "U.S. Department of State, 2022 Report on International Religious Freedom: Afghanistan",
+          "url": "https://2021-2025.state.gov/reports/2022-report-on-international-religious-freedom/afghanistan/"
+        }
+      ]
+    },
+    {
+      "id": "c50",
+      "title": "Religious history and traditions",
+      "section": "Religion, health and wellbeing",
+      "readingTimeMinutes": 8,
+      "lesson": [
+        "Afghanistan's religious history reflects its position along routes linking the Iranian plateau, Central Asia, the Indian subcontinent and China. Merchants, travellers, monks, scholars and rulers carried religious ideas through cities and valleys. Religious change was gradual and differed from one region and period to another.",
+        "Before Islam became dominant, parts of the territory that is now Afghanistan were important centres of Buddhism. Monasteries, sculptures and the celebrated Buddhist remains of Bamiyan show the artistic and intellectual life of earlier communities. Other traditions, including Zoroastrian and local beliefs, also formed part of the region's complex past.",
+        "Islam spread through the region over several centuries, through political change, trade, scholarship and local conversion. Cities and learning centres became connected to wider Islamic intellectual networks. The history should not be reduced to a single event or conquest; different districts experienced these changes at different times.",
+        "Sufi traditions have also influenced Afghan religious and cultural life. Sufi teachers and networks emphasised spiritual discipline, devotion, poetry and ethical conduct. Shrines and stories associated with respected religious figures remain meaningful to some communities, although practices and interpretations differ.",
+        "Religious heritage can be studied through manuscripts, architecture, oral histories, archaeological evidence and the memories of local communities. Protecting this heritage requires respect for living believers as well as preservation of historic sites. It also requires care: historical evidence should be separated from legend, and no one tradition should be presented as the experience of every Afghan."
+      ],
+      "keyIdeas": [
+        "Afghanistan's religious past includes multiple traditions.",
+        "Bamiyan preserves important evidence of Buddhist heritage.",
+        "Islam became dominant through a long, regionally varied process.",
+        "Sufi networks contributed to spirituality, poetry and learning.",
+        "Manuscripts, sites and oral histories help document religious history."
+      ],
+      "thinkAbout": [
+        "What kinds of evidence help historians reconstruct religious change?",
+        "Why is it misleading to describe a whole country as having only one historical religion?",
+        "How can heritage protection respect both past and present communities?"
+      ],
+      "glossary": [
+        {
+          "term": "Buddhism",
+          "meaning": "A religious and philosophical tradition founded on the teachings associated with the Buddha."
+        },
+        {
+          "term": "Zoroastrianism",
+          "meaning": "An ancient Iranian religious tradition associated with the teachings of Zarathustra."
+        },
+        {
+          "term": "Sufism",
+          "meaning": "Spiritual traditions within Islam that emphasise inner devotion and ethical discipline."
+        }
+      ],
+      "sources": [
+        {
+          "name": "UNESCO World Heritage Centre, Cultural Landscape and Archaeological Remains of the Bamiyan Valley",
+          "url": "https://whc.unesco.org/en/list/208/"
+        },
+        {
+          "name": "Encyclopaedia Iranica, Afghanistan",
+          "url": "https://www.iranicaonline.org/articles/afghanistan/"
+        }
+      ]
+    },
+    {
+      "id": "c51",
+      "title": "Places of worship and religious heritage",
+      "section": "Religion, health and wellbeing",
+      "readingTimeMinutes": 8,
+      "lesson": [
+        "Mosques are the most visible places of worship in Afghanistan's Muslim communities. They serve as spaces for daily prayer, Friday congregational prayer, religious teaching and community gatherings. Their architecture ranges from modest neighbourhood buildings to historic structures decorated with brickwork, tile, calligraphy and carved details.",
+        "Different Muslim communities may have distinctive religious institutions and practices. Shia mosques and gathering places, including spaces used for commemorations such as Ashura, are important to many Shia families. Ismaili communities have their own religious institutions and forms of communal organisation. These differences are part of Afghanistan's religious diversity.",
+        "Shrines and historic religious sites are also found across the country. Some are associated with scholars, spiritual teachers or figures remembered in local history. Visitors may encounter prayer, quiet reflection, charitable activity or local festivals at such places, depending on the site and community.",
+        "Afghanistan's religious heritage is not limited to buildings still used for worship. Archaeological remains, Buddhist sites, historic cemeteries, manuscripts and former places of learning provide evidence of earlier communities. The Bamiyan Valley and the Minaret of Jam are internationally recognised heritage sites that help tell wider stories about art, belief and political history.",
+        "Places of worship and heritage sites can be vulnerable to conflict, neglect, natural hazards and restrictions on access. Responsible study means checking current access and safety information before travel, respecting local rules, and avoiding disturbance to worshippers or sacred objects. Preservation is most effective when local communities have a meaningful role."
+      ],
+      "keyIdeas": [
+        "Mosques are central to worship and community life for many Afghans.",
+        "Different Muslim communities maintain distinct institutions and practices.",
+        "Shrines may hold local historical and spiritual importance.",
+        "Archaeological heritage includes Buddhist and Islamic-era sites.",
+        "Conservation should involve and respect local communities."
+      ],
+      "thinkAbout": [
+        "How can a building serve both religious and community purposes?",
+        "What responsibilities do visitors have at sacred places?",
+        "Why should heritage preservation include local residents?"
+      ],
+      "glossary": [
+        {
+          "term": "Mosque",
+          "meaning": "A place where Muslims gather for prayer and religious activities."
+        },
+        {
+          "term": "Shrine",
+          "meaning": "A place associated with a revered person, event or sacred memory."
+        },
+        {
+          "term": "Heritage conservation",
+          "meaning": "The protection and care of places, objects and practices valued for their historical or cultural significance."
+        }
+      ],
+      "sources": [
+        {
+          "name": "UNESCO World Heritage Centre, Bamiyan Valley",
+          "url": "https://whc.unesco.org/en/list/208/"
+        },
+        {
+          "name": "UNESCO World Heritage Centre, Minaret and Archaeological Remains of Jam",
+          "url": "https://whc.unesco.org/en/list/211/"
+        }
+      ]
+    },
+    {
+      "id": "c52",
+      "title": "Health services and healthcare access",
+      "section": "Religion, health and wellbeing",
+      "readingTimeMinutes": 9,
+      "lesson": [
+        "Healthcare in Afghanistan includes public facilities, private clinics and hospitals, community health services, pharmacies and assistance provided by humanitarian organisations. The system has developed through decades of conflict, changing governments and dependence on external funding. The availability and quality of care differ greatly between urban centres and remote districts.",
+        "Primary healthcare is especially important because it provides first contact for common illnesses, maternal and child health, vaccination, health education and referrals. Afghanistan's Basic Package of Health Services and Essential Package of Hospital Services have been key organising frameworks in the country's health system. Their delivery has relied in many places on partnerships with non-governmental organisations.",
+        "Access can be difficult when a clinic is far away, roads are unsafe or damaged, medicines are unavailable, or a family cannot afford transport and treatment. Women and girls may face additional barriers related to restrictions, staffing, mobility and the availability of female health workers. These obstacles affect whether people can seek care early.",
+        "Health workers include doctors, nurses, midwives, pharmacists, laboratory staff, community health workers and other trained professionals. Community-based workers can connect households with prevention, basic advice and referral services, especially where hospitals are distant. Training, safe working conditions, supplies and reliable financing are essential to sustaining these services.",
+        "Healthcare information changes quickly during emergencies and policy shifts. Students should use current updates from the World Health Organization, UNICEF and other credible agencies when discussing service availability. A national description should not imply that every province has the same facilities or that every household can access them."
+      ],
+      "keyIdeas": [
+        "Afghanistan's health system combines public, private and humanitarian services.",
+        "Primary care supports prevention, maternal and child health and referrals.",
+        "Distance, cost, shortages and insecurity can limit access.",
+        "Community health workers help connect remote households to care.",
+        "Health-service conditions vary by province and change over time."
+      ],
+      "thinkAbout": [
+        "Why is primary healthcare important in rural districts?",
+        "How can transport costs affect whether a sick person receives treatment?",
+        "Which sources should be checked before describing current health services?"
+      ],
+      "glossary": [
+        {
+          "term": "Primary healthcare",
+          "meaning": "Essential first-contact health services focused on prevention, treatment and continuity of care."
+        },
+        {
+          "term": "Referral",
+          "meaning": "The process of directing a patient to another health worker or facility for additional care."
+        },
+        {
+          "term": "Community health worker",
+          "meaning": "A trained local worker who provides basic health information, support and links to services."
+        }
+      ],
+      "sources": [
+        {
+          "name": "UK Home Office, Afghanistan: Healthcare and medical treatment, October 2025",
+          "url": "https://www.gov.uk/government/publications/afghanistan-country-policy-and-information-notes/country-policy-and-information-note-healthcare-and-medical-treatment-afghanistan-october-2025-accessible"
+        },
+        {
+          "name": "BMJ Global Health, Primary healthcare system and provider responses to the Taliban takeover in Afghanistan",
+          "url": "https://doi.org/10.1136/bmjgh-2023-013760"
+        }
+      ]
+    },
+    {
+      "id": "c53",
+      "title": "Traditional medicine and healing practices",
+      "section": "Religion, health and wellbeing",
+      "readingTimeMinutes": 8,
+      "lesson": [
+        "Traditional healing practices form part of the history of healthcare in Afghanistan. Families may use household remedies, medicinal plants, advice from experienced elders, traditional practitioners or religiously meaningful forms of comfort. Practices differ by region, language, family experience and access to formal medical services.",
+        "Herbal knowledge can include plants used in teas, foods, oils or preparations for common complaints. Such knowledge may be passed between generations and linked to local environments. However, a plant being traditional does not automatically make it safe or effective; the dose, preparation, possible contamination and interactions with medicines matter.",
+        "Some people seek spiritual support from religious leaders or visit places regarded as sacred. Prayer and community support can provide comfort during illness or grief. These forms of support should not be confused with clinical diagnosis or used as a substitute for urgent medical care when a serious condition is suspected.",
+        "Modern healthcare and traditional knowledge need not be described as enemies. Health professionals can listen respectfully to patients' beliefs while explaining evidence-based treatment and warning about harmful practices. Clear communication is especially important when a patient uses herbs or other preparations alongside prescribed medicines.",
+        "Reliable information about traditional medicine should distinguish documented practice from claims of cure. Students should ask who uses a remedy, what it is used for, what evidence exists and what risks have been reported. For emergencies, severe symptoms, pregnancy complications or serious infections, qualified medical assessment is essential."
+      ],
+      "keyIdeas": [
+        "Traditional healing practices vary among Afghan communities.",
+        "Herbal remedies may carry risks and can interact with medicines.",
+        "Spiritual support can comfort people but is not a substitute for emergency care.",
+        "Respectful communication helps patients discuss all treatments they use.",
+        "Claims of medical effectiveness should be assessed using reliable evidence."
+      ],
+      "thinkAbout": [
+        "How can health workers respect cultural beliefs while protecting patient safety?",
+        "Why does natural or traditional not always mean harmless?",
+        "What questions should someone ask before using an unfamiliar remedy?"
+      ],
+      "glossary": [
+        {
+          "term": "Traditional medicine",
+          "meaning": "Health knowledge and practices passed through cultural and community traditions."
+        },
+        {
+          "term": "Herbal remedy",
+          "meaning": "A preparation made from plants and used with the intention of supporting health."
+        },
+        {
+          "term": "Evidence-based care",
+          "meaning": "Healthcare guided by the best available research, clinical expertise and patient needs."
+        }
+      ],
+      "sources": [
+        {
+          "name": "UK Home Office, Afghanistan healthcare and medical treatment, October 2025",
+          "url": "https://www.gov.uk/government/publications/afghanistan-country-policy-and-information-notes/country-policy-and-information-note-healthcare-and-medical-treatment-afghanistan-october-2025-accessible"
+        },
+        {
+          "name": "WHO EMRO, Afghanistan: beliefs and health practices",
+          "url": "https://applications.emro.who.int/docs/9781138498587-eng.pdf"
+        }
+      ]
+    },
+    {
+      "id": "c54",
+      "title": "Public health and disease prevention",
+      "section": "Religion, health and wellbeing",
+      "readingTimeMinutes": 8,
+      "lesson": [
+        "Public health focuses on protecting the health of whole communities, not only treating individuals after they become ill. In Afghanistan, important public-health activities include vaccination, maternal and child health, disease surveillance, health education, safe food practices and responses to emergencies.",
+        "Vaccination helps protect children and adults against preventable infectious diseases. Immunisation campaigns and routine services depend on trained staff, safe vaccine storage, reliable information and community confidence. Reaching mobile, displaced and remote populations can be difficult, so local planning and trusted communication are important.",
+        "Afghanistan faces public-health risks linked to infectious diseases, malnutrition, natural disasters, population displacement and limited access to clean water and sanitation. Outbreaks can spread more easily where people live in crowded conditions or where clinics, laboratories and transport systems are under pressure.",
+        "Prevention also takes place at home and in the community. Handwashing with soap, safe food preparation, clean drinking water, appropriate waste disposal, ventilation and early care-seeking can reduce health risks. Public-health messages work best when they are practical, understandable and adapted to local languages and circumstances.",
+        "Health data help authorities and humanitarian organisations identify needs and plan services, but data may be incomplete in areas affected by insecurity or weak registration systems. Figures should be dated and explained. A responsible account distinguishes a confirmed outbreak from a warning, estimate or projection."
+      ],
+      "keyIdeas": [
+        "Public health aims to prevent illness across communities.",
+        "Vaccination is a key tool for preventing infectious diseases.",
+        "Displacement, malnutrition and disasters can increase health risks.",
+        "Household hygiene and safe food practices support prevention.",
+        "Health statistics need dates and clear explanations of limitations."
+      ],
+      "thinkAbout": [
+        "How is public health different from treating one patient?",
+        "Why can vaccination campaigns be difficult in remote areas?",
+        "How should public-health information be communicated during an outbreak?"
+      ],
+      "glossary": [
+        {
+          "term": "Immunisation",
+          "meaning": "The process of making a person protected against an infectious disease, commonly through vaccination."
+        },
+        {
+          "term": "Disease surveillance",
+          "meaning": "The ongoing collection and analysis of health information to detect and respond to disease."
+        },
+        {
+          "term": "Outbreak",
+          "meaning": "A rise in cases of a disease above what is normally expected in a particular place and period."
+        }
+      ],
+      "sources": [
+        {
+          "name": "World Health Organization, Afghanistan",
+          "url": "https://www.who.int/countries/afg/"
+        },
+        {
+          "name": "UNICEF Afghanistan, Health and nutrition",
+          "url": "https://www.unicef.org/afghanistan/health"
+        }
+      ]
+    },
+    {
+      "id": "c55",
+      "title": "Food, nutrition and food security",
+      "section": "Religion, health and wellbeing",
+      "readingTimeMinutes": 8,
+      "lesson": [
+        "Food in Afghanistan reflects agriculture, geography, trade and family traditions. Wheat bread and rice are important staples, while beans, lentils, vegetables, dairy products, fruit and meat contribute to meals in different regions and according to household resources. Diets vary with season, income, local production and access to markets.",
+        "Nutrition is more than having enough food to eat. A healthy diet needs sufficient energy and a balance of protein, vitamins, minerals and other nutrients. Children, pregnant women, older people and people recovering from illness may have particular nutritional needs. Poor diet can affect growth, learning, immunity and long-term health.",
+        "Food security means that people can reliably obtain enough safe and nutritious food. Drought, floods, harsh winters, unemployment, high prices, displacement and disruptions to farming or trade can weaken household food security. Rural families may depend on crops and livestock, while urban households are often more exposed to changes in market prices and wages.",
+        "Malnutrition can take several forms, including wasting, stunting and micronutrient deficiencies. It may result from inadequate food, repeated illness, poor sanitation, limited healthcare and barriers to feeding and caring for children. Responses often combine food assistance, nutrition treatment, health services, clean water and support for livelihoods.",
+        "Food traditions can be celebrated while also recognising that not every household can afford the same meals. Good nutrition education should be practical and culturally respectful, using locally available foods where possible. Current food-security conditions should be checked against recent assessments from agencies such as the World Food Programme, FAO and UNICEF."
+      ],
+      "keyIdeas": [
+        "Afghan diets include regional and seasonal variation.",
+        "Nutrition requires a balanced supply of energy and essential nutrients.",
+        "Drought, prices, displacement and lost livelihoods can threaten food security.",
+        "Malnutrition is linked to food, health, sanitation and care conditions.",
+        "Current food-security figures should be dated and sourced."
+      ],
+      "thinkAbout": [
+        "What is the difference between hunger and malnutrition?",
+        "How can drought affect both rural farmers and urban consumers?",
+        "Why do nutrition programmes often include healthcare and clean water?"
+      ],
+      "glossary": [
+        {
+          "term": "Food security",
+          "meaning": "A condition in which people have reliable physical and economic access to sufficient, safe and nutritious food."
+        },
+        {
+          "term": "Stunting",
+          "meaning": "Impaired growth in children, commonly associated with long-term undernutrition and repeated illness."
+        },
+        {
+          "term": "Micronutrient",
+          "meaning": "A vitamin or mineral needed by the body in relatively small amounts."
+        }
+      ],
+      "sources": [
+        {
+          "name": "World Food Programme, Afghanistan",
+          "url": "https://www.wfp.org/countries/afghanistan"
+        },
+        {
+          "name": "UNICEF Afghanistan, Nutrition",
+          "url": "https://www.unicef.org/afghanistan/nutrition"
+        },
+        {
+          "name": "FAO in Afghanistan",
+          "url": "https://www.fao.org/afghanistan/en/"
+        }
+      ]
+    },
+    {
+      "id": "c56",
+      "title": "Water, sanitation and hygiene",
+      "section": "Religion, health and wellbeing",
+      "readingTimeMinutes": 8,
+      "lesson": [
+        "Water is essential for households, farming, livestock, industry and the natural environment in Afghanistan. Much of the country depends on rivers and streams fed by mountain snow and rainfall, as well as groundwater drawn from wells and springs. Water availability changes by season and varies greatly between river basins and communities.",
+        "Safe drinking water requires more than finding a clear-looking source. Water can contain germs or harmful chemicals that cannot be seen, smelled or tasted. Protecting wells, treating water when necessary, storing it in clean covered containers and keeping drinking water separate from waste are important steps for household safety.",
+        "Sanitation includes safe toilets, the management of human waste and systems that prevent contamination of homes, soil and water. Hygiene includes handwashing, personal cleanliness and safe food handling. When sanitation facilities are inadequate, diseases can spread and girls, women, children and people with disabilities may face particular safety or access challenges.",
+        "Afghanistan's water and sanitation services are affected by drought, floods, damaged infrastructure, rapid urban growth, poverty and limited investment. Rural households may rely on community wells or local systems, while cities need networks that can serve growing populations. Maintaining pumps, pipes and drainage is as important as constructing new facilities.",
+        "Water management also crosses borders because several major river systems are shared with neighbouring countries. Cooperation, careful measurement, efficient irrigation and protection of watersheds can help reduce pressure. Lessons about water should connect engineering and public health with local knowledge, environmental protection and fair access for communities."
+      ],
+      "keyIdeas": [
+        "Mountain snow and rainfall feed important rivers and water sources.",
+        "Clear water is not necessarily safe to drink.",
+        "Sanitation and handwashing help prevent disease.",
+        "Drought, floods and weak infrastructure affect water access.",
+        "Shared river basins make cooperation and careful water management important."
+      ],
+      "thinkAbout": [
+        "Why should drinking water be protected from contamination after collection?",
+        "How are water supply, sanitation and public health connected?",
+        "What can communities do to maintain a local water system?"
+      ],
+      "glossary": [
+        {
+          "term": "Sanitation",
+          "meaning": "Facilities and practices for safely managing human waste and keeping environments clean."
+        },
+        {
+          "term": "Watershed",
+          "meaning": "An area of land where rainfall and streams drain toward a common river or water body."
+        },
+        {
+          "term": "Groundwater",
+          "meaning": "Water stored beneath the ground in soil and rock formations."
+        }
+      ],
+      "sources": [
+        {
+          "name": "World Health Organization, Afghanistan country page",
+          "url": "https://www.who.int/countries/afg/"
+        },
+        {
+          "name": "World Bank, Afghanistan Climate and Development Report",
+          "url": "https://documents1.worldbank.org/curated/en/099012825090038194/pdf/P179311-cda13d3b-361f-405b-bfd3-6194ec77968a.pdf"
+        },
+        {
+          "name": "WHO, Afghanistan water, sanitation and hygiene country highlights",
+          "url": "https://www.who.int/docs/default-source/wash-documents/glaas/glaas-2013-14/glaas-2013-14-country-highlights/afghanistan.pdf"
         }
       ]
     }
