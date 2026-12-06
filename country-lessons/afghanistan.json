@@ -1,7 +1,7 @@
 {
   "countryCode": "AFG",
   "countryName": "Afghanistan",
-  "editionNote": "Foundational lessons. Population and political descriptions are date-sensitive; check linked sources before publication or use in decisions. Chapters 1–16 are authored; remaining chapters are being developed.",
+  "editionNote": "Foundational lessons. Population and political descriptions are date-sensitive; check linked sources before publication or use in decisions. Chapters 1–24 are authored; remaining chapters are being developed.",
   "chapters": [
     {
       "id": "c1",
@@ -792,6 +792,405 @@
         {
           "name": "Oxford Research Encyclopedia of Asian History — Reframing Ancient Afghanistan (2024)",
           "url": "https://doi.org/10.1093/acrefore/9780190277727.013.697"
+        }
+      ]
+    },
+    {
+      "id": "c17",
+      "title": "Geography and location",
+      "section": "Land, climate and environment",
+      "readingTimeMinutes": 8,
+      "lesson": [
+        "Afghanistan is a landlocked country in the centre of Asia. It lies at a meeting point between Central Asia, South Asia and the Iranian plateau. Its position has made the region a corridor for trade, migration, cultural exchange and military movement across many centuries. Because it has no coastline, international trade depends on roads, rail links and access routes through neighbouring countries.",
+        "The country covers roughly 652,000 square kilometres. Its outline includes high mountains, interior valleys, northern plains and broad dry landscapes in the southwest. The Hindu Kush mountain system forms a major physical spine and influences travel, settlement, rainfall and the direction of rivers.",
+        "Afghanistan's location is often described using regional labels such as South-Central Asia. Different organisations may classify it in different statistical regions. These labels are useful for comparison, but they do not change the country's physical position or the historical links it has maintained with several surrounding regions.",
+        "Geography helps explain where people live and how communities connect. Towns and villages often developed near water, fertile soil, mountain passes or trade routes. Some high valleys are separated from one another by difficult terrain, while river corridors and passes provide routes between regions.",
+        "Maps should be read with attention to scale and date. A physical map shows mountains and rivers; a political map shows borders and administrative areas; a climate map shows patterns of temperature and rainfall. Each answers a different question, and none alone explains the full geography of Afghanistan."
+      ],
+      "keyIdeas": [
+        "Afghanistan is landlocked and lies at a crossroads of several Asian regions.",
+        "The Hindu Kush is a defining mountain system.",
+        "Geography influences settlement, transport, trade and access to water.",
+        "Different maps show different kinds of geographic information."
+      ],
+      "thinkAbout": [
+        "How does being landlocked affect a country's trade options?",
+        "Why do mountains both separate communities and create important travel corridors?",
+        "What is the difference between a physical map and a political map?"
+      ],
+      "glossary": [
+        {
+          "term": "Landlocked",
+          "meaning": "Having no direct coastline on an ocean or sea."
+        },
+        {
+          "term": "Physical geography",
+          "meaning": "The study of natural features such as mountains, rivers, climate and soils."
+        },
+        {
+          "term": "Topography",
+          "meaning": "The shape and elevation of the land."
+        }
+      ],
+      "sources": [
+        {
+          "name": "World Bank — Afghanistan geography, water and natural hazards",
+          "url": "https://documents1.worldbank.org/curated/en/099012825090038194/pdf/P179311-cda13d3b-361f-405b-bfd3-6194ec77968a.pdf"
+        },
+        {
+          "name": "CIA World Factbook archive — Afghanistan (2025 edition)",
+          "url": "https://www.thefactbook.org/afghanistan"
+        }
+      ]
+    },
+    {
+      "id": "c18",
+      "title": "Landforms, mountains and valleys",
+      "section": "Land, climate and environment",
+      "readingTimeMinutes": 9,
+      "lesson": [
+        "Afghanistan is one of the most mountainous countries in Asia. The Hindu Kush extends across much of the country, with ranges and spurs connecting it to the Pamir and other high mountain systems in the northeast. These mountains shape weather patterns, river sources, transport routes and the distribution of settlements.",
+        "Noshaq, in the Hindu Kush near the border with Pakistan, is generally identified as Afghanistan's highest mountain, rising to about 7,492 metres above sea level. High elevations bring thin air, cold temperatures, snow and glaciers. Conditions can change rapidly, making mountain travel demanding and sometimes dangerous.",
+        "Mountain valleys provide routes, farmland and places for settlements. Some valleys contain rivers and alluvial soils that support orchards and crops. Others are narrow and remote, with limited road access. The Bamiyan, Panjshir, Kabul and Badakhshan areas illustrate how valley geography can shape local economies and cultural connections.",
+        "To the north, the landscape opens into plains associated with the Amu Darya basin and Central Asian lowlands. In the southwest, wide plateaus and desert plains contrast with the high central ranges. This variation means that climate, vegetation and farming conditions can differ greatly over relatively short distances.",
+        "Mountain environments are also vulnerable. Earthquakes, landslides, avalanches, erosion and sudden floods can affect roads, homes and fields. Building safely in mountain regions requires knowledge of local geology, slope stability, drainage and seasonal weather."
+      ],
+      "keyIdeas": [
+        "The Hindu Kush dominates Afghanistan's central and northeastern highlands.",
+        "Noshaq is the country's highest peak, at approximately 7,492 metres.",
+        "Valleys can support settlement and farming while also being isolated by terrain.",
+        "Mountain hazards include earthquakes, landslides, avalanches and floods."
+      ],
+      "thinkAbout": [
+        "Why are mountain valleys important places for settlement?",
+        "How can high mountains influence rainfall and river systems?",
+        "What information should engineers study before building a road on a steep slope?"
+      ],
+      "glossary": [
+        {
+          "term": "Elevation",
+          "meaning": "The height of a place above sea level."
+        },
+        {
+          "term": "Alluvial soil",
+          "meaning": "Soil deposited by rivers and floods, often useful for agriculture."
+        },
+        {
+          "term": "Avalanche",
+          "meaning": "A rapid movement of snow and ice down a mountain slope."
+        }
+      ],
+      "sources": [
+        {
+          "name": "World Bank — Afghanistan geography, water and natural hazards",
+          "url": "https://documents1.worldbank.org/curated/en/099012825090038194/pdf/P179311-cda13d3b-361f-405b-bfd3-6194ec77968a.pdf"
+        },
+        {
+          "name": "CIA World Factbook archive — Afghanistan (2025 edition)",
+          "url": "https://www.thefactbook.org/afghanistan"
+        }
+      ]
+    },
+    {
+      "id": "c19",
+      "title": "Rivers, lakes and waterways",
+      "section": "Land, climate and environment",
+      "readingTimeMinutes": 10,
+      "lesson": [
+        "Water in Afghanistan is closely connected to its mountains. Much of the country's river flow begins as winter snow and, in some high areas, glacier melt. As snow melts in spring and early summer, water moves from the highlands into valleys and plains, supporting farms, towns, wetlands and ecosystems.",
+        "The Amu Darya is a major Central Asian river and forms part of Afghanistan's northern boundary. The Helmand flows southwest from the central highlands toward the Sistan basin. The Kabul River flows east and eventually joins the Indus River system in Pakistan. The Hari Rud flows west through Herat and toward the borderlands of Iran and Turkmenistan.",
+        "Afghanistan's rivers are grouped into major drainage basins. Some waters flow beyond the country into neighbouring states; others end in inland basins, wetlands or desert depressions rather than reaching an ocean. This is why water management is a regional issue: decisions about dams, irrigation and river use can affect communities across borders.",
+        "Lakes and wetlands are important even in a generally dry country. Ab-e Istadah is a saline lake in the southeast, while the Sistan wetlands and Hamun lake system depend on water arriving through the Helmand basin. Wetlands can provide habitat for birds and other wildlife, support grazing and help regulate local water conditions.",
+        "Water availability changes by season and year. Drought can reduce river flow and groundwater recharge, while intense rainfall or rapid snowmelt can cause floods. Sustainable water management includes maintaining canals, reducing leakage, monitoring flows, protecting watersheds and negotiating fair arrangements among water users."
+      ],
+      "keyIdeas": [
+        "Major river systems include the Amu Darya, Helmand, Kabul and Hari Rud.",
+        "Snowmelt from the mountains is a major source of river water.",
+        "Some rivers cross international borders; others drain into inland basins.",
+        "Wetlands and lakes support wildlife and local livelihoods."
+      ],
+      "thinkAbout": [
+        "Why is river management often a matter for more than one country?",
+        "How can a river be important even if it does not reach the sea?",
+        "What are the risks of relying on snowmelt for water supplies?"
+      ],
+      "glossary": [
+        {
+          "term": "Drainage basin",
+          "meaning": "The area of land where water drains into a particular river system."
+        },
+        {
+          "term": "Watershed",
+          "meaning": "A ridge or boundary separating neighbouring drainage basins; also used for the land draining to a river."
+        },
+        {
+          "term": "Wetland",
+          "meaning": "Land that is permanently or seasonally covered or saturated with water."
+        }
+      ],
+      "sources": [
+        {
+          "name": "World Bank Climate Change Knowledge Portal — Afghanistan Country Climate and Development Profile",
+          "url": "https://climateknowledgeportal.worldbank.org/sites/default/files/country-profiles/15396A-WB_Afghanistan%20Country%20Profile-WEB.pdf"
+        },
+        {
+          "name": "University of Nebraska Omaha — Rivers of the Hindu Kush, Pamir and Hindu Raj",
+          "url": "https://www.unomaha.edu/international-studies-and-programs/center-for-afghanistan-and-regional-studies/academics/transboundary-water-research/DLM3/DLM3.php"
+        },
+        {
+          "name": "Encyclopaedia Iranica — Afghanistan: Geography",
+          "url": "https://www.iranicaonline.org/articles/afghanistan-i-geography/"
+        }
+      ]
+    },
+    {
+      "id": "c20",
+      "title": "Seas, coastlines and islands",
+      "section": "Land, climate and environment",
+      "readingTimeMinutes": 5,
+      "lesson": [
+        "Afghanistan has no coastline and no ocean-facing territory. It is therefore described as a landlocked country. This fact affects how goods enter and leave the country: cargo moving by sea must first pass through a port in another country and then continue overland by road or rail.",
+        "Although Afghanistan has no sea coast, it is connected to wider maritime trade through neighbouring countries. Routes through Pakistan can provide access to ports on the Arabian Sea, while routes through Iran can connect with ports on the Gulf of Oman and Persian Gulf region. The usefulness of each route depends on infrastructure, border arrangements, cost and political conditions.",
+        "Afghanistan does have inland lakes, rivers, reservoirs and wetlands. These are freshwater or saline inland waters, not seas. Their ecological and economic importance can be substantial, especially in dry regions where water is limited.",
+        "Being landlocked does not mean a country must be isolated. Trade corridors, customs cooperation, reliable transport links and regional agreements can connect inland economies to global markets. At the same time, dependence on transit routes can create vulnerability when borders close or transport systems are disrupted."
+      ],
+      "keyIdeas": [
+        "Afghanistan has no coastline or ocean islands.",
+        "International maritime trade depends on transit through neighbouring countries.",
+        "Inland lakes and wetlands are different from seas and coastlines.",
+        "Transport corridors can reduce the disadvantages of being landlocked."
+      ],
+      "thinkAbout": [
+        "How might a border closure affect the price of imported goods in a landlocked country?",
+        "What infrastructure helps an inland country reach international markets?",
+        "Why is it important to distinguish inland lakes from seas?"
+      ],
+      "glossary": [
+        {
+          "term": "Coastline",
+          "meaning": "The boundary where land meets the sea."
+        },
+        {
+          "term": "Transit country",
+          "meaning": "A country through which people or goods pass to reach another destination."
+        },
+        {
+          "term": "Port",
+          "meaning": "A place on a coast or inland waterway where ships load and unload cargo."
+        }
+      ],
+      "sources": [
+        {
+          "name": "CIA World Factbook archive — Afghanistan (2025 edition)",
+          "url": "https://www.thefactbook.org/afghanistan"
+        },
+        {
+          "name": "World Bank — Afghanistan geography, water and natural hazards",
+          "url": "https://documents1.worldbank.org/curated/en/099012825090038194/pdf/P179311-cda13d3b-361f-405b-bfd3-6194ec77968a.pdf"
+        }
+      ]
+    },
+    {
+      "id": "c21",
+      "title": "Climate and seasons",
+      "section": "Land, climate and environment",
+      "readingTimeMinutes": 9,
+      "lesson": [
+        "Afghanistan generally has an arid to semi-arid climate, but elevation and local geography create strong differences from place to place. Many lowland areas experience hot, dry summers and cold winters. Mountain regions are colder, receive snow and may remain difficult to reach during winter.",
+        "Rainfall is limited and uneven. Much of the useful precipitation arrives during the cool season and spring, while many areas receive little rain during the hottest months. The timing of rainfall matters as much as the annual total: farmers need water during particular stages of crop growth, and late or insufficient precipitation can reduce harvests.",
+        "Snow stored in the mountains acts as a natural reservoir. When it melts, it feeds rivers and streams that supply communities and irrigated fields. A change in winter snowfall, spring temperatures or glacier conditions can therefore affect water availability far downstream.",
+        "Afghanistan experiences several climate-related hazards. Drought can damage crops and livestock, while intense rain and rapid snowmelt can cause flash floods. Severe winter weather can isolate villages and interrupt transport. Heat can increase pressure on water supplies and affect health, especially where homes and workplaces lack cooling.",
+        "Climate change adds to these pressures. Long-term warming can alter snow and ice, increase evaporation and make extreme conditions more difficult to manage. Adaptation includes water-efficient irrigation, drought-resistant crops, better weather information, watershed restoration and planning that accounts for local risks."
+      ],
+      "keyIdeas": [
+        "The climate is mostly arid to semi-arid, with strong local variation.",
+        "Mountain areas are colder and receive snow.",
+        "Snowmelt is important for water supplies and farming.",
+        "Drought, heat, floods and severe winter weather create risks that climate change can intensify."
+      ],
+      "thinkAbout": [
+        "Why can two places in the same country have very different climates?",
+        "How does mountain snow help farmers living far away?",
+        "Which local actions could help communities prepare for drought?"
+      ],
+      "glossary": [
+        {
+          "term": "Arid",
+          "meaning": "Very dry, with low precipitation."
+        },
+        {
+          "term": "Semi-arid",
+          "meaning": "Relatively dry, but with more precipitation than a desert climate."
+        },
+        {
+          "term": "Adaptation",
+          "meaning": "Changes that reduce harm or help people cope with actual or expected climate effects."
+        }
+      ],
+      "sources": [
+        {
+          "name": "World Bank Climate Change Knowledge Portal — Afghanistan Country Climate and Development Profile",
+          "url": "https://climateknowledgeportal.worldbank.org/sites/default/files/country-profiles/15396A-WB_Afghanistan%20Country%20Profile-WEB.pdf"
+        },
+        {
+          "name": "World Bank — Afghanistan geography, water and natural hazards",
+          "url": "https://documents1.worldbank.org/curated/en/099012825090038194/pdf/P179311-cda13d3b-361f-405b-bfd3-6194ec77968a.pdf"
+        },
+        {
+          "name": "CIA World Factbook archive — Afghanistan (2025 edition)",
+          "url": "https://www.thefactbook.org/afghanistan"
+        }
+      ]
+    },
+    {
+      "id": "c22",
+      "title": "Forests, deserts and ecosystems",
+      "section": "Land, climate and environment",
+      "readingTimeMinutes": 9,
+      "lesson": [
+        "Afghanistan's ecosystems range from high alpine environments to open woodlands, grasslands, semi-deserts and sandy or stony deserts. The variety reflects differences in altitude, temperature, rainfall, soil and water availability. A single national description cannot capture the ecological differences between the northeast mountains and the dry southwest.",
+        "High mountain areas include alpine meadows, rocky slopes and cold-adapted vegetation. Lower slopes and valleys may support juniper, pistachio and other woodland species, depending on rainfall and local conditions. In dry plains, grasses and shrubs are adapted to limited water and large seasonal temperature changes.",
+        "The Registan and other southwestern desert landscapes contain sand dunes and sparse vegetation. Desert ecosystems are not empty or lifeless. Plants and animals survive through adaptations such as deep roots, water storage, nocturnal activity and seasonal growth. Disturbing fragile desert soils can make recovery slow.",
+        "Forests and woodlands provide more than timber. They help protect soil, hold water, provide habitat and support local livelihoods through products such as nuts, fruits and grazing resources. Unsustainable cutting, overgrazing, drought and conflict can weaken these systems.",
+        "Conservation works best when ecological knowledge is combined with local experience. Community forestry, careful grazing management, restoration of degraded slopes and protection of water sources can help maintain ecosystems. Plans should recognise that rural households also depend on natural resources for fuel, food and income."
+      ],
+      "keyIdeas": [
+        "Afghanistan includes alpine, woodland, grassland, semi-desert and desert ecosystems.",
+        "Dry ecosystems still support specialised plants and animals.",
+        "Woodlands help protect soil, water and livelihoods.",
+        "Conservation should involve communities that depend on natural resources."
+      ],
+      "thinkAbout": [
+        "Why is a desert ecosystem not the same as an empty landscape?",
+        "How can cutting trees affect rivers and farmland downstream?",
+        "How might conservation plans balance wildlife protection with household needs?"
+      ],
+      "glossary": [
+        {
+          "term": "Ecosystem",
+          "meaning": "A community of living organisms interacting with their physical environment."
+        },
+        {
+          "term": "Alpine",
+          "meaning": "Relating to high mountain environments above the tree line."
+        },
+        {
+          "term": "Overgrazing",
+          "meaning": "Grazing animals for so long or in such numbers that vegetation cannot recover."
+        }
+      ],
+      "sources": [
+        {
+          "name": "World Bank — Afghanistan geography, water and natural hazards",
+          "url": "https://documents1.worldbank.org/curated/en/099012825090038194/pdf/P179311-cda13d3b-361f-405b-bfd3-6194ec77968a.pdf"
+        },
+        {
+          "name": "Encyclopaedia Iranica — Afghanistan: Geography",
+          "url": "https://www.iranicaonline.org/articles/afghanistan-i-geography/"
+        }
+      ]
+    },
+    {
+      "id": "c23",
+      "title": "Plants and biodiversity",
+      "section": "Land, climate and environment",
+      "readingTimeMinutes": 9,
+      "lesson": [
+        "Biodiversity means the variety of life, including plants, animals, fungi and the habitats they depend on. Afghanistan's biodiversity is shaped by its mountains, deserts, river valleys and location between several biogeographic regions. Different elevations and climates create habitats for species with very different needs.",
+        "Wild plants include grasses, shrubs, alpine flowers and woodland trees. Pistachio and juniper woodlands are important in some areas, while fruit trees and cultivated plants are part of the agricultural landscape. Many communities use local plants for food, fodder, fuel, traditional materials and household purposes.",
+        "Afghanistan is also known for cultivated fruits and nuts, including grapes, pomegranates, apricots, almonds and pistachios. These crops are part of both biodiversity and the rural economy. Traditional varieties can carry genetic traits that are useful for adapting agriculture to local climates and changing conditions.",
+        "Plant diversity faces pressures from drought, habitat loss, overgrazing, unsustainable harvesting, soil erosion and changing land use. When vegetation is removed from slopes, rainwater can wash away soil more easily. The loss of native plants can also reduce food and shelter for wildlife.",
+        "Protecting plant biodiversity can include seed conservation, restoration of native vegetation, sustainable harvesting, protected areas and support for farmers who maintain diverse crop varieties. Good conservation records identify species carefully and avoid unsupported claims about whether a plant is common, rare or endangered."
+      ],
+      "keyIdeas": [
+        "Biodiversity includes species, genetic variation and habitats.",
+        "Afghanistan's varied elevations and climates support diverse plant communities.",
+        "Fruit and nut crops are important to livelihoods and agricultural heritage.",
+        "Habitat loss, drought and unsustainable harvesting threaten plant diversity."
+      ],
+      "thinkAbout": [
+        "How can traditional crop varieties help agriculture adapt to climate change?",
+        "What happens to soil when vegetation is removed from a steep slope?",
+        "Why should conservation projects identify plant species accurately?"
+      ],
+      "glossary": [
+        {
+          "term": "Biodiversity",
+          "meaning": "The variety of living organisms, their genetic differences and the ecosystems they form."
+        },
+        {
+          "term": "Native species",
+          "meaning": "A species that occurs naturally in a particular region."
+        },
+        {
+          "term": "Genetic diversity",
+          "meaning": "Variation in inherited characteristics within a species or population."
+        }
+      ],
+      "sources": [
+        {
+          "name": "World Bank — Afghanistan geography, water and natural hazards",
+          "url": "https://documents1.worldbank.org/curated/en/099012825090038194/pdf/P179311-cda13d3b-361f-405b-bfd3-6194ec77968a.pdf"
+        },
+        {
+          "name": "Encyclopaedia Iranica — Afghanistan: Geography",
+          "url": "https://www.iranicaonline.org/articles/afghanistan-i-geography/"
+        },
+        {
+          "name": "World Bank Climate Change Knowledge Portal — Afghanistan Country Climate and Development Profile",
+          "url": "https://climateknowledgeportal.worldbank.org/sites/default/files/country-profiles/15396A-WB_Afghanistan%20Country%20Profile-WEB.pdf"
+        }
+      ]
+    },
+    {
+      "id": "c24",
+      "title": "Wildlife and conservation",
+      "section": "Land, climate and environment",
+      "readingTimeMinutes": 10,
+      "lesson": [
+        "Afghanistan's wildlife reflects the country's varied habitats. Mountain environments can support species such as snow leopards, ibex and Marco Polo sheep in suitable ranges. Other landscapes support wild goats, foxes, wolves, smaller mammals, reptiles and many resident or migratory birds. Species presence varies by region and reliable monitoring is essential.",
+        "The Wakhan region is especially associated with high-mountain wildlife and conservation work. Its remote valleys and rugged terrain provide habitat for animals adapted to cold, steep landscapes. Communities living in these areas also depend on livestock, pasture and natural resources, so conservation must consider local livelihoods and safety.",
+        "Wetlands and lakes are important for birds and other wildlife. The Sistan wetlands, for example, form part of a wider ecological system that depends on river flows. When water levels fall, feeding and breeding habitats can shrink, affecting birds and people who rely on wetland resources.",
+        "Wildlife faces threats from habitat degradation, illegal hunting and trade, conflict, climate stress and pressure on water and grazing lands. Roads and other infrastructure can fragment habitats if they are planned without environmental assessment. Reliable conservation needs field surveys, community reporting and long-term protection.",
+        "Conservation is not only about creating protected areas. It can also involve supporting local stewardship, preventing illegal wildlife trade, restoring degraded habitats, protecting migration routes and reducing conflict between people and wild animals. Scientific monitoring helps determine whether populations are recovering or declining."
+      ],
+      "keyIdeas": [
+        "Mountain, desert and wetland habitats support different wildlife communities.",
+        "Snow leopards, ibex and Marco Polo sheep are associated with high mountain habitats.",
+        "Wetlands depend on water flows and provide important bird habitat.",
+        "Effective conservation combines science, habitat protection and local community involvement."
+      ],
+      "thinkAbout": [
+        "Why do wildlife conservation plans need local community support?",
+        "How could a reduction in river flow affect birds far from the mountains?",
+        "What evidence would scientists collect to know whether a species population is increasing?"
+      ],
+      "glossary": [
+        {
+          "term": "Habitat",
+          "meaning": "The natural place where an organism lives and obtains what it needs."
+        },
+        {
+          "term": "Migration",
+          "meaning": "Seasonal or longer-distance movement of animals between areas."
+        },
+        {
+          "term": "Protected area",
+          "meaning": "A defined place managed to conserve nature and cultural or ecological values."
+        }
+      ],
+      "sources": [
+        {
+          "name": "World Bank Climate Change Knowledge Portal — Afghanistan Country Climate and Development Profile",
+          "url": "https://climateknowledgeportal.worldbank.org/sites/default/files/country-profiles/15396A-WB_Afghanistan%20Country%20Profile-WEB.pdf"
+        },
+        {
+          "name": "World Bank — Afghanistan geography, water and natural hazards",
+          "url": "https://documents1.worldbank.org/curated/en/099012825090038194/pdf/P179311-cda13d3b-361f-405b-bfd3-6194ec77968a.pdf"
+        },
+        {
+          "name": "Encyclopaedia Iranica — Afghanistan: Geography",
+          "url": "https://www.iranicaonline.org/articles/afghanistan-i-geography/"
         }
       ]
     }
