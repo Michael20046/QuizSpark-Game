@@ -3106,6 +3106,7 @@ onAuthStateChanged(auth,async user=>{
   $("reviewComment").value="";
   paintReviewStars();
   updateDashboard();
+  if(requestedStoryId&&quizSparkStories.some(story=>story.id===requestedStoryId))openQuizSparkStory(requestedStoryId);
   return;
  }
  $("authPage").classList.remove("active");
@@ -3120,6 +3121,7 @@ onAuthStateChanged(auth,async user=>{
   await loadCustomQuizBank();
   if(auth.currentUser?.uid!==user.uid)return;
   showPage("home");
+  if(requestedStoryId&&quizSparkStories.some(story=>story.id===requestedStoryId))openQuizSparkStory(requestedStoryId);
   refreshStartButton();
   await loadReviews();
  }catch(e){setMessage("authMessage",friendlyError(e),"error");}
@@ -5578,6 +5580,7 @@ document.getElementById("clearStoryBookmarks")?.addEventListener("click",()=>{
  try{localStorage.removeItem(QUIZSPARK_STORY_BOOKMARKS_KEY);}catch(error){}
  renderStoryBookmarkShelf();updateStoryBookmarkButton();
 });
+const requestedStoryId=new URLSearchParams(window.location.search).get("story");
 renderStoryShelf();
 renderInteractiveStoryShelf();
 document.getElementById("interactiveStoryRestart")?.addEventListener("click",restartInteractiveStory);
