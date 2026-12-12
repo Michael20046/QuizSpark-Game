@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17112e">
+<meta name="description" content="Play QuizSpark Quiz Arena: quick general knowledge and learning challenges.">
+<title>QuizSpark Quiz Arena</title>
+<style>
+:root{color-scheme:dark;--bg:#15112b;--panel:#211a40;--panel2:#302653;--purple:#8056e8;--gold:#f4c95d;--muted:#d3cbe9;--line:#574779}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#34245f 0,#15112b 52%);color:#fff;font:16px system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+button,select{font:inherit}button{cursor:pointer;min-height:46px;border:0;border-radius:12px;padding:12px 16px;font-weight:750}
+.wrap{width:min(900px,100%);margin:auto;padding:18px 14px 36px}.brand{display:flex;align-items:center;gap:10px;margin:4px 0 18px;color:var(--gold);font-weight:900;font-size:22px}.bolt{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:linear-gradient(140deg,#f4c95d,#ffe6a3);color:#291b49;font-size:25px}
+.hero,.panel{border:1px solid var(--line);border-radius:20px;background:#211a40ed;box-shadow:0 14px 34px #08051f55}.hero{padding:22px;margin-bottom:16px;background:linear-gradient(135deg,#38236e,#241b48 65%,#1d2448)}h1{font-size:clamp(27px,6vw,38px);line-height:1.1;margin:0 0 9px;color:#ffe6a3}.hero p,.muted{color:var(--muted);line-height:1.55;margin:0}.panel{padding:18px;margin-bottom:15px}.section-title{margin:0 0 13px;font-size:18px}.categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.category{background:linear-gradient(145deg,#34285b,#272044);border:1px solid #65538d;color:#fff;text-align:left;min-height:86px}.category strong{display:block;margin-top:5px}.category small{color:#d3cbe9}.category.selected{outline:2px solid var(--gold);border-color:var(--gold);background:#49356e}.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}label{display:block;color:var(--muted);font-size:13px;margin-bottom:6px}select{width:100%;min-height:46px;border:1px solid #71618f;border-radius:11px;background:#17132d;color:white;padding:10px}.primary{background:linear-gradient(110deg,#f4c95d,#ffe6a3);color:#2b1c49}.secondary{background:#3b315d;color:#fff;border:1px solid #746398}.hidden{display:none!important}.topline{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:13px}.track{height:9px;border-radius:20px;background:#100d20;overflow:hidden;margin:14px 0}.fill{height:100%;width:0;background:linear-gradient(90deg,#8758ed,#f4c95d);transition:width .2s}.question{font-size:clamp(20px,4.5vw,27px);line-height:1.4;margin:16px 0}.answers{display:grid;gap:10px}.answer{width:100%;text-align:left;color:white;background:#332951;border:1px solid #65558a;line-height:1.4}.answer.correct{background:#14532d;border:2px solid #4ade80}.answer.wrong{background:#7f1d1d;border-color:#f87171}.answer:disabled{cursor:default;opacity:1}.feedback{min-height:25px;margin:13px 0;color:#ffe6a3;font-weight:650}.result{text-align:center}.score{font-size:44px;color:var(--gold);font-weight:900;margin:6px}.footer{text-align:center;color:#a99fc4;font-size:12px;padding:12px}
+@media(min-width:650px){.categories{grid-template-columns:repeat(3,minmax(0,1fr))}.wrap{padding-top:26px}.hero{padding:30px}.panel{padding:22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="brand"><span class="bolt">⚡</span><span>QuizSpark <span style="color:#fff">Quiz Arena</span></span></header>
+<section class="hero"><h1>Think fast. Learn more. Shine brighter.</h1><p>Choose a topic, pick your challenge level and test what you know. Every round is a fresh QuizSpark challenge.</p></section>
+<section id="setup" class="panel">
+<h2 class="section-title">1. Choose your category</h2>
+<div id="categories" class="categories"></div>
+<div class="controls">
+<div><label for="difficulty">2. Difficulty</label><select id="difficulty"><option>Beginner</option><option>Intermediate</option><option>Advanced</option><option>Expert</option></select></div>
+<div><label for="roundLength">3. Questions per round</label><select id="roundLength"><option value="10">10 questions</option><option value="15">15 questions</option><option value="20">20 questions</option></select></div>
+</div>
+<button id="start" class="primary" style="width:100%;margin-top:17px">Start Quiz →</button>
+<p class="muted" style="font-size:12px;margin-top:12px">No account or personal information is needed to play.</p>
+</section>
+<section id="game" class="panel hidden">
+<div class="topline"><span id="categoryLabel">General Knowledge</span><span id="counter">Question 1 of 10</span><span id="scoreLabel">Score: 0</span></div>
+<div class="track"><div id="progress" class="fill"></div></div>
+<h2 id="question" class="question"></h2>
+<div id="answers" class="answers"></div>
+<p id="feedback" class="feedback" aria-live="polite"></p>
+<div class="controls"><button id="quit" class="secondary">Quit round</button><button id="next" class="primary" disabled>Next question →</button></div>
+</section>
+<section id="result" class="panel result hidden">
+<h2 class="section-title">Round complete!</h2><div id="score" class="score">0 / 10</div><p id="resultMessage" class="muted"></p>
+<div class="controls"><button id="again" class="primary">Play again</button><button id="change" class="secondary">Choose another topic</button></div>
+</section>
+<p class="footer">QuizSpark · Learn, Play and Grow</p>
+</div>
+<script>
+const BANK={
+"General Knowledge":[
+["Which is the largest ocean on Earth?","Pacific Ocean",["Atlantic Ocean","Indian Ocean","Arctic Ocean"]],
+["How many continents are there?","7",["5","6","8"]],
+["What is the capital city of the United States?","Washington, D.C.",["New York City","Los Angeles","Chicago"]],
+["What is the capital of the United Kingdom?","London",["Manchester","Edinburgh","Cardiff"]],
+["What is the capital of Canada?","Ottawa",["Toronto","Vancouver","Montreal"]],
+["Which country is home to the Eiffel Tower?","France",["Italy","Spain","Germany"]],
+["Which country has the Great Wall?","China",["India","Japan","Thailand"]],
+["Which is the largest continent by area?","Asia",["Africa","Europe","North America"]],
+["Which planet is known as the Red Planet?","Mars",["Venus","Jupiter","Mercury"]],
+["Which star is closest to Earth?","The Sun",["Sirius","Polaris","Vega"]],
+["What is the currency of the United Kingdom?","Pound sterling",["Euro","US dollar","Canadian dollar"]],
+["What is the currency of Japan?","Yen",["Won","Yuan","Baht"]],
+["Which animal is the largest mammal?","Blue whale",["African elephant","Giraffe","Hippopotamus"]],
+["Which country is famous for the ancient city of Petra?","Jordan",["Egypt","Greece","Turkey"]],
+["What is the capital of Australia?","Canberra",["Sydney","Melbourne","Perth"]],
+["Which language is primarily spoken in Brazil?","Portuguese",["Spanish","French","English"]],
+["Which ocean lies between Africa and Australia?","Indian Ocean",["Atlantic Ocean","Pacific Ocean","Arctic Ocean"]],
+["What is the smallest prime number?","2",["1","3","5"]],
+["Which country hosted the 2016 Summer Olympics?","Brazil",["Canada","United Kingdom","China"]],
+["Which city is the capital of Nigeria?","Abuja",["Lagos","Kano","Ibadan"]]
+],
+"Mathematics":[
+["What is 8 + 7?","15",["14","16","17"]],["What is 12 × 4?","48",["36","42","52"]],["What is 100 ÷ 5?","20",["15","25","30"]],["What is 45 - 18?","27",["23","28","33"]],["What is half of 90?","45",["40","50","55"]],["What is 9 × 9?","81",["72","79","89"]],["What is 144 ÷ 12?","12",["10","14","16"]],["What is 25% of 200?","50",["25","40","75"]],["What is 15% of 200?","30",["20","25","35"]],["Solve: 7 × (8 + 2)","70",["56","64","80"]],["What is the perimeter of a square with sides of 6 cm?","24 cm",["12 cm","18 cm","36 cm"]],["What is 3/5 written as a percentage?","60%",["30%","50%","80%"]]
+],
+"English":[
+["What is the plural of child?","Children",["Childs","Childes","Childrens"]],["Which word is a noun?","Teacher",["Quickly","Beautiful","Running"]],["What is the opposite of ancient?","Modern",["Old","Historic","Past"]],["Choose the correct spelling.","Beautiful",["Beutiful","Beautifull","Butiful"]],["Which is a verb?","Run",["Table","Blue","Happiness"]],["What is the past tense of go?","Went",["Goed","Gone","Going"]],["Which punctuation ends a question?","Question mark",["Full stop","Comma","Colon"]],["What is a synonym for happy?","Joyful",["Angry","Sad","Tired"]],["Which sentence uses its/it's correctly?","It's raining today.",["Its raining today.","Its' raining today.","It raining today."]],["What is the comparative form of good?","Better",["Gooder","Best","More good"]],["Which is an example of alliteration?","Wild winds whistle",["The sun is hot","She ran quickly","A bright red car"]],["What is the main purpose of a topic sentence?","Introduce its main idea",["End the whole essay","List every source","Provide a title only"]]
+],
+"Science":[
+["Which planet is called the Red Planet?","Mars",["Venus","Jupiter","Mercury"]],["What is the chemical formula for water?","H2O",["CO2","O2","NaCl"]],["Which organ pumps blood?","Heart",["Lungs","Brain","Liver"]],["Which gas do humans need to breathe?","Oxygen",["Helium","Hydrogen","Neon"]],["What is the largest planet?","Jupiter",["Earth","Mars","Saturn"]],["What is the centre of an atom called?","Nucleus",["Cell","Electron","Molecule"]],["Which part of a plant absorbs water?","Roots",["Flowers","Leaves","Fruit"]],["What force pulls objects toward Earth?","Gravity",["Friction","Magnetism","Electricity"]],["What is the process by which plants make food using sunlight?","Photosynthesis",["Respiration","Evaporation","Fermentation"]],["Which blood cells help fight infection?","White blood cells",["Red blood cells","Platelets","Plasma"]],["What is the SI unit of force?","Newton",["Joule","Watt","Pascal"]],["What is the pH of a neutral solution at 25°C?","7",["0","5","14"]]
+],
+"Sports":[
+["How many players does a football team have on the field?","11",["9","10","12"]],["Which sport uses a racket and shuttlecock?","Badminton",["Tennis","Cricket","Golf"]],["How many rings are on the Olympic symbol?","5",["4","6","7"]],["Which sport is played at Wimbledon?","Tennis",["Football","Rugby","Basketball"]],["What is the length of a marathon approximately?","42.195 km",["21 km","30 km","50 km"]],["Which sport uses a bat and wickets?","Cricket",["Basketball","Swimming","Boxing"]],["In football, what is a hat-trick?","Three goals by one player",["Two goals","Four goals","A penalty"]],["Which sport uses a hoop?","Basketball",["Tennis","Golf","Swimming"]],["Which country won the first men's FIFA World Cup in 1930?","Uruguay",["Brazil","Italy","Argentina"]],["What is the standard height of a basketball hoop?","3.05 metres",["2.75 metres","3.25 metres","3.50 metres"]],["In tennis, what term means a score of zero?","Love",["Deuce","Fault","Let"]]
+],
+"Funny Questions":[
+["What has hands but cannot clap?","A clock",["A robot","A tree","A chair"]],["What gets wetter as it dries?","A towel",["A sponge","A river","A cloud"]],["What has a neck but no head?","A bottle",["A shirt","A snake","A tree"]],["What has many keys but opens no locks?","A piano",["A door","A map","A phone"]],["What goes up but never comes down?","Your age",["A balloon","A bird","Smoke"]],["What has one eye but cannot see?","A needle",["A camera","A person","A fish"]],["What can travel around the world while staying in a corner?","A stamp",["A plane","A map","A clock"]],["What has teeth but cannot eat?","A comb",["A lion","A fork","A shark"]],["What can fill a room but takes up no space?","Light",["Water","Furniture","Sand"]],["What has a bottom at the top?","Your legs",["A mountain","A cloud","A hat"]]
+],
+"Riddles":[
+["I speak without a mouth and hear without ears. What am I?","An echo",["A radio","A book","A bell"]],["The more you take, the more you leave behind. What are they?","Footsteps",["Coins","Books","Pictures"]],["What has cities but no houses?","A map",["A village","A country","A road"]],["What has a face and two hands but no arms?","A clock",["A doll","A statue","A mirror"]],["What has a head and a tail but no body?","A coin",["A snake","A dog","A fish"]],["What runs but never walks?","A river",["A person","A horse","A child"]],["What can you catch but not throw?","A cold",["A ball","A stone","A stick"]],["What has pages but is not a book?","A calendar",["A phone","A table","A bag"]],["What disappears as soon as you say its name?","Silence",["A shadow","A secret","An echo"]],["What has many teeth but cannot bite?","A comb",["A crocodile","A saw only","A zipper"]]
+],
+"Story Questions":[
+["Alex saves a little money each week to buy a book. What is Alex practising?","Saving",["Borrowing","Overspending","Gambling"]],["Jordan plants seeds, waters them and gives them sunlight. What is Jordan growing?","Plants",["Fish","Cars","Books"]],["Taylor helps an older neighbour carry shopping bags. What quality does Taylor show?","Kindness",["Anger","Carelessness","Pride"]],["A student studies regularly and passes an important exam. What helped most?","Consistent preparation",["Luck alone","Avoiding books","Skipping class"]],["A family checks the weather before planning a long hike. Why?","To prepare safely",["To waste time","To avoid planning","To make the trip longer"]],["Morgan shares lunch with a classmate who forgot theirs. What does Morgan demonstrate?","Generosity",["Selfishness","Dishonesty","Impatience"]],["A pedestrian looks both ways before crossing a street. What are they practising?","Road safety",["Cooking","Swimming","Shopping"]],["A worker reads instructions before operating new equipment. Why?","To use it correctly and safely",["To waste time","To damage it","To ignore safety"]],["A team compares several solutions before choosing one. What skill are they using?","Problem-solving",["Guessing","Avoidance","Memorisation only"]],["A student checks two reliable sources before sharing a claim. What are they practising?","Media literacy",["Rumour spreading","Plagiarism","Distraction"]]
+],
+"Business & Money":[
+["What is a budget?","A plan for income and spending",["A loan","A bank building","A receipt"]],["What does profit mean?","Revenue minus costs",["Total expenses","A personal loan","A tax bill"]],["What is saving?","Keeping money for future use",["Spending everything","Borrowing money","Losing money"]],["Who is an entrepreneur?","Someone who starts or runs a business",["Only a customer","A tourist","A referee"]],["What is a customer?","A person who buys goods or services",["A supplier only","A banknote","A building"]],["What is an investment?","Putting resources into something for future returns",["Throwing money away","A shopping list","A salary slip"]],["What is a business expense?","A cost of running a business",["A customer's name","A company logo","A profit"]],["Why do businesses research customers?","To understand their needs",["To ignore them","To avoid feedback","To stop selling"]],["What is inflation?","A general rise in prices over time",["A fall in all wages","A business logo","A type of bank account"]],["What is a dividend?","A payment some companies make to shareholders",["A bank loan","A tax return","A shopping discount"]]
+],
+"Technology":[
+["What does CPU stand for?","Central Processing Unit",["Computer Power Utility","Central Program User","Control Processing Unit"]],["What is a web browser used for?","Accessing websites",["Washing clothes","Printing money","Charging batteries"]],["Which is an example of an operating system?","Android",["Google Search","Wi-Fi","Bluetooth"]],["What does AI stand for?","Artificial Intelligence",["Automatic Internet","Advanced Input","Applied Information"]],["What is a strong password?","A long, unique password",["123456","Your first name","password"]],["What does email allow you to do?","Send electronic messages",["Print food","Repair a screen","Charge a phone"]],["What is cloud storage?","Storing data on remote internet servers",["A weather forecast","A computer fan","A keyboard"]],["What is phishing?","A trick to steal personal information",["A safe backup","A video format","A computer game"]],["What does URL stand for?","Uniform Resource Locator",["Universal Reading Link","United Router Language","User Record List"]],["What is two-factor authentication?","An extra identity check when signing in",["Using two usernames","Sharing one password","Turning off account security"]]
+],
+"Who Is Richest?":[
+["Which publication tracks billionaire wealth?","Forbes",["NASA","UNESCO","WHO"]],["What does net worth measure?","Assets minus liabilities",["Monthly salary only","Daily expenses","Cash in one pocket"]],["Can billionaire rankings change over time?","Yes",["No, never","Only every 100 years","Only on weekends"]],["What is an asset?","Something of value that you own",["A debt only","An expense","A tax"]],["What is a share in a company?","A unit of ownership",["A shopping receipt","A bank loan","A tax return"]],["What can affect estimated wealth?","Changes in asset values",["The weather only","Shoe size","Birthday"]],["Is revenue the same as profit?","No",["Yes, always","Only for banks","Only for shops"]],["What is a stock exchange?","A marketplace where securities are traded",["A place to exchange banknotes only","A government tax office","A savings account"]],["What is diversification in investing?","Spreading investments across different assets",["Putting all money into one asset","Avoiding all risk completely","Borrowing to spend more"]]
+],
+"Life Skills":[
+["What is active listening?","Giving attention and understanding",["Interrupting constantly","Ignoring people","Changing the topic"]],["What helps manage time?","Prioritising tasks",["Avoiding plans","Doing everything at once","Never resting"]],["What is empathy?","Understanding another person's feelings",["Making fun of people","Ignoring others","Always agreeing"]],["What is a healthy way to handle disagreement?","Discuss respectfully",["Shout louder","Use insults","Refuse to listen"]],["What is critical thinking?","Evaluating information and evidence",["Believing every claim","Guessing only","Avoiding questions"]],["What is teamwork?","Working together toward a shared goal",["Competing against teammates","Avoiding responsibility","Working without communication"]],["What is a goal?","A result you want to achieve",["An excuse","A random thought","A punishment"]],["What is a useful study habit?","Regular revision",["Never practising","Only guessing","Avoiding feedback"]],["Which habit supports digital wellbeing?","Taking breaks from screens",["Sharing passwords","Staying online all night","Clicking every link"]],["What is confirmation bias?","Favouring information that supports existing beliefs",["Changing a view after new evidence","Checking sources carefully","Comparing explanations"]]
+]
+};
+const icons={"General Knowledge":"🌍","Mathematics":"➗","English":"📚","Science":"🔬","Sports":"⚽","Funny Questions":"😂","Riddles":"🧩","Story Questions":"📖","Business & Money":"💰","Technology":"💻","Who Is Richest?":"🏆","Life Skills":"💡"};
+let selected="General Knowledge",questions=[],index=0,points=0,locked=false;
+const $=id=>document.getElementById(id);
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+function show(id){["setup","game","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id));window.scrollTo({top:0,behavior:"smooth"});}
+function drawCategories(){const holder=$("categories");Object.keys(BANK).forEach(name=>{const b=document.createElement("button");b.className="category"+(name===selected?" selected":"");b.innerHTML="<span>"+icons[name]+"</span><strong>"+name+"</strong><small>"+BANK[name].length+" questions in the bank</small>";b.addEventListener("click",()=>{selected=name;drawCategories();});holder.appendChild(b);});}
+function start(){const amount=Number($("roundLength").value);questions=shuffle(BANK[selected]).slice(0,amount);if(questions.length<amount)questions=shuffle([...BANK[selected],...BANK[selected]]).slice(0,amount);index=0;points=0;$("categoryLabel").textContent=selected+" · "+$("difficulty").value;$("scoreLabel").textContent="Score: 0";show("game");render();}
+function render(){locked=false;const q=questions[index];$("counter").textContent="Question "+(index+1)+" of "+questions.length;$("progress").style.width=(index/questions.length*100)+"%";$("question").textContent=q[0];$("feedback").textContent="";$("next").disabled=true;$("next").textContent=index===questions.length-1?"See results →":"Next question →";const answers=shuffle([q[1],...q[2]]);const box=$("answers");box.replaceChildren();answers.forEach(answer=>{const b=document.createElement("button");b.className="answer";b.textContent=answer;b.addEventListener("click",()=>choose(b,answer,q[1]));box.appendChild(b);});}
+function choose(button,answer,correct){if(locked)return;locked=true;const ok=answer===correct;if(ok)points++;$("answers").querySelectorAll("button").forEach(b=>{b.disabled=true;if(b.textContent===correct)b.classList.add("correct");});if(!ok)button.classList.add("wrong");$("feedback").textContent=ok?"✓ Correct! Great work.":"Not quite. The correct answer is: "+correct;$("scoreLabel").textContent="Score: "+points;$("next").disabled=false;}
+function finish(){const pct=Math.round(points/questions.length*100);$("score").textContent=points+" / "+questions.length;$("resultMessage").textContent=pct>=80?"Excellent work! You're shining bright.":pct>=50?"Good effort! Keep practising and try again.":"Keep learning — every attempt makes you stronger.";$("progress").style.width="100%";show("result");}
+$("start").addEventListener("click",start);$("next").addEventListener("click",()=>{if(!locked)return;if(index===questions.length-1)finish();else{index++;render();}});$("quit").addEventListener("click",()=>show("setup"));$("again").addEventListener("click",start);$("change").addEventListener("click",()=>show("setup"));drawCategories();
+</script>
+</body>
+</html>
