@@ -1,0 +1,31 @@
+name: Package CrazyGames Quiz Arena
+on:
+  push:
+    branches:
+      - crazygames-quiz-arena-draft
+    paths:
+      - 'CrazyGames/quiz-arena/index.html'
+      - '.github/workflows/package-crazygames.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out draft branch
+        uses: actions/checkout@v4
+      - name: Create upload ZIP
+        run: |
+          mkdir -p package
+          cp CrazyGames/quiz-arena/index.html package/index.html
+          cd package
+          zip -9 ../quizspark-quiz-arena-crazygames.zip index.html
+      - name: Upload ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: quizspark-quiz-arena-crazygames
+          path: quizspark-quiz-arena-crazygames.zip
+          if-no-files-found: error
+          retention-days: 7
