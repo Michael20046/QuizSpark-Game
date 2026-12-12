@@ -14,6 +14,7 @@ button,select{font:inherit}button{cursor:pointer;min-height:46px;border:0;border
 .hero,.panel{border:1px solid var(--line);border-radius:20px;background:#211a40ed;box-shadow:0 14px 34px #08051f55}.hero{padding:22px;margin-bottom:16px;background:linear-gradient(135deg,#38236e,#241b48 65%,#1d2448)}h1{font-size:clamp(27px,6vw,38px);line-height:1.1;margin:0 0 9px;color:#ffe6a3}.hero p,.muted{color:var(--muted);line-height:1.55;margin:0}.panel{padding:18px;margin-bottom:15px}.section-title{margin:0 0 13px;font-size:18px}.categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.category{background:linear-gradient(145deg,#34285b,#272044);border:1px solid #65538d;color:#fff;text-align:left;min-height:86px}.category strong{display:block;margin-top:5px}.category small{color:#d3cbe9}.category.selected{outline:2px solid var(--gold);border-color:var(--gold);background:#49356e}.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}label{display:block;color:var(--muted);font-size:13px;margin-bottom:6px}select{width:100%;min-height:46px;border:1px solid #71618f;border-radius:11px;background:#17132d;color:white;padding:10px}.primary{background:linear-gradient(110deg,#f4c95d,#ffe6a3);color:#2b1c49}.secondary{background:#3b315d;color:#fff;border:1px solid #746398}.hidden{display:none!important}.topline{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:13px}.track{height:9px;border-radius:20px;background:#100d20;overflow:hidden;margin:14px 0}.fill{height:100%;width:0;background:linear-gradient(90deg,#8758ed,#f4c95d);transition:width .2s}.question{font-size:clamp(20px,4.5vw,27px);line-height:1.4;margin:16px 0}.answers{display:grid;gap:10px}.answer{width:100%;text-align:left;color:white;background:#332951;border:1px solid #65558a;line-height:1.4}.answer.correct{background:#14532d;border:2px solid #4ade80}.answer.wrong{background:#7f1d1d;border-color:#f87171}.answer:disabled{cursor:default;opacity:1}.feedback{min-height:25px;margin:13px 0;color:#ffe6a3;font-weight:650}.result{text-align:center}.score{font-size:44px;color:var(--gold);font-weight:900;margin:6px}.footer{text-align:center;color:#a99fc4;font-size:12px;padding:12px}
 @media(min-width:650px){.categories{grid-template-columns:repeat(3,minmax(0,1fr))}.wrap{padding-top:26px}.hero{padding:30px}.panel{padding:22px}}
 </style>
+<script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -103,15 +104,31 @@ const BANK={
 };
 const icons={"General Knowledge":"🌍","Mathematics":"➗","English":"📚","Science":"🔬","Sports":"⚽","Funny Questions":"😂","Riddles":"🧩","Story Questions":"📖","Business & Money":"💰","Technology":"💻","Who Is Richest?":"🏆","Life Skills":"💡"};
 let selected="General Knowledge",questions=[],index=0,points=0,locked=false,multiplier=1;
+let crazySdkReady=false;
 const $=id=>document.getElementById(id);
+async function initCrazyGames(){
+  try{
+    if(!window.CrazyGames?.SDK)return;
+    await window.CrazyGames.SDK.init();
+    crazySdkReady=window.CrazyGames.SDK.environment==="local"||window.CrazyGames.SDK.environment==="crazygames";
+  }catch(error){console.info("CrazyGames SDK unavailable; continuing without platform features.",error);}
+}
+function reportGameplayStart(){
+  if(crazySdkReady){try{window.CrazyGames.SDK.game.gameplayStart();}catch(error){console.info("Gameplay start event unavailable.",error);}}
+}
+function reportGameplayStop(){
+  if(crazySdkReady){try{window.CrazyGames.SDK.game.gameplayStop();}catch(error){console.info("Gameplay stop event unavailable.",error);}}
+}
+
 function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
-function show(id){["setup","game","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id));window.scrollTo({top:0,behavior:"smooth"});}
+function show(id){if(id!=="game")reportGameplayStop();["setup","game","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id));window.scrollTo({top:0,behavior:"smooth"});}
 function drawCategories(){const holder=$("categories");Object.keys(BANK).forEach(name=>{const b=document.createElement("button");b.className="category"+(name===selected?" selected":"");b.innerHTML="<span>"+icons[name]+"</span><strong>"+name+"</strong><small>"+BANK[name].length+" questions in the bank</small>";b.addEventListener("click",()=>{selected=name;drawCategories();});holder.appendChild(b);});}
-function start(){const amount=Number($("roundLength").value);multiplier=$("difficulty").selectedIndex+1;questions=shuffle(BANK[selected]).slice(0,amount);if(questions.length<amount)questions=shuffle([...BANK[selected],...BANK[selected]]).slice(0,amount);index=0;points=0;$("categoryLabel").textContent=selected+" · "+$("difficulty").value+" (×"+multiplier+")";$("scoreLabel").textContent="Score: 0";show("game");render();}
+function start(){reportGameplayStart();const amount=Number($("roundLength").value);multiplier=$("difficulty").selectedIndex+1;questions=shuffle(BANK[selected]).slice(0,amount);if(questions.length<amount)questions=shuffle([...BANK[selected],...BANK[selected]]).slice(0,amount);index=0;points=0;$("categoryLabel").textContent=selected+" · "+$("difficulty").value+" (×"+multiplier+")";$("scoreLabel").textContent="Score: 0";show("game");render();}
 function render(){locked=false;const q=questions[index];$("counter").textContent="Question "+(index+1)+" of "+questions.length;$("progress").style.width=(index/questions.length*100)+"%";$("question").textContent=q[0];$("feedback").textContent="";$("next").disabled=true;$("next").textContent=index===questions.length-1?"See results →":"Next question →";const answers=shuffle([q[1],...q[2]]);const box=$("answers");box.replaceChildren();answers.forEach(answer=>{const b=document.createElement("button");b.className="answer";b.textContent=answer;b.addEventListener("click",()=>choose(b,answer,q[1]));box.appendChild(b);});}
 function choose(button,answer,correct){if(locked)return;locked=true;const ok=answer===correct;if(ok)points+=multiplier;$("answers").querySelectorAll("button").forEach(b=>{b.disabled=true;if(b.textContent===correct)b.classList.add("correct");});if(!ok)button.classList.add("wrong");$("feedback").textContent=ok?"✓ Correct! Great work.":"Not quite. The correct answer is: "+correct;$("scoreLabel").textContent="Score: "+points;$("next").disabled=false;}
 function finish(){const maxScore=questions.length*multiplier;const pct=Math.round(points/maxScore*100);$("score").textContent=points+" / "+maxScore+" points";$("resultMessage").textContent=pct>=80?"Excellent work! You're shining bright.":pct>=50?"Good effort! Keep practising and try again.":"Keep learning — every attempt makes you stronger.";$("progress").style.width="100%";show("result");}
 $("start").addEventListener("click",start);$("next").addEventListener("click",()=>{if(!locked)return;if(index===questions.length-1)finish();else{index++;render();}});$("quit").addEventListener("click",()=>show("setup"));$("again").addEventListener("click",start);$("change").addEventListener("click",()=>show("setup"));drawCategories();
+initCrazyGames();
 </script>
 </body>
 </html>
