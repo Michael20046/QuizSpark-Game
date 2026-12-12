@@ -23,7 +23,7 @@ button,select{font:inherit}button{cursor:pointer;min-height:46px;border:0;border
 <h2 class="section-title">1. Choose your category</h2>
 <div id="categories" class="categories"></div>
 <div class="controls">
-<div><label for="difficulty">2. Difficulty</label><select id="difficulty"><option>Beginner</option><option>Intermediate</option><option>Advanced</option><option>Expert</option></select></div>
+<div><label for="difficulty">2. Scoring level</label><select id="difficulty"><option>Beginner</option><option>Intermediate</option><option>Advanced</option><option>Expert</option></select></div>
 <div><label for="roundLength">3. Questions per round</label><select id="roundLength"><option value="10">10 questions</option><option value="15">15 questions</option><option value="20">20 questions</option></select></div>
 </div>
 <button id="start" class="primary" style="width:100%;margin-top:17px">Start Quiz →</button>
@@ -102,15 +102,15 @@ const BANK={
 ]
 };
 const icons={"General Knowledge":"🌍","Mathematics":"➗","English":"📚","Science":"🔬","Sports":"⚽","Funny Questions":"😂","Riddles":"🧩","Story Questions":"📖","Business & Money":"💰","Technology":"💻","Who Is Richest?":"🏆","Life Skills":"💡"};
-let selected="General Knowledge",questions=[],index=0,points=0,locked=false;
+let selected="General Knowledge",questions=[],index=0,points=0,locked=false,multiplier=1;
 const $=id=>document.getElementById(id);
 function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
 function show(id){["setup","game","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id));window.scrollTo({top:0,behavior:"smooth"});}
 function drawCategories(){const holder=$("categories");Object.keys(BANK).forEach(name=>{const b=document.createElement("button");b.className="category"+(name===selected?" selected":"");b.innerHTML="<span>"+icons[name]+"</span><strong>"+name+"</strong><small>"+BANK[name].length+" questions in the bank</small>";b.addEventListener("click",()=>{selected=name;drawCategories();});holder.appendChild(b);});}
-function start(){const amount=Number($("roundLength").value);questions=shuffle(BANK[selected]).slice(0,amount);if(questions.length<amount)questions=shuffle([...BANK[selected],...BANK[selected]]).slice(0,amount);index=0;points=0;$("categoryLabel").textContent=selected+" · "+$("difficulty").value;$("scoreLabel").textContent="Score: 0";show("game");render();}
+function start(){const amount=Number($("roundLength").value);multiplier=$("difficulty").selectedIndex+1;questions=shuffle(BANK[selected]).slice(0,amount);if(questions.length<amount)questions=shuffle([...BANK[selected],...BANK[selected]]).slice(0,amount);index=0;points=0;$("categoryLabel").textContent=selected+" · "+$("difficulty").value+" (×"+multiplier+")";$("scoreLabel").textContent="Score: 0";show("game");render();}
 function render(){locked=false;const q=questions[index];$("counter").textContent="Question "+(index+1)+" of "+questions.length;$("progress").style.width=(index/questions.length*100)+"%";$("question").textContent=q[0];$("feedback").textContent="";$("next").disabled=true;$("next").textContent=index===questions.length-1?"See results →":"Next question →";const answers=shuffle([q[1],...q[2]]);const box=$("answers");box.replaceChildren();answers.forEach(answer=>{const b=document.createElement("button");b.className="answer";b.textContent=answer;b.addEventListener("click",()=>choose(b,answer,q[1]));box.appendChild(b);});}
-function choose(button,answer,correct){if(locked)return;locked=true;const ok=answer===correct;if(ok)points++;$("answers").querySelectorAll("button").forEach(b=>{b.disabled=true;if(b.textContent===correct)b.classList.add("correct");});if(!ok)button.classList.add("wrong");$("feedback").textContent=ok?"✓ Correct! Great work.":"Not quite. The correct answer is: "+correct;$("scoreLabel").textContent="Score: "+points;$("next").disabled=false;}
-function finish(){const pct=Math.round(points/questions.length*100);$("score").textContent=points+" / "+questions.length;$("resultMessage").textContent=pct>=80?"Excellent work! You're shining bright.":pct>=50?"Good effort! Keep practising and try again.":"Keep learning — every attempt makes you stronger.";$("progress").style.width="100%";show("result");}
+function choose(button,answer,correct){if(locked)return;locked=true;const ok=answer===correct;if(ok)points+=multiplier;$("answers").querySelectorAll("button").forEach(b=>{b.disabled=true;if(b.textContent===correct)b.classList.add("correct");});if(!ok)button.classList.add("wrong");$("feedback").textContent=ok?"✓ Correct! Great work.":"Not quite. The correct answer is: "+correct;$("scoreLabel").textContent="Score: "+points;$("next").disabled=false;}
+function finish(){const maxScore=questions.length*multiplier;const pct=Math.round(points/maxScore*100);$("score").textContent=points+" / "+maxScore+" points";$("resultMessage").textContent=pct>=80?"Excellent work! You're shining bright.":pct>=50?"Good effort! Keep practising and try again.":"Keep learning — every attempt makes you stronger.";$("progress").style.width="100%";show("result");}
 $("start").addEventListener("click",start);$("next").addEventListener("click",()=>{if(!locked)return;if(index===questions.length-1)finish();else{index++;render();}});$("quit").addEventListener("click",()=>show("setup"));$("again").addEventListener("click",start);$("change").addEventListener("click",()=>show("setup"));drawCategories();
 </script>
 </body>
